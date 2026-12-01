@@ -114,6 +114,10 @@ rm -f /etc/squid/openvpn/*
 # Remove squid's certificate database
 rm -rf /var/lib/ssl_db
 
+# Clear CRL and OCSP caches of certificate validator
+rm -f /var/cache/certvalidator/crl.cache
+rm -f /var/cache/certvalidator/ocsp.cache
+
 # remove domain filter cache
 rm -f /var/cache/eblocker-icap/domainblacklist/index.json
 rm -f /var/cache/eblocker-icap/domainblacklist/lists/*

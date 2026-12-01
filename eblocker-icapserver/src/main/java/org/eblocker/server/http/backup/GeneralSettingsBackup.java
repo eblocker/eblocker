@@ -2,6 +2,7 @@ package org.eblocker.server.http.backup;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import org.eblocker.crypto.json.JsonEncrypt;
+import org.eblocker.registration.ProductInfo;
 import org.eblocker.server.common.data.LocaleSettings;
 
 import javax.annotation.Nullable;
@@ -15,6 +16,7 @@ public class GeneralSettingsBackup {
     private boolean squidWarningServiceEnabled;
     private LocaleSettings localeSettings;
     private byte[] consolePasswordHash;
+    private ProductInfo productInfo;
 
     public long getDeviceScanningInterval() {
         return deviceScanningInterval;
@@ -57,5 +59,14 @@ public class GeneralSettingsBackup {
 
     public void setConsolePasswordHash(@Nullable byte[] consolePasswordHash) {
         this.consolePasswordHash = consolePasswordHash;
+    }
+
+    @Nullable
+    public ProductInfo getProductInfo() {
+        return productInfo;
+    }
+
+    public void setProductInfo(@Nullable ProductInfo productInfo) {
+        this.productInfo = productInfo;
     }
 }

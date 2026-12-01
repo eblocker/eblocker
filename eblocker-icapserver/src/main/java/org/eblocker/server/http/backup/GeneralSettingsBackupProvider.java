@@ -19,12 +19,14 @@ package org.eblocker.server.http.backup;
 import com.google.inject.Inject;
 import com.google.inject.assistedinject.Assisted;
 import org.eblocker.crypto.CryptoService;
+import org.eblocker.registration.ProductInfo;
 import org.eblocker.server.common.data.DataSource;
 import org.eblocker.server.common.data.DeviceFactory;
 import org.eblocker.server.common.data.backup.BackupWarning;
 import org.eblocker.server.common.squid.SquidWarningService;
 import org.eblocker.server.http.service.DeviceScanningService;
 import org.eblocker.server.http.service.DnsService;
+import org.eblocker.server.http.service.ProductInfoService;
 import org.eblocker.server.http.service.SettingsService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -46,6 +48,7 @@ public class GeneralSettingsBackupProvider extends BackupProvider {
     private final SquidWarningService squidWarningService;
     private final SettingsService settingsService;
     private final DataSource dataSource;
+    private final ProductInfoService productInfoService;
 
     @Inject
     public GeneralSettingsBackupProvider(DeviceScanningService deviceScanningService,
@@ -53,6 +56,7 @@ public class GeneralSettingsBackupProvider extends BackupProvider {
                                          SquidWarningService squidWarningService,
                                          SettingsService settingsService,
                                          DataSource dataSource,
+                                         ProductInfoService productInfoService,
                                          @Assisted @Nullable CryptoService cryptoService) {
         super(cryptoService);
         this.deviceScanningService = deviceScanningService;
@@ -60,6 +64,7 @@ public class GeneralSettingsBackupProvider extends BackupProvider {
         this.squidWarningService = squidWarningService;
         this.settingsService = settingsService;
         this.dataSource = dataSource;
+        this.productInfoService = productInfoService;
     }
 
     @Override
@@ -76,6 +81,7 @@ public class GeneralSettingsBackupProvider extends BackupProvider {
         backup.setSquidWarningServiceEnabled(squidWarningService.isEnabled());
         backup.setLocaleSettings(settingsService.getLocaleSettings());
         backup.setConsolePasswordHash(dataSource.getPasswordHash());
+        backup.setProductInfo(productInfoService.get());
         return backup;
     }
 
@@ -112,6 +118,12 @@ public class GeneralSettingsBackupProvider extends BackupProvider {
         deviceFactory.setAutoEnableNewDevices(backup.isAutoEnableNewDevices());
         squidWarningService.setRecordingFailedConnectionsEnabled(backup.isSquidWarningServiceEnabled());
         settingsService.setLocaleSettings(backup.getLocaleSettings());
+
+        // Optional: restore product info if available
+        ProductInfo productInfo = backup.getProductInfo();
+        if (productInfo != null) {
+            productInfoService.save(productInfo);
+        }
 
         byte[] pwHash = backup.getConsolePasswordHash();
         if (pwHash != null) {

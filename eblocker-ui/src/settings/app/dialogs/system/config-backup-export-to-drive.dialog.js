@@ -153,7 +153,8 @@ export default function ConfigBackupExportToDriveController(logger, $scope, $mdD
     };
 
     vm.showProgress = function() {
-        return vm.driveState === DriveState.SEARCHING || vm.driveState === DriveState.WRITING || vm.driveState === DriveState.WROTE;
+        return vm.driveState === DriveState.SEARCHING ||
+            vm.driveState === DriveState.WRITING || vm.driveState === DriveState.WROTE;
     };
 
     vm.isWritten = function() {

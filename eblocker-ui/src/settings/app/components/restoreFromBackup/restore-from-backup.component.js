@@ -116,15 +116,19 @@ function Controller(logger, RestoreFromBackupService, NotificationService, Syste
     }
 
     function waitForDriveRemoval() {
+        // Avoid race condition: start with attached partition:
+        vm.partition = {'attached': true, 'friendlyName': 'USB'};
         ConfigBackupService.mountedPartition().then(function(result) {
             if (result != null) {
                 vm.partition = result;
                 startWaitingForRemoval();
             } else {
                 logger.error('Partition is not mounted any more!');
+                vm.partition.attached = false;
             }
         }, function(response) {
             logger.error(response);
+            vm.partition.attached = false;
         });
     }
 

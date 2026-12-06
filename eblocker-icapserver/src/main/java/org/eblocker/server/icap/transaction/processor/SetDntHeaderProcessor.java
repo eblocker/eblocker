@@ -32,6 +32,7 @@ import java.util.List;
 public class SetDntHeaderProcessor implements TransactionProcessor {
     private static final String DNT_HEADER = "DNT";
     private static final String DNT_VALUE = "1";
+    private static final String ACCEPT_ENCODING_HEADER = "Accept-Encoding";
     private final FeatureService featureService;
 
     @Inject
@@ -41,11 +42,14 @@ public class SetDntHeaderProcessor implements TransactionProcessor {
 
     @Override
     public boolean process(Transaction transaction) {
+        if (transaction.isResponse()) {
+            // just for requests, because they contain the http header
+            return true;
+        }
+
+        stripUnsupportedZstdEncoding(transaction);
+
         if (featureService.getDntHeaderState()) {
-            if (transaction.isResponse()) {
-                // just for requests, because they contain the http header
-                return true;
-            }
             List<String> dntHeaders = transaction.getRequest().headers().getAll(DNT_HEADER);
             boolean dntHeaderSet = false;
             if (dntHeaders.size() != 1) {
@@ -65,5 +69,52 @@ public class SetDntHeaderProcessor implements TransactionProcessor {
             }
         }
         return true;
+    }
+
+    /**
+     * eBlocker's DecompressProcessor supports gzip, deflate, and br (Brotli) but not zstd.
+     * Modern browsers advertise {@code Accept-Encoding: gzip, deflate, br, zstd}, causing
+     * Cloudflare and other CDNs to serve {@code Content-Encoding: zstd} HTML that cannot be
+     * decompressed for cosmetic hiding, anti-adblock scriptlets, or ControlBar injection.
+     */
+    private void stripUnsupportedZstdEncoding(Transaction transaction) {
+        if (transaction.getRequest() == null) {
+            return;
+        }
+        String acceptEncoding = transaction.getRequest().headers().get(ACCEPT_ENCODING_HEADER);
+        if (acceptEncoding == null || !acceptEncoding.toLowerCase(java.util.Locale.ROOT).contains("zstd")) {
+            return;
+        }
+        String dest = transaction.getRequest().headers().get("Sec-Fetch-Dest");
+        String accept = transaction.getAccept();
+        boolean htmlCapable = "document".equalsIgnoreCase(dest)
+                || "iframe".equalsIgnoreCase(dest)
+                || "frame".equalsIgnoreCase(dest)
+                || (accept != null && accept.toLowerCase(java.util.Locale.ROOT).contains("text/html"));
+        if (!htmlCapable) {
+            return;
+        }
+        StringBuilder filtered = new StringBuilder();
+        for (String part : acceptEncoding.split(",")) {
+            String trimmed = part.trim();
+            if (trimmed.isEmpty()) {
+                continue;
+            }
+            String token = trimmed;
+            int semi = token.indexOf(';');
+            if (semi >= 0) {
+                token = token.substring(0, semi).trim();
+            }
+            if ("zstd".equalsIgnoreCase(token)) {
+                continue;
+            }
+            if (filtered.length() > 0) {
+                filtered.append(", ");
+            }
+            filtered.append(trimmed);
+        }
+        String updated = filtered.length() > 0 ? filtered.toString() : "gzip, deflate, br";
+        transaction.getRequest().headers().set(ACCEPT_ENCODING_HEADER, updated);
+        transaction.setHeadersChanged(true);
     }
 }

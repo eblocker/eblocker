@@ -187,7 +187,7 @@ public class SessionImpl implements Session {
     public void incrementBlockedAds(TransactionContext transaction) {
         blockedAds++;
 
-        PageContext pageContext = getPageContext(transaction.getReferrer());
+        PageContext pageContext = resolvePageContext(transaction);
         if (pageContext != null) {
             pageContext.incrementBlockedAds(transaction.getUrl());
         }
@@ -214,10 +214,28 @@ public class SessionImpl implements Session {
     @Override
     public void incrementBlockedTrackings(TransactionContext transaction) {
         blockedTrackings++;
-        PageContext pageContext = getPageContext(transaction.getReferrer());
+        PageContext pageContext = resolvePageContext(transaction);
         if (pageContext != null) {
             pageContext.incrementBlockedTrackings(transaction.getUrl());
         }
+    }
+
+    private PageContext resolvePageContext(TransactionContext transaction) {
+        if (transaction == null) {
+            return null;
+        }
+        PageContext pageContext = getPageContext(transaction.getReferrer());
+        if (pageContext == null && transaction instanceof org.eblocker.server.icap.transaction.Transaction) {
+            org.eblocker.server.icap.transaction.Transaction icapTx =
+                    (org.eblocker.server.icap.transaction.Transaction) transaction;
+            if (icapTx.getRequest() != null) {
+                String origin = icapTx.getRequest().headers().get("Origin");
+                if (origin != null && !origin.isEmpty() && !"null".equalsIgnoreCase(origin)) {
+                    pageContext = getPageContext(origin);
+                }
+            }
+        }
+        return pageContext;
     }
 
     @Override

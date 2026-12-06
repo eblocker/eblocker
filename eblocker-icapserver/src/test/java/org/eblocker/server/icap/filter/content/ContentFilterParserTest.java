@@ -61,14 +61,25 @@ public class ContentFilterParserTest {
     }
 
     @Test
-    public void testConditionalsAreIgnored() {
+    public void testConditionalsAreEvaluated() {
         testParse(
                 Stream.of(
+                        "!#if env_safari",
+                        "safari-only.example##.ad",
+                        "!#else",
+                        "desktop.example##.ad",
+                        "!#endif",
                         "!#if env_chromium",
                         "t-online.de##+js(acis, Number.isNaN)",
+                        "!#endif",
+                        "!#if env_mobile",
+                        "mobile-only.example##.banner",
                         "!#endif"
                 ),
-                List.of());
+                List.of(
+                        new ElementHidingFilter(List.of(new Domain("desktop.example")), ContentAction.ADD, ".ad"),
+                        new ScriptletFilter(List.of(new Domain("t-online.de")), ContentAction.ADD, "acis, Number.isNaN")
+                ));
     }
 
     @Test
@@ -88,6 +99,19 @@ public class ContentFilterParserTest {
         testParse(Stream.of("##"), List.of());
         testParse(Stream.of("/other/filter"), List.of());
         testParse(Stream.of(" ! google.com##.ads-ad"), List.of());
+    }
+
+    @Test
+    public void testExcludesNegatedDomainsAndProceduralSelectors() {
+        List<ContentFilter> filters = parser.parse(Stream.of(
+                "example.com,~app.example.com##.ad-box",
+                "example.com##div:has-text(Sponsored)",
+                "example.com##div:upward(2)",
+                "example.com##^script:has-text(ads)"
+        ));
+        Assert.assertEquals(1, filters.size());
+        Assert.assertTrue(filters.get(0).matches("www.example.com"));
+        Assert.assertFalse(filters.get(0).matches("app.example.com"));
     }
 
     private void testParse(Stream<String> input, List<Object> expected) {

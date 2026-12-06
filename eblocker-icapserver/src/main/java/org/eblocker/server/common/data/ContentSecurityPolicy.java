@@ -27,7 +27,7 @@ import java.util.stream.Collectors;
  */
 public class ContentSecurityPolicy {
     private List<CspDirective> directives;
-    private CspDirective frameSrc, childSrc, defaultSrc, connectSrc, imgSrc, scriptSrc, scriptSrcElem;
+    private CspDirective frameSrc, childSrc, defaultSrc, connectSrc, imgSrc, scriptSrc, scriptSrcElem, styleSrc, styleSrcElem;
 
     public ContentSecurityPolicy(List<CspDirective> directives) {
         this.directives = directives;
@@ -40,6 +40,8 @@ public class ContentSecurityPolicy {
             else if ("img-src".equals(name)) imgSrc = directive;
             else if ("script-src".equals(name)) scriptSrc = directive;
             else if ("script-src-elem".equals(name)) scriptSrcElem = directive;
+            else if ("style-src".equals(name)) styleSrc = directive;
+            else if ("style-src-elem".equals(name)) styleSrcElem = directive;
         }
     }
 
@@ -92,6 +94,19 @@ public class ContentSecurityPolicy {
             addDirective("img-src", defaultSrc, controlBarUrl);
         }
 
+        allowScriptNonce(nonce);
+    }
+
+    /**
+     * Allows inline {@code <script nonce="...">} and {@code <style nonce="...">} elements injected
+     * by eBlocker (such as anti-adblock scriptlets and cosmetic hiding rules).
+     */
+    public void allowNonce(String nonce) {
+        allowScriptNonce(nonce);
+        allowStyleNonce(nonce);
+    }
+
+    public void allowScriptNonce(String nonce) {
         String nonceValue = "'nonce-" + nonce + "'";
         if (scriptSrcElem != null && (!scriptSrcElem.hasUnsafeInline() || scriptSrcElem.hasNonce())) {
             scriptSrcElem.appendValue(nonceValue);
@@ -99,6 +114,18 @@ public class ContentSecurityPolicy {
             CspDirective parent = scriptSrc != null ? scriptSrc : defaultSrc;
             if (parent != null && (!parent.hasUnsafeInline() || parent.hasNonce())) {
                 addDirective("script-src-elem", parent, nonceValue);
+            }
+        }
+    }
+
+    public void allowStyleNonce(String nonce) {
+        String nonceValue = "'nonce-" + nonce + "'";
+        if (styleSrcElem != null && (!styleSrcElem.hasUnsafeInline() || styleSrcElem.hasNonce())) {
+            styleSrcElem.appendValue(nonceValue);
+        } else {
+            CspDirective parent = styleSrc != null ? styleSrc : defaultSrc;
+            if (parent != null && (!parent.hasUnsafeInline() || parent.hasNonce())) {
+                addDirective("style-src-elem", parent, nonceValue);
             }
         }
     }

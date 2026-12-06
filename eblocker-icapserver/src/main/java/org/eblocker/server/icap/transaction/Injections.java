@@ -25,6 +25,7 @@ import java.util.List;
 public class Injections {
 
     private List<String> injections = new ArrayList<String>();
+    private List<String> headInjections = new ArrayList<String>();
 
     public Injections() {
 
@@ -36,5 +37,13 @@ public class Injections {
 
     public List<String> getInjections() {
         return injections;
+    }
+
+    public void injectHead(String injection) {
+        headInjections.add(injection);
+    }
+
+    public List<String> getHeadInjections() {
+        return headInjections;
     }
 }

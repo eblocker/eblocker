@@ -106,6 +106,7 @@ pinger_enable off
 #------------------------------------------------------------------------------
 # ICAP configuration
 #------------------------------------------------------------------------------
+acl allowed_reqmod_method method GET POST HEAD
 acl allowed_method  method GET POST
 acl allowed_response_status http_status 200
 acl html_response rep_mime_type "/etc/squid/mimetypes"
@@ -116,7 +117,7 @@ icap_206_enable on
 icap_service eblocker_reqmod  reqmod_precache  0 icap://127.0.0.1:1344/request
 icap_service eblocker_respmod respmod_precache 0 icap://127.0.0.1:1344/response
 
-adaptation_access eblocker_reqmod deny !allowed_method
+adaptation_access eblocker_reqmod deny !allowed_reqmod_method
 adaptation_access eblocker_reqmod deny localnetDst
 adaptation_access eblocker_reqmod deny controlbar
 adaptation_access eblocker_reqmod deny disabledClients

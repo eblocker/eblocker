@@ -232,22 +232,55 @@ public abstract class AbstractTransaction implements Transaction, TransactionIde
         }
 
         String url = getUrl();
-        Optional<FullHttpResponse> surrogate = surrogateService.surrogateForBlockedUrl(url);
+        String method = (getRequest() != null && getRequest().method() != null) ? getRequest().method().name() : null;
+        String destination = getRequest() != null ? getRequest().headers().get("Sec-Fetch-Dest") : null;
+        String xRequestedWith = getRequest() != null ? getRequest().headers().get("X-Requested-With") : null;
+        boolean isHead = "HEAD".equalsIgnoreCase(method);
+        boolean isFetchOrXhr = "empty".equalsIgnoreCase(destination)
+                || "XMLHttpRequest".equalsIgnoreCase(xRequestedWith);
+
+        Optional<FullHttpResponse> surrogate = (!isHead && !isFetchOrXhr)
+                ? surrogateService.surrogateForBlockedUrl(url)
+                : Optional.empty();
         if (surrogate.isPresent()) {
             log.info("Returning surrogate for {}", url);
             setResponse(surrogate.get());
+        } else if ("iframe".equalsIgnoreCase(destination) || "frame".equalsIgnoreCase(destination)) {
+            log.info("Returning empty HTML for blocked iframe {}", url);
+            setResponse(getEmptyResponse("text/html; charset=utf-8"));
+        } else if ("style".equalsIgnoreCase(destination)) {
+            log.info("Returning empty stylesheet for {}", url);
+            setResponse(getEmptyResponse("text/css"));
+        } else if ("document".equalsIgnoreCase(destination)) {
+            log.info("Returning one pixel SVG for blocked document {}", url);
+            setResponse(getOnePixelImageResponse(url));
         } else {
-            String destination = getRequest().headers().get("Sec-Fetch-Dest");
-            if ("script".equals(destination)) {
-                log.info("Returning dummy script for {}", url);
-                setResponse(getDummyScriptResponse());
-            } else {
-                log.info("Returning one pixel SVG for {}", url);
-                setResponse(getOnePixelImageResponse(url));
-            }
+            // Per WHATWG Fetch §4.4 step 11, an HTTP 307 redirect to a non-HTTP(S) scheme
+            // (about:blank) causes Chromium, Firefox, and Safari/WebKit to immediately abort
+            // the subresource with a network error (rejecting mode:"no-cors" fetch/HEAD/XHR
+            // and failing blocked ad images/scripts with zero extra requests and without
+            // triggering Squid 5.7's broken deny_info TCP_RESET 403 bug).
+            log.info("Blocking subresource via 307 about:blank for {} (method={}, dest={})", url, method, destination);
+            setResponse(getBlockedSubresourceResponse());
         }
 
         this.complete = true;
+    }
+
+    private FullHttpResponse getBlockedSubresourceResponse() {
+        FullHttpResponse httpResponse = new DefaultFullHttpResponse(
+                HttpVersion.HTTP_1_1, HttpResponseStatus.TEMPORARY_REDIRECT, Unpooled.EMPTY_BUFFER);
+        httpResponse.headers().add(HttpHeaders.Names.LOCATION, "about:blank");
+        httpResponse.headers().add(HttpHeaders.Names.CACHE_CONTROL, "no-store");
+        httpResponse.headers().add(HttpHeaders.Names.CONTENT_LENGTH, 0);
+        return httpResponse;
+    }
+
+    private FullHttpResponse getEmptyResponse(String contentType) {
+        FullHttpResponse httpResponse = new DefaultFullHttpResponse(HttpVersion.HTTP_1_1, HttpResponseStatus.OK, Unpooled.EMPTY_BUFFER);
+        httpResponse.headers().add(HttpHeaders.Names.CONTENT_TYPE, contentType);
+        httpResponse.headers().add(HttpHeaders.Names.CONTENT_LENGTH, 0);
+        return httpResponse;
     }
 
     private FullHttpResponse getOnePixelImageResponse(String url) {

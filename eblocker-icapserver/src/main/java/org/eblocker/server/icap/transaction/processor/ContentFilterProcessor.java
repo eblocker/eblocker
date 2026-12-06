@@ -55,6 +55,16 @@ public class ContentFilterProcessor implements TransactionProcessor {
             return true;
         }
 
+        String url = transaction.getUrl();
+        if (url != null) {
+            String lowerUrl = url.toLowerCase(java.util.Locale.ROOT);
+            if (lowerUrl.contains("/cdn-cgi/challenge-platform")
+                    || lowerUrl.contains("challenges.cloudflare.com")
+                    || lowerUrl.contains("cloudflarecaptcha.com")) {
+                return true;
+            }
+        }
+
         Session session = transaction.getSession();
         if (session.isPatternFiltersEnabled()) {
             String hostname = UrlUtils.getHostname(transaction.getUrl());

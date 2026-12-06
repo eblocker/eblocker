@@ -91,11 +91,42 @@ public class InsertClientSslCheckProcessor implements TransactionProcessor {
             return true;
         }
 
+        if (shouldSkipInjection(transaction)) {
+            return true;
+        }
+
         if (isCaCheckNecessary(session) || isRenewalCaCheckNecessary(session)) {
             transaction.getInjections().inject(generateScript(getUrl(transaction), session.getDeviceId()));
         }
 
         return true;
+    }
+
+    private static boolean shouldSkipInjection(Transaction transaction) {
+        String url = transaction.getUrl();
+        if (url != null) {
+            String lowerUrl = url.toLowerCase(java.util.Locale.ROOT);
+            if (lowerUrl.contains("/cdn-cgi/challenge-platform")
+                    || lowerUrl.contains("challenges.cloudflare.com")
+                    || lowerUrl.contains("cloudflarecaptcha.com")) {
+                return true;
+            }
+        }
+        if (transaction.getRequest() != null && transaction.getRequest().headers() != null) {
+            String secFetchDest = transaction.getRequest().headers().get("Sec-Fetch-Dest");
+            if (secFetchDest != null && ("iframe".equalsIgnoreCase(secFetchDest)
+                    || "frame".equalsIgnoreCase(secFetchDest)
+                    || "fencedframe".equalsIgnoreCase(secFetchDest))) {
+                return true;
+            }
+        }
+        if (transaction.getResponse() != null && transaction.getResponse().headers() != null) {
+            String coep = transaction.getResponse().headers().get("Cross-Origin-Embedder-Policy");
+            if (coep != null && !coep.isEmpty() && !"unsafe-none".equalsIgnoreCase(coep.trim())) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private String getUrl(Transaction transaction) {

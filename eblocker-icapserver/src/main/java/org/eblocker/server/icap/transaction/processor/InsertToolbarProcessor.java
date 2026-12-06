@@ -94,6 +94,9 @@ public class InsertToolbarProcessor implements TransactionProcessor {
             // do not handle javascript, skip instead
             return true;
         }
+        if (shouldSkipToolbarInjection(transaction)) {
+            return true;
+        }
 
         Session session = transaction.getSession();
         PageContext pageContext = transaction.getPageContext();
@@ -158,6 +161,33 @@ public class InsertToolbarProcessor implements TransactionProcessor {
         String contentType = transaction.getContentType();
         //FIXME check whether there are websites that deliver HTML without a proper contentType (contentType ==null)
         return (contentType != null) && (contentType.contains("text/html") || contentType.contains("text/xhtml"));
+    }
+
+    private static boolean shouldSkipToolbarInjection(Transaction transaction) {
+        String url = transaction.getUrl();
+        if (url != null) {
+            String lowerUrl = url.toLowerCase(java.util.Locale.ROOT);
+            if (lowerUrl.contains("/cdn-cgi/challenge-platform")
+                    || lowerUrl.contains("challenges.cloudflare.com")
+                    || lowerUrl.contains("cloudflarecaptcha.com")) {
+                return true;
+            }
+        }
+        if (transaction.getRequest() != null && transaction.getRequest().headers() != null) {
+            String secFetchDest = transaction.getRequest().headers().get("Sec-Fetch-Dest");
+            if (secFetchDest != null && ("iframe".equalsIgnoreCase(secFetchDest)
+                    || "frame".equalsIgnoreCase(secFetchDest)
+                    || "fencedframe".equalsIgnoreCase(secFetchDest))) {
+                return true;
+            }
+        }
+        if (transaction.getResponse() != null && transaction.getResponse().headers() != null) {
+            String coep = transaction.getResponse().headers().get("Cross-Origin-Embedder-Policy");
+            if (coep != null && !coep.isEmpty() && !"unsafe-none".equalsIgnoreCase(coep.trim())) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**

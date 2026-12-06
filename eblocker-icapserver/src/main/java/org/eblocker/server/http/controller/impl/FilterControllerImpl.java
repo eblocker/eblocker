@@ -63,6 +63,7 @@ public class FilterControllerImpl extends SessionContextController implements Fi
         }
         response.addHeader(HttpHeaders.Names.CACHE_CONTROL, "private, no-cache, no-store");
         response.addHeader(HttpHeaders.Names.ACCESS_CONTROL_ALLOW_ORIGIN, "*");
+        response.addHeader("Access-Control-Allow-Private-Network", "true");
         return Collections.singletonMap("badge", totalBlocked);
     }
 

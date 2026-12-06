@@ -66,6 +66,21 @@ public class PageContextStore {
         return pageContext;
     }
 
+    /**
+     * Returns the existing {@link PageContext} for this origin without wiping its blocked
+     * ad/tracker counters (or creates a fresh one if none exists yet). Used for subresource,
+     * iframe, and AJAX responses so background requests cannot reset the top-level badge counter.
+     */
+    public PageContext getOrCreate(PageContext parentContext, Session session, String url) {
+        PageContext pageContext = session.createPageContext(parentContext, url);
+        if (pageContext == null) {
+            return null;
+        }
+        setLoggingContext(pageContext);
+        store.put(pageContext.getId(), pageContext);
+        return pageContext;
+    }
+
     public PageContext find(Session session, String url) {
         PageContext pageContext = session.getPageContext(url);
 

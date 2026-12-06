@@ -19,27 +19,27 @@ package org.eblocker.server.common.page;
 import org.eblocker.server.common.data.IpAddress;
 import org.eblocker.server.common.data.WhiteListConfig;
 
-import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class PageContext {
     private final String id;
     private final String url;
     private final IpAddress ipAddress;
 
-    private PageContext parentContext;
-    private Set<String> blockedAdsSet;
-    private Set<String> blockedTrackingsSet;
-    private WhiteListConfig whiteListConfig;
+    private volatile PageContext parentContext;
+    private final Set<String> blockedAdsSet;
+    private final Set<String> blockedTrackingsSet;
+    private volatile WhiteListConfig whiteListConfig;
 
     public PageContext(PageContext parentContext, String url, IpAddress ipAddress) {
         this.id = UUID.randomUUID().toString();
         this.parentContext = parentContext;
         this.url = url;
         this.ipAddress = ipAddress;
-        this.blockedAdsSet = new HashSet<>();
-        this.blockedTrackingsSet = new HashSet<>();
+        this.blockedAdsSet = ConcurrentHashMap.newKeySet();
+        this.blockedTrackingsSet = ConcurrentHashMap.newKeySet();
 
         reset();
     }

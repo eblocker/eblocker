@@ -91,8 +91,15 @@ public class InsertClientSslCheckProcessor implements TransactionProcessor {
             return true;
         }
 
-        if (isCaCheckNecessary(session) || isRenewalCaCheckNecessary(session)) {
-            transaction.getInjections().inject(generateScript(getUrl(transaction), session.getDeviceId()));
+        String url = transaction.getUrl();
+        if (url != null && url.startsWith("https://") && sslService.isCaAvailable()) {
+            tracker.markCurrentCaObservedInHttpsTraffic(session.getDeviceId(), session.getUserAgent());
+        }
+
+        boolean testCurrent = isCaCheckNecessary(session);
+        boolean testRenewal = isRenewalCaCheckNecessary(session);
+        if (testCurrent || testRenewal) {
+            transaction.getInjections().inject(generateScript(getUrl(transaction), session.getDeviceId(), testCurrent, testRenewal));
         }
 
         return true;
@@ -108,14 +115,14 @@ public class InsertClientSslCheckProcessor implements TransactionProcessor {
         return contentType != null && (contentType.contains("text/html") || contentType.contains("text/xhtml"));
     }
 
-    private String generateScript(String baseUrl, String deviceId) {
+    private String generateScript(String baseUrl, String deviceId, boolean testCurrent, boolean testRenewal) {
         String ipAddress = networkInterface.getFirstIPv4Address().toString();
         String urlEncodedDeviceId = UrlUtils.urlEncode(deviceId);
 
         String url = "https://%s:%d/%s";
         StringReplacer replacer = new StringReplacer()
-                .add(TAG_TEST_CURRENT, Boolean.toString(sslService.isCaAvailable()))
-                .add(TAG_TEST_RENEWAL, Boolean.toString(sslService.isRenewalCaAvailable()))
+                .add(TAG_TEST_CURRENT, Boolean.toString(testCurrent))
+                .add(TAG_TEST_RENEWAL, Boolean.toString(testRenewal))
                 .add(TAG_URL_CURRENT_CA, String.format(url, ipAddress, currentPort, urlEncodedDeviceId))
                 .add(TAG_URL_RENEWAL_CA, String.format(url, ipAddress, renewalPort, urlEncodedDeviceId));
         if (sslService.isCaAvailable()) {

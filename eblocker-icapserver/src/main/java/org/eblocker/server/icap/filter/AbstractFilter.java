@@ -46,9 +46,20 @@ public abstract class AbstractFilter implements Filter {
     @JsonProperty("matches")
     private int matches = 0;
 
+    private transient int sourceId = -1;
+
     public AbstractFilter(FilterPriority priority, String definition) {
         this.priority = priority;
         this.definition = definition;
+    }
+
+    @JsonIgnore
+    public int getSourceId() {
+        return sourceId;
+    }
+
+    public void setSourceId(int sourceId) {
+        this.sourceId = sourceId;
     }
 
     @Override

@@ -58,17 +58,16 @@ public class FilterList extends AbstractFilter implements FilterContainer {
 
     @Override
     public synchronized void add(Filter filter) {
-        for (int i = 0; i < filters.size(); ++i) {
-            int c = filter.compareTo(filters.get(i));
-            if (c < 0) {
-                filters.add(i, filter);
-                return;
-            } else if (c == 0 && filter.equals(filters.get(i))) {
-                filters.set(i, filter);
+        int idx = Collections.binarySearch(filters, filter);
+        if (idx >= 0) {
+            if (filter.equals(filters.get(idx))) {
+                filters.set(idx, filter);
                 return;
             }
+            filters.add(idx, filter);
+        } else {
+            filters.add(-(idx + 1), filter);
         }
-        filters.add(filter);
     }
 
     public synchronized int size() {

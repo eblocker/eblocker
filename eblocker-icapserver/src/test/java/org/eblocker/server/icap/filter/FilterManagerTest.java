@@ -240,7 +240,7 @@ public class FilterManagerTest {
     }
 
     private Decision decisionForURL(Filter filter, String url) {
-        TransactionContext context = new TestContext(url);
+        TransactionContext context = new TestContext(url, "http://www.example.com/", null);
         FilterResult result = filter.filter(context);
         return result.getDecision();
     }

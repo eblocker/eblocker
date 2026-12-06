@@ -141,8 +141,48 @@ public abstract class AbstractTransaction implements Transaction, TransactionIde
                     log.debug("malformed referrer header", e);
                 }
             }
+            if (referrerHostname == null) {
+                String origin = getOrigin();
+                if (origin != null && !origin.isEmpty() && !"null".equalsIgnoreCase(origin)) {
+                    try {
+                        referrerHostname = UrlUtils.getHostname(origin);
+                    } catch (EblockerException e) {
+                        log.debug("malformed origin header", e);
+                    }
+                }
+            }
         }
         return referrerHostname;
+    }
+
+    @Override
+    public String getSecFetchDest() {
+        return getRequest() != null ? getRequest().headers().get("Sec-Fetch-Dest") : null;
+    }
+
+    @Override
+    public String getSecFetchSite() {
+        return getRequest() != null ? getRequest().headers().get("Sec-Fetch-Site") : null;
+    }
+
+    @Override
+    public String getSecFetchMode() {
+        return getRequest() != null ? getRequest().headers().get("Sec-Fetch-Mode") : null;
+    }
+
+    @Override
+    public String getOrigin() {
+        return getRequest() != null ? getRequest().headers().get(HttpHeaders.Names.ORIGIN) : null;
+    }
+
+    @Override
+    public String getHttpMethod() {
+        return (getRequest() != null && getRequest().method() != null) ? getRequest().method().name() : null;
+    }
+
+    @Override
+    public String getXRequestedWith() {
+        return getRequest() != null ? getRequest().headers().get("X-Requested-With") : null;
     }
 
     @Override
@@ -315,7 +355,31 @@ public abstract class AbstractTransaction implements Transaction, TransactionIde
     @Override
     public boolean isThirdParty() {
         if (thirdParty == null) {
-            thirdParty = !UrlUtils.isSameDomain(getDomain(), getReferrerHostname());
+            String secFetchSite = getSecFetchSite();
+            if (secFetchSite != null) {
+                if ("cross-site".equalsIgnoreCase(secFetchSite)) {
+                    thirdParty = Boolean.TRUE;
+                    return true;
+                }
+                if ("same-origin".equalsIgnoreCase(secFetchSite)
+                        || "same-site".equalsIgnoreCase(secFetchSite)
+                        || "none".equalsIgnoreCase(secFetchSite)) {
+                    thirdParty = Boolean.FALSE;
+                    return false;
+                }
+            }
+            String refHost = getReferrerHostname();
+            if (refHost == null) {
+                thirdParty = Boolean.FALSE;
+            } else {
+                String urlHost;
+                try {
+                    urlHost = UrlUtils.getHostname(getUrl());
+                } catch (EblockerException e) {
+                    urlHost = getDomain();
+                }
+                thirdParty = !UrlUtils.isSameSite(urlHost, refHost);
+            }
         }
         return thirdParty;
     }

@@ -92,6 +92,14 @@ public class BlockerService {
                 definition.setUpdateStatus(UpdateStatus.UPDATE_FAILED);
                 definition.setUpdateError("update interrupted");
                 dataSource.save(definition, definition.getId());
+            } else if (definition.getUpdateStatus() == UpdateStatus.READY
+                    && definition.getType() == Type.PATTERN
+                    && definition.getFormat() == Format.EASYLIST
+                    && definition.getUrl() != null
+                    && definition.getFile() != null
+                    && hasUnexpandedInclude(Paths.get(definition.getFile()))) {
+                log.info("scheduling !#include expansion update for pattern list {} ({})", definition.getId(), definition.getName());
+                updateDelayed.add(definition.getId());
             }
         }
         if (updateDelayed.size() > 0) {
@@ -102,6 +110,23 @@ public class BlockerService {
                 updateTasks.forEach(UpdateTask::run);
             });
         }
+    }
+
+    private static boolean hasUnexpandedInclude(Path file) {
+        if (!Files.isRegularFile(file)) {
+            return false;
+        }
+        try (java.io.BufferedReader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                if (line.startsWith("!#include ") || line.startsWith("!#include\t")) {
+                    return true;
+                }
+            }
+        } catch (IOException e) {
+            log.debug("Could not inspect {} for !#include directives", file, e);
+        }
+        return false;
     }
 
     /**

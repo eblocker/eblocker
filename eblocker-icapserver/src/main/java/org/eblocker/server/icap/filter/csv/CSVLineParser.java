@@ -72,7 +72,8 @@ public class CSVLineParser implements FilterLineParser {
             return null;
         }
         filterFactory.setStringMatchType(matchType)
-                .setMatchString(fields[4]);
+                .setMatchString(fields[4])
+                .setMatchCase(Boolean.TRUE);
 
         if (!isEmpty(fields[5])) {
             filterFactory.setReferrerDomainWhiteList(Arrays.asList(fields[5].split("\\|")));

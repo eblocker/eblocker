@@ -32,11 +32,11 @@ public enum EasyListRuleType {
 
     EXCEPTION_EXACT(FilterPriority.HIGH, "^@@\\|(.*)\\|$", FilterType.PASS, "^", "$", StringMatchType.EQUALS),
     EXCEPTION_BEGIN(FilterPriority.MEDIUM, "^@@\\|(.*)$", FilterType.PASS, "^", "", StringMatchType.STARTSWITH),
-    EXCEPTION_END(FilterPriority.MEDIUM, "^@@(.*)\\|?$", FilterType.PASS, "", "$", StringMatchType.ENDSWITH),
+    EXCEPTION_END(FilterPriority.MEDIUM, "^@@(.*)\\|$", FilterType.PASS, "", "$", StringMatchType.ENDSWITH),
     EXCEPTION_REGEX(FilterPriority.MEDIUM, "^@@/(.*)/$", FilterType.PASS, "", "", StringMatchType.REGEX),
     EXCEPTION(FilterPriority.MEDIUM, "^@@(.*)$", FilterType.PASS, "", "", StringMatchType.CONTAINS),
 
-    BLOCKING_EXACT(FilterPriority.HIGH, "^\\|(.*)\\|$", FilterType.BLOCK, "", "", StringMatchType.EQUALS),
+    BLOCKING_EXACT(FilterPriority.LOW, "^\\|(.*)\\|$", FilterType.BLOCK, "^", "$", StringMatchType.EQUALS),
     BLOCKING_BEGIN(FilterPriority.LOW, "^\\|(.*)$", FilterType.BLOCK, "^", "", StringMatchType.STARTSWITH),
     BLOCKING_END(FilterPriority.LOW, "^(.*)\\|$", FilterType.BLOCK, "", "$", StringMatchType.ENDSWITH),
     BLOCKING_REGEX(FilterPriority.LOW, "^/(.*)/$", FilterType.BLOCK, "", "", StringMatchType.REGEX),

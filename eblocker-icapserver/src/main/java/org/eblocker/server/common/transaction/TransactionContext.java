@@ -35,4 +35,28 @@ public interface TransactionContext {
     String getRedirectTarget();
 
     boolean isThirdParty();
+
+    default String getSecFetchDest() {
+        return null;
+    }
+
+    default String getSecFetchSite() {
+        return null;
+    }
+
+    default String getSecFetchMode() {
+        return null;
+    }
+
+    default String getOrigin() {
+        return null;
+    }
+
+    default String getHttpMethod() {
+        return null;
+    }
+
+    default String getXRequestedWith() {
+        return null;
+    }
 }

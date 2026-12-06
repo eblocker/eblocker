@@ -38,45 +38,76 @@ public class FilterStore {
     private final FilterDomainContainer container;
 
     @JsonProperty("store")
-    private ConcurrentMap<String, Filter> store = new ConcurrentHashMap<>(16384, 0.75f, 1);
+    private ConcurrentMap<String, Filter> store;
 
     @JsonProperty("lastUpdate")
     private Date lastUpdate;
 
+    private transient boolean skipContainer;
+
     public FilterStore(FilterDomainContainer container) {
+        this(container, false);
+    }
+
+    public FilterStore(FilterDomainContainer container, boolean skipContainer) {
         this.container = container;
+        this.skipContainer = skipContainer;
+        this.store = new ConcurrentHashMap<>(64, 0.75f, 1);
     }
 
     @JsonCreator
     public FilterStore(@JsonProperty("filter") FilterDomainContainer container, @JsonProperty("store") Map<String, Filter> store) {
         this.container = container;
-        this.store.putAll(store);
-        container.resolveReferences(this);
+        int initialCapacity = store != null ? Math.max(16, (int) (store.size() / 0.75f) + 1) : 64;
+        this.store = new ConcurrentHashMap<>(initialCapacity, 0.75f, 1);
+        if (store != null) {
+            this.store.putAll(store);
+        }
+        if (container != null) {
+            container.resolveReferences(this);
+        }
+    }
+
+    public void setSkipContainer(boolean skipContainer) {
+        this.skipContainer = skipContainer;
     }
 
     public synchronized void update(List<Filter> filters) {
+        boolean wasEmpty = store.isEmpty();
+
         // add definitions
         for (Filter filter : filters) {
             store.put(filter.getDefinition(), filter);
-            String domain = filter.getDomain() != null ? UrlUtils.getDomain(filter.getDomain()) : null;
-            container.add(domain, filter);
+            if (!skipContainer && container != null) {
+                String domain = filter.getDomain() != null ? UrlUtils.getDomain(filter.getDomain()) : null;
+                container.add(domain, filter);
+            }
         }
 
-        // remove obsolete definitions
-        Set<String> currentDefinitions = filters.stream()
-                .map(Filter::getDefinition)
-                .collect(Collectors.toSet());
-        Set<String> deletedDefinitions = Sets.difference(store.keySet(), currentDefinitions);
-        deletedDefinitions.forEach(store::remove);
+        // remove obsolete definitions (skip set allocation on initial load into empty store)
+        if (!wasEmpty) {
+            Set<String> currentDefinitions = filters.stream()
+                    .map(Filter::getDefinition)
+                    .collect(Collectors.toSet());
+            Set<String> deletedDefinitions = Sets.difference(store.keySet(), currentDefinitions);
+            deletedDefinitions.forEach(store::remove);
+        }
 
         // update filters referencing old versions
-        container.resolveReferences(this);
+        if (!skipContainer && container != null) {
+            container.resolveReferences(this);
+        }
 
         lastUpdate = new Date();
     }
 
     public Filter get(String definition) {
         return store.get(definition);
+    }
+
+    @com.fasterxml.jackson.annotation.JsonIgnore
+    public java.util.Collection<Filter> getFilters() {
+        return store.values();
     }
 
     public FilterDomainContainer getFilter() {
@@ -135,6 +166,10 @@ public class FilterStore {
         } else if (!store.equals(other.store))
             return false;
         return true;
+    }
+
+    public void markUpdated() {
+        lastUpdate = new Date();
     }
 
     public void resetLastUpdate() {

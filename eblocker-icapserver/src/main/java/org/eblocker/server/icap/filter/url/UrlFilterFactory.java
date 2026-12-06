@@ -46,6 +46,8 @@ public class UrlFilterFactory {
 
     private DomainExcluder referrerDomainWhiteList = null;
     private DomainExcluder referrerDomainBlackList = null;
+    private DomainExcluder targetDomainWhiteList = null;
+    private DomainExcluder targetDomainBlackList = null;
 
     private String redirectParam = null;
 
@@ -55,7 +57,26 @@ public class UrlFilterFactory {
     private Boolean script = null;
     private Boolean stylesheet = null;
     private Boolean subDocument = null;
+    private Boolean xmlHttpRequest = null;
+    private Boolean font = null;
+    private Boolean media = null;
+    private Boolean object = null;
+    private Boolean ping = null;
+    private Boolean websocket = null;
+    private Boolean popup = null;
+    private Boolean other = null;
     private String contentSecurityPolicies = null;
+    private Boolean matchCase = null;
+    private Boolean important = null;
+    private Boolean badfilter = null;
+    private String badfilterTarget = null;
+    private Boolean allowDocument = null;
+    private Boolean matchAllUrl = null;
+    private List<String> matchingMethods = null;
+    private List<String> nonMatchingMethods = null;
+    private String redirectResource = null;
+    private Boolean removeParam = null;
+    private String removeParamValue = null;
 
     public UrlFilterFactory setPriority(FilterPriority priority) {
         this.priority = priority;
@@ -117,6 +138,46 @@ public class UrlFilterFactory {
         return this;
     }
 
+    public UrlFilterFactory setXmlHttpRequest(Boolean xmlHttpRequest) {
+        this.xmlHttpRequest = xmlHttpRequest;
+        return this;
+    }
+
+    public UrlFilterFactory setFont(Boolean font) {
+        this.font = font;
+        return this;
+    }
+
+    public UrlFilterFactory setMedia(Boolean media) {
+        this.media = media;
+        return this;
+    }
+
+    public UrlFilterFactory setObject(Boolean object) {
+        this.object = object;
+        return this;
+    }
+
+    public UrlFilterFactory setPing(Boolean ping) {
+        this.ping = ping;
+        return this;
+    }
+
+    public UrlFilterFactory setWebsocket(Boolean websocket) {
+        this.websocket = websocket;
+        return this;
+    }
+
+    public UrlFilterFactory setPopup(Boolean popup) {
+        this.popup = popup;
+        return this;
+    }
+
+    public UrlFilterFactory setOther(Boolean other) {
+        this.other = other;
+        return this;
+    }
+
     public UrlFilterFactory setReferrerDomainWhiteList(List<String> domains) {
         if (domains == null || domains.isEmpty()) {
             referrerDomainWhiteList = null;
@@ -135,6 +196,24 @@ public class UrlFilterFactory {
         return this;
     }
 
+    public UrlFilterFactory setTargetDomainWhiteList(List<String> domains) {
+        if (domains == null || domains.isEmpty()) {
+            targetDomainWhiteList = null;
+        } else {
+            targetDomainWhiteList = new DomainExcluder(domains, true);
+        }
+        return this;
+    }
+
+    public UrlFilterFactory setTargetDomainBlackList(List<String> domains) {
+        if (domains == null || domains.isEmpty()) {
+            targetDomainBlackList = null;
+        } else {
+            targetDomainBlackList = new DomainExcluder(domains, false);
+        }
+        return this;
+    }
+
     public UrlFilterFactory setRedirectParam(String redirectParam) {
         this.redirectParam = redirectParam;
         return this;
@@ -142,6 +221,61 @@ public class UrlFilterFactory {
 
     public UrlFilterFactory setContentSecurityPolicies(String contentSecurityPolicies) {
         this.contentSecurityPolicies = contentSecurityPolicies;
+        return this;
+    }
+
+    public UrlFilterFactory setMatchCase(Boolean matchCase) {
+        this.matchCase = matchCase;
+        return this;
+    }
+
+    public UrlFilterFactory setImportant(Boolean important) {
+        this.important = important;
+        return this;
+    }
+
+    public UrlFilterFactory setBadfilter(Boolean badfilter) {
+        this.badfilter = badfilter;
+        return this;
+    }
+
+    public UrlFilterFactory setBadfilterTarget(String badfilterTarget) {
+        this.badfilterTarget = badfilterTarget;
+        return this;
+    }
+
+    public UrlFilterFactory setAllowDocument(Boolean allowDocument) {
+        this.allowDocument = allowDocument;
+        return this;
+    }
+
+    public UrlFilterFactory setMatchAllUrl(Boolean matchAllUrl) {
+        this.matchAllUrl = matchAllUrl;
+        return this;
+    }
+
+    public UrlFilterFactory setMatchingMethods(List<String> matchingMethods) {
+        this.matchingMethods = (matchingMethods == null || matchingMethods.isEmpty()) ? null : matchingMethods;
+        return this;
+    }
+
+    public UrlFilterFactory setNonMatchingMethods(List<String> nonMatchingMethods) {
+        this.nonMatchingMethods = (nonMatchingMethods == null || nonMatchingMethods.isEmpty()) ? null : nonMatchingMethods;
+        return this;
+    }
+
+    public UrlFilterFactory setRedirectResource(String redirectResource) {
+        this.redirectResource = redirectResource;
+        return this;
+    }
+
+    public UrlFilterFactory setRemoveParam(Boolean removeParam) {
+        this.removeParam = removeParam;
+        return this;
+    }
+
+    public UrlFilterFactory setRemoveParamValue(String removeParamValue) {
+        this.removeParamValue = removeParamValue;
         return this;
     }
 
@@ -153,9 +287,11 @@ public class UrlFilterFactory {
 
         UrlFilter filter = null;
         try {
-            filter = new UrlFilter(priority, definition, domain, matchType, matchString, thirdParty, contentSecurityPolicies);
+            filter = new UrlFilter(priority, definition, domain, matchType, matchString, thirdParty, contentSecurityPolicies, matchCase);
+            filter.validatePatternSyntax();
         } catch (EblockerException e) {
             log.error("Cannot create filter from definition [{}]", definition, e);
+            filter = null;
         }
 
         if (filter != null) {
@@ -167,24 +303,82 @@ public class UrlFilterFactory {
             if (referrerDomainBlackList != null) {
                 filter.addReferrerDomainExcluder(referrerDomainBlackList);
             }
+            if (targetDomainWhiteList != null) {
+                filter.addTargetDomainExcluder(targetDomainWhiteList);
+            }
+            if (targetDomainBlackList != null) {
+                filter.addTargetDomainExcluder(targetDomainBlackList);
+            }
+            if (Boolean.TRUE.equals(important)) {
+                filter.setImportant(Boolean.TRUE);
+            }
+            if (Boolean.TRUE.equals(badfilter)) {
+                filter.setBadfilter(Boolean.TRUE);
+                filter.setBadfilterTarget(badfilterTarget);
+            }
+            if (Boolean.TRUE.equals(allowDocument)) {
+                filter.setAllowDocument(Boolean.TRUE);
+            }
+            if (Boolean.TRUE.equals(matchAllUrl)) {
+                filter.setMatchAllUrl(Boolean.TRUE);
+            }
+            if (matchingMethods != null) {
+                filter.setMatchingMethods(matchingMethods);
+            }
+            if (nonMatchingMethods != null) {
+                filter.setNonMatchingMethods(nonMatchingMethods);
+            }
+            if (redirectResource != null) {
+                filter.setRedirectResource(redirectResource);
+            }
+            if (Boolean.TRUE.equals(removeParam)) {
+                filter.setRemoveParam(Boolean.TRUE);
+                filter.setRemoveParamValue(removeParamValue != null ? removeParamValue : "");
+            }
             addContentTypeRestrictions(filter);
         }
 
         return filter;
     }
 
+    private static final List<ContentType>[] SINGLETON_CONTENT_TYPES = buildSingletonContentTypes();
+
+    @SuppressWarnings("unchecked")
+    private static List<ContentType>[] buildSingletonContentTypes() {
+        ContentType[] values = ContentType.values();
+        List<ContentType>[] result = new List[values.length];
+        for (int i = 0; i < values.length; i++) {
+            result[i] = java.util.Collections.singletonList(values[i]);
+        }
+        return result;
+    }
+
     private void addContentTypeRestrictions(UrlFilter filter) {
-        List<ContentType> matchingContentTypes = new ArrayList<>();
-        List<ContentType> nonMatchingContentTypes = new ArrayList<>();
+        ArrayList<ContentType> matchingContentTypes = new ArrayList<>(4);
+        ArrayList<ContentType> nonMatchingContentTypes = new ArrayList<>(4);
         addContentType(ContentType.DOCUMENT, document, matchingContentTypes, nonMatchingContentTypes);
         addContentType(ContentType.IMAGE, image, matchingContentTypes, nonMatchingContentTypes);
         addContentType(ContentType.SCRIPT, script, matchingContentTypes, nonMatchingContentTypes);
         addContentType(ContentType.STYLESHEET, stylesheet, matchingContentTypes, nonMatchingContentTypes);
         addContentType(ContentType.SUB_DOCUMENT, subDocument, matchingContentTypes, nonMatchingContentTypes);
-        if (!matchingContentTypes.isEmpty()) {
+        addContentType(ContentType.XML_HTTP_REQUEST, xmlHttpRequest, matchingContentTypes, nonMatchingContentTypes);
+        addContentType(ContentType.FONT, font, matchingContentTypes, nonMatchingContentTypes);
+        addContentType(ContentType.MEDIA, media, matchingContentTypes, nonMatchingContentTypes);
+        addContentType(ContentType.OBJECT, object, matchingContentTypes, nonMatchingContentTypes);
+        addContentType(ContentType.PING, ping, matchingContentTypes, nonMatchingContentTypes);
+        addContentType(ContentType.WEBSOCKET, websocket, matchingContentTypes, nonMatchingContentTypes);
+        addContentType(ContentType.POPUP, popup, matchingContentTypes, nonMatchingContentTypes);
+        addContentType(ContentType.OTHER, other, matchingContentTypes, nonMatchingContentTypes);
+        if (matchingContentTypes.size() == 1) {
+            filter.setMatchingContentTypes(SINGLETON_CONTENT_TYPES[matchingContentTypes.get(0).ordinal()]);
+        } else if (!matchingContentTypes.isEmpty()) {
+            matchingContentTypes.trimToSize();
             filter.setMatchingContentTypes(matchingContentTypes);
         }
-        if (!nonMatchingContentTypes.isEmpty()) {
+        if (nonMatchingContentTypes.size() == 1) {
+            filter.setNonMatchingContentTypes(SINGLETON_CONTENT_TYPES[nonMatchingContentTypes.get(0).ordinal()]);
+        } else if (!nonMatchingContentTypes.isEmpty()) {
+            nonMatchingContentTypes.trimToSize();
             filter.setNonMatchingContentTypes(nonMatchingContentTypes);
         }
     }

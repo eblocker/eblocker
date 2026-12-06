@@ -16,9 +16,14 @@
  */
 package org.eblocker.server.icap.transaction.processor;
 
+import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import io.netty.handler.codec.http.FullHttpRequest;
 import io.netty.handler.codec.http.HttpHeaders;
+import org.eblocker.server.common.transaction.ImmutableTransactionContext;
+import org.eblocker.server.common.transaction.TransactionContext;
+import org.eblocker.server.icap.filter.FilterManager;
+import org.eblocker.server.icap.filter.url.QueryParamFilterIndex;
 import org.eblocker.server.icap.transaction.Transaction;
 import org.eblocker.server.icap.transaction.TransactionProcessor;
 import org.slf4j.Logger;
@@ -27,6 +32,7 @@ import org.slf4j.LoggerFactory;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -44,6 +50,17 @@ public class RemoveTrackingParametersProcessor implements TransactionProcessor {
             "action_type_map", "action_ref_map", "gs_l", "mkt_tok", "hmb_campaign", "hmb_source", "hmb_medium", "aff",
             "KNC", "oq", "prmd");
 
+    private final FilterManager filterManager;
+
+    public RemoveTrackingParametersProcessor() {
+        this(null);
+    }
+
+    @Inject
+    public RemoveTrackingParametersProcessor(FilterManager filterManager) {
+        this.filterManager = filterManager;
+    }
+
     @Override
     public boolean process(Transaction transaction) {
         if (transaction.isResponse()) {
@@ -52,7 +69,7 @@ public class RemoveTrackingParametersProcessor implements TransactionProcessor {
         FullHttpRequest request = transaction.getRequest();
         String requestUri = request.uri();
         try {
-            Optional<String> withoutTrackingParameters = removeTrackingParameters(requestUri);
+            Optional<String> withoutTrackingParameters = removeTrackingParameters(requestUri, transaction);
             if (withoutTrackingParameters.isPresent()) {
                 request.setUri(withoutTrackingParameters.get());
                 transaction.setHeadersChanged(true);
@@ -62,7 +79,10 @@ public class RemoveTrackingParametersProcessor implements TransactionProcessor {
             HttpHeaders headers = request.headers();
             String existingReferrer = headers.get(REFERER_HEADER);
             if (existingReferrer != null && !existingReferrer.isBlank()) {
-                Optional<String> refererWithoutTrackingParameters = removeTrackingParameters(existingReferrer);
+                TransactionContext refererContext = new ImmutableTransactionContext(
+                        null, existingReferrer, null, null, null, "text/html",
+                        null, null, false, "document", "none", "navigate", null, "GET", null);
+                Optional<String> refererWithoutTrackingParameters = removeTrackingParameters(existingReferrer, refererContext);
                 if (refererWithoutTrackingParameters.isPresent()) {
                     headers.set(REFERER_HEADER, refererWithoutTrackingParameters.get());
                     transaction.setHeadersChanged(true);
@@ -75,14 +95,47 @@ public class RemoveTrackingParametersProcessor implements TransactionProcessor {
         return true;
     }
 
-    private Optional<String> removeTrackingParameters(String uri) throws MalformedURLException {
+    private Optional<String> removeTrackingParameters(String uri, TransactionContext context) throws MalformedURLException {
+        String workingUri = uri;
+        boolean changed = false;
+        boolean exceptAll = false;
+        Set<String> exemptedParams = Collections.emptySet();
+
+        if (filterManager != null && context != null) {
+            QueryParamFilterIndex queryIndex = filterManager.getQueryParamFilterIndex();
+            if (queryIndex != null && !queryIndex.isEmpty()) {
+                QueryParamFilterIndex.FilterQueryResult result = queryIndex.filterUrlWithResult(workingUri, context);
+                exceptAll = result.isExceptAll();
+                exemptedParams = result.getExemptedParams();
+                if (result.getFilteredUrl().isPresent()) {
+                    workingUri = result.getFilteredUrl().get();
+                    changed = true;
+                }
+            }
+        }
+
+        if (!exceptAll) {
+            Optional<String> legacyPruned = removeLegacyTrackingParameters(workingUri, exemptedParams);
+            if (legacyPruned.isPresent()) {
+                workingUri = legacyPruned.get();
+                changed = true;
+            }
+        }
+
+        return changed ? Optional.of(workingUri) : Optional.empty();
+    }
+
+    private Optional<String> removeLegacyTrackingParameters(String uri, Set<String> exemptedParams) throws MalformedURLException {
         URL url = new URL(uri);
         String query = url.getQuery();
 
         if (query != null) {
             String[] params = query.split("&");
             List<String> nonTrackingParams = Arrays.stream(params)
-                    .filter(param -> !TRACKING_PARAMS.contains(param.split("=", -1)[0]))
+                    .filter(param -> {
+                        String key = param.split("=", -1)[0];
+                        return !TRACKING_PARAMS.contains(key) || (exemptedParams != null && exemptedParams.contains(key));
+                    })
                     .collect(Collectors.toList());
 
             if (params.length != nonTrackingParams.size()) {

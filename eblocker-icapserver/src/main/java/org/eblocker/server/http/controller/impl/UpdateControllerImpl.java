@@ -21,6 +21,7 @@ import com.google.inject.name.Named;
 import com.strategicgains.syntaxe.ValidationEngine;
 import org.eblocker.registration.ProductFeature;
 import org.eblocker.server.common.data.UpdatingStatus;
+import org.eblocker.server.common.scheduler.BlockerUpdateScheduler;
 import org.eblocker.server.common.update.AutomaticUpdater;
 import org.eblocker.server.common.update.AutomaticUpdaterConfiguration;
 import org.eblocker.server.common.update.SystemUpdater;
@@ -53,7 +54,19 @@ public class UpdateControllerImpl implements UpdateController {
     private final SystemStatusService systemStatusService;
     private final ProductInfoService productInfoService;
     private final int secondsBetweenUpdateRequests;
+    private final BlockerUpdateScheduler blockerUpdateScheduler;
     private Instant lastUpdateRequest = null;
+
+    public UpdateControllerImpl(
+            SystemUpdater systemUpdater,
+            AutomaticUpdater autoUpdater,
+            RegistrationService registrationService,
+            SystemStatusService systemStatusService,
+            ProductInfoService productInfoService,
+            int secondsBetweenUpdateRequests
+    ) {
+        this(systemUpdater, autoUpdater, registrationService, systemStatusService, productInfoService, secondsBetweenUpdateRequests, null);
+    }
 
     @Inject
     public UpdateControllerImpl(
@@ -62,7 +75,8 @@ public class UpdateControllerImpl implements UpdateController {
             RegistrationService registrationService,
             SystemStatusService systemStatusService,
             ProductInfoService productInfoService,
-            @Named("update.seconds.between.requests") int secondsBetweenUpdateRequests
+            @Named("update.seconds.between.requests") int secondsBetweenUpdateRequests,
+            BlockerUpdateScheduler blockerUpdateScheduler
     ) {
         this.systemUpdater = systemUpdater;
         this.automaticUpdater = autoUpdater;
@@ -70,6 +84,7 @@ public class UpdateControllerImpl implements UpdateController {
         this.systemStatusService = systemStatusService;
         this.productInfoService = productInfoService;
         this.secondsBetweenUpdateRequests = secondsBetweenUpdateRequests;
+        this.blockerUpdateScheduler = blockerUpdateScheduler;
     }
 
     @Override
@@ -115,6 +130,7 @@ public class UpdateControllerImpl implements UpdateController {
             if (status.isUpdating()) {
                 systemUpdater.startUpdate();
                 status.setUpdating(true);
+                triggerCustomBlockersUpdate();
             } else if (status.isRecovering()) {
                 systemUpdater.startUpdateRecovery();
                 status.setRecovering(true);
@@ -143,6 +159,7 @@ public class UpdateControllerImpl implements UpdateController {
             throw new BadRequestException("Requests too frequent");
         }
         lastUpdateRequest = now;
+        triggerCustomBlockersUpdate();
         try {
             registrationService.checkAndExecuteUpgrade();
         } catch (Exception e) {
@@ -156,6 +173,16 @@ public class UpdateControllerImpl implements UpdateController {
             status.setChecking(true);
         }
         return status;
+    }
+
+    private void triggerCustomBlockersUpdate() {
+        if (blockerUpdateScheduler != null) {
+            try {
+                blockerUpdateScheduler.triggerUpdateAsync();
+            } catch (Exception e) {
+                LOG.warn("Could not trigger immediate custom filter list update", e);
+            }
+        }
     }
 
     private String formatDate(LocalDateTime time) {

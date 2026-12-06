@@ -98,7 +98,7 @@ public class UpdateTask implements Runnable {
         Path path = Paths.get(definition.getFile());
         try {
             if (definition.getUrl() != null) {
-                download(definition.getUrl(), path);
+                download(definition, path);
             }
             if (newBlocker) {
                 int referenceId;
@@ -126,11 +126,19 @@ public class UpdateTask implements Runnable {
         }
     }
 
-    private void download(String url, Path path) throws IOException {
+    private void download(ExternalDefinition definition, Path path) throws IOException {
         Path tempPath = Files.createTempFile(BlockerService.class.getSimpleName(), ".tmp");
-        try (InputStream in = httpClient.download(url)) {
-            try (OutputStream out = Files.newOutputStream(tempPath)) {
-                ByteStreams.copy(in, out);
+        try {
+            if (definition.getType() == Type.PATTERN && definition.getFormat() == Format.EASYLIST) {
+                try (OutputStream out = Files.newOutputStream(tempPath)) {
+                    org.eblocker.server.icap.filter.easylist.EasyListIncludeExpander.expand(
+                            definition.getUrl(), httpClient::download, out);
+                }
+            } else {
+                try (InputStream in = httpClient.download(definition.getUrl());
+                     OutputStream out = Files.newOutputStream(tempPath)) {
+                    ByteStreams.copy(in, out);
+                }
             }
             Files.move(tempPath, path, StandardCopyOption.REPLACE_EXISTING);
         } finally {

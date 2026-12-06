@@ -134,4 +134,51 @@ public class RemoveTrackingParametersProcessorTest {
 
         assertEquals("https://bar.com/?x=y", request.headers().get("Referer"));
     }
+
+    @Test
+    public void process_applies_filter_list_removeparam_and_respects_exceptions() throws Exception {
+        String rules = String.join("\n",
+                "$removeparam=pjclid",
+                "$removeparam=/^__s=[A-Za-z0-9]{6\\,}/",
+                "||stripall.example^$removeparam",
+                "@@||exempt.example^$removeparam",
+                "@@||partial.example^$removeparam=gclid"
+        );
+        java.util.List<org.eblocker.server.icap.filter.Filter> parsed =
+                new org.eblocker.server.icap.filter.FilterParser(org.eblocker.server.icap.filter.easylist.EasyListLineParser::new)
+                        .parse(new java.io.ByteArrayInputStream(rules.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+        org.eblocker.server.icap.filter.url.QueryParamFilterIndex qpIndex =
+                org.eblocker.server.icap.filter.url.QueryParamFilterIndex.fromFilters(parsed);
+
+        org.eblocker.server.icap.filter.FilterManager fm = Mockito.mock(org.eblocker.server.icap.filter.FilterManager.class);
+        Mockito.when(fm.getQueryParamFilterIndex()).thenReturn(qpIndex);
+        RemoveTrackingParametersProcessor processor = new RemoveTrackingParametersProcessor(fm);
+
+        // Strips custom $removeparam + regex + legacy gclid while preserving legitimate param
+        FullHttpRequest req1 = makeRequest("https://news.example/article?pjclid=abc&__s=12345678&gclid=xyz&id=42");
+        Transaction tx1 = mockTx(req1);
+        processor.process(tx1);
+        assertEquals("https://news.example/article?id=42", req1.uri());
+
+        // @@||exempt.example^$removeparam exempts ALL tracking params including legacy gclid
+        FullHttpRequest req2 = makeRequest("https://exempt.example/checkout?pjclid=abc&gclid=xyz&id=42");
+        Transaction tx2 = mockTx(req2);
+        processor.process(tx2);
+        assertEquals("https://exempt.example/checkout?pjclid=abc&gclid=xyz&id=42", req2.uri());
+
+        // @@||partial.example^$removeparam=gclid preserves gclid while still stripping pjclid
+        FullHttpRequest req3 = makeRequest("https://partial.example/p?pjclid=abc&gclid=xyz&id=42");
+        Transaction tx3 = mockTx(req3);
+        processor.process(tx3);
+        assertEquals("https://partial.example/p?gclid=xyz&id=42", req3.uri());
+    }
+
+    private Transaction mockTx(FullHttpRequest req) {
+        Transaction tx = Mockito.mock(Transaction.class);
+        Mockito.when(tx.getRequest()).thenReturn(req);
+        Mockito.when(tx.getUrl()).thenReturn(req.uri());
+        Mockito.when(tx.getAccept()).thenReturn("text/html");
+        Mockito.when(tx.getSecFetchDest()).thenReturn("document");
+        return tx;
+    }
 }

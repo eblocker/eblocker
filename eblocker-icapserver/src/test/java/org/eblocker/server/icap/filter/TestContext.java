@@ -28,6 +28,13 @@ public class TestContext implements TransactionContext {
 
     private final String accept;
 
+    private String secFetchDest;
+    private String secFetchSite;
+    private String secFetchMode;
+    private String origin;
+    private String httpMethod;
+    private String xRequestedWith;
+
     public TestContext(String url) {
         this.url = url;
         this.referrer = null;
@@ -38,6 +45,36 @@ public class TestContext implements TransactionContext {
         this.url = url;
         this.referrer = referrer;
         this.accept = accept;
+    }
+
+    public TestContext withSecFetchDest(String secFetchDest) {
+        this.secFetchDest = secFetchDest;
+        return this;
+    }
+
+    public TestContext withSecFetchSite(String secFetchSite) {
+        this.secFetchSite = secFetchSite;
+        return this;
+    }
+
+    public TestContext withSecFetchMode(String secFetchMode) {
+        this.secFetchMode = secFetchMode;
+        return this;
+    }
+
+    public TestContext withOrigin(String origin) {
+        this.origin = origin;
+        return this;
+    }
+
+    public TestContext withHttpMethod(String httpMethod) {
+        this.httpMethod = httpMethod;
+        return this;
+    }
+
+    public TestContext withXRequestedWith(String xRequestedWith) {
+        this.xRequestedWith = xRequestedWith;
+        return this;
     }
 
     @Override
@@ -56,6 +93,36 @@ public class TestContext implements TransactionContext {
     }
 
     @Override
+    public String getSecFetchDest() {
+        return secFetchDest;
+    }
+
+    @Override
+    public String getSecFetchSite() {
+        return secFetchSite;
+    }
+
+    @Override
+    public String getSecFetchMode() {
+        return secFetchMode;
+    }
+
+    @Override
+    public String getOrigin() {
+        return origin;
+    }
+
+    @Override
+    public String getHttpMethod() {
+        return httpMethod;
+    }
+
+    @Override
+    public String getXRequestedWith() {
+        return xRequestedWith;
+    }
+
+    @Override
     public String getDomain() {
         if (url == null)
             return null;
@@ -64,32 +131,47 @@ public class TestContext implements TransactionContext {
 
     @Override
     public String getReferrerHostname() {
-        if (referrer == null)
-            return null;
-        return UrlUtils.getHostname(referrer);
+        if (referrer != null && !referrer.isEmpty()) {
+            return UrlUtils.getHostname(referrer);
+        }
+        if (origin != null && !origin.isEmpty()) {
+            return UrlUtils.getHostname(origin);
+        }
+        return null;
     }
 
     @Override
     public String getSessionId() {
-        // TODO Auto-generated method stub
         return null;
     }
 
     @Override
     public Decision getDecision() {
-        // TODO Auto-generated method stub
         return null;
     }
 
     @Override
     public String getRedirectTarget() {
-        // TODO Auto-generated method stub
         return null;
     }
 
     @Override
     public boolean isThirdParty() {
-        return !UrlUtils.isSameDomain(getDomain(), getReferrerHostname());
+        if (secFetchSite != null) {
+            if ("cross-site".equalsIgnoreCase(secFetchSite)) {
+                return true;
+            }
+            if ("same-origin".equalsIgnoreCase(secFetchSite)
+                    || "same-site".equalsIgnoreCase(secFetchSite)
+                    || "none".equalsIgnoreCase(secFetchSite)) {
+                return false;
+            }
+        }
+        String refHost = getReferrerHostname();
+        if (refHost == null) {
+            return false;
+        }
+        return !UrlUtils.isSameSite(UrlUtils.getHostname(url), refHost);
     }
 
 }

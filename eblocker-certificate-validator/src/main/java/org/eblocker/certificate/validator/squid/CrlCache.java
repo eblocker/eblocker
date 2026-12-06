@@ -46,6 +46,7 @@ import java.util.concurrent.ExecutionException;
 public class CrlCache {
     private static final Logger log = LoggerFactory.getLogger(CrlCache.class);
     private static final Logger STATUS_LOG = LoggerFactory.getLogger("STATUS");
+    private static final int MAX_CRL_BYTES = 4 * 1024 * 1024;
     private final Clock clock;
     private final HttpUrlConnectionBuilderFactory connectionBuilderFactory;
     private final long maximumAge;
@@ -59,6 +60,7 @@ public class CrlCache {
         cache = CacheBuilder.newBuilder()
                 .maximumSize(maximumSize)
                 .concurrencyLevel(concurrencyLevel)
+                .softValues()
                 .removalListener(notification -> log.info("evicted entry: {}", notification.getKey()))
                 .recordStats()
                 .build(new CacheLoader<String, Entry>() {
@@ -76,9 +78,14 @@ public class CrlCache {
 
     public CRL get(String url) {
         try {
-            return cache.get(url).crl;
+            Entry entry = cache.get(url);
+            return entry != null ? entry.crl : null;
         } catch (ExecutionException e) {
             log.warn("failed to load crl from {}", url, e);
+            return null;
+        } catch (com.google.common.util.concurrent.ExecutionError | OutOfMemoryError e) {
+            log.warn("skipping oversized/oom crl from {}", url, e);
+            cache.invalidate(url);
             return null;
         }
     }
@@ -117,7 +124,7 @@ public class CrlCache {
                 e.crl = newEntry.crl;
                 log.info("refreshed {} (next update: {}, last modified: {}, next check: {})", url, crl.getNextUpdate(), new Date(e.lastModified), new Date(now + maximumAge));
                 return true;
-            } catch (Exception ex) {
+            } catch (Exception | OutOfMemoryError ex) {
                 log.warn("refreshing crl failed", ex);
                 return false;
             }
@@ -155,7 +162,7 @@ public class CrlCache {
         new Thread(() -> {
             try {
                 readEntriesFromStream(in);
-            } catch (IOException e) {
+            } catch (IOException | OutOfMemoryError e) {
                 STATUS_LOG.error("failed restoring entries", e);
             } finally {
                 try {
@@ -176,11 +183,11 @@ public class CrlCache {
                 long lastCheck = oin.readLong();
                 long lastModified = oin.readLong();
                 int length = oin.readInt();
-                byte[] encodedValue = new byte[length];
-                int readBytes = oin.read(encodedValue);
-                if (readBytes != length) {
-                    throw new IOException("expected " + length + " bytes but got " + readBytes);
+                if (length <= 0 || length > MAX_CRL_BYTES) {
+                    throw new IOException("skipping cached crl with invalid/oversized length " + length + " for " + key);
                 }
+                byte[] encodedValue = new byte[length];
+                oin.readFully(encodedValue);
                 log.debug("found {} bytes for entry {}", length, key);
                 CertificateFactory certificateFactory = CertificateFactory.getInstance("X.509");
                 CRL crl = certificateFactory.generateCRL(new ByteArrayInputStream(encodedValue));
@@ -210,19 +217,40 @@ public class CrlCache {
                 throw new IOException("downloading crl " + url + " failed: " + connection.getResponseCode());
             }
 
+            long contentLength = connection.getContentLengthLong();
+            if (contentLength > MAX_CRL_BYTES) {
+                throw new IOException("crl " + url + " exceeds max size (" + contentLength + " > " + MAX_CRL_BYTES + ")");
+            }
+
             long lastModifiedResponse = connection.getLastModified();
             if (lastModifiedResponse == 0) {
                 lastModifiedResponse = clock.millis();
             }
 
+            byte[] crlBytes = readBounded(connection.getInputStream(), MAX_CRL_BYTES, url);
             CertificateFactory certificateFactory = CertificateFactory.getInstance("X.509");
-            CRL crl = certificateFactory.generateCRL(connection.getInputStream());
+            CRL crl = certificateFactory.generateCRL(new ByteArrayInputStream(crlBytes));
             return new Entry(clock.millis(), lastModifiedResponse, crl);
         } finally {
             if (connection != null) {
                 connection.disconnect();
             }
         }
+    }
+
+    private static byte[] readBounded(InputStream in, int maxBytes, String url) throws IOException {
+        java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream(8192);
+        byte[] buf = new byte[8192];
+        int total = 0;
+        int n;
+        while ((n = in.read(buf)) != -1) {
+            total += n;
+            if (total > maxBytes) {
+                throw new IOException("crl " + url + " exceeds max size (" + maxBytes + " bytes)");
+            }
+            out.write(buf, 0, n);
+        }
+        return out.toByteArray();
     }
 
     private class Entry {

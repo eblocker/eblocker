@@ -363,9 +363,11 @@ public class CertificateValidatorApp {
                     responseQueue.add(response);
                 } else {
                     LOG.error("parsed response was null!");
+                    responseQueue.add(new CertificateValidationResponse(request, useConcurrency, false));
                 }
-            } catch (Exception e) {
-                STATUS_LOG.error("unexpected error", e);
+            } catch (Throwable t) {
+                STATUS_LOG.error("unexpected error validating request {}", request.getId(), t);
+                responseQueue.add(new CertificateValidationResponse(request, useConcurrency, false));
             }
         }
     }

@@ -25,7 +25,13 @@ import org.eblocker.server.common.data.systemstatus.SubSystem;
 import org.eblocker.server.common.squid.FailedConnection;
 import org.eblocker.server.common.squid.SquidWarningService;
 import org.eblocker.server.common.startup.SubSystemService;
+import org.eblocker.server.common.transaction.Decision;
+import org.eblocker.server.common.transaction.TransactionContext;
 import org.eblocker.server.http.ssl.AppWhitelistModule;
+import org.eblocker.server.icap.filter.Category;
+import org.eblocker.server.icap.filter.Filter;
+import org.eblocker.server.icap.filter.FilterManager;
+import org.eblocker.server.icap.filter.FilterResult;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -90,6 +96,7 @@ public class AutoTrustAppService implements SquidWarningService.FailedConnection
         DEPTH_ZERO_SELF_SIGNED_CERT("crtvd:18:X509_V_ERR_DEPTH_ZERO_SELF_SIGNED_CERT", true),
         SELF_SIGNED_CERT_IN_CHAIN("crtvd:19:X509_V_ERR_SELF_SIGNED_CERT_IN_CHAIN", true),
         CERT_UNTRUSTED("crtvd:27:X509_V_ERR_CERT_UNTRUSTED", true), // TODO: also seen for 5thmarket.info, which is a tracker, and for bzz.ch (web only)
+        BAD_CERTIFICATE("SQUID_TLS_ERR_ACCEPT+TLS_LIB_ERR=A000412+TLS_IO_ERR=1:failure", false),
         CERTIFICATE_UNKNOWN("SQUID_TLS_ERR_ACCEPT+TLS_LIB_ERR=A000416+TLS_IO_ERR=1:failure", true), // TODO seen for www.srf.ch
         UNKNOWN_CA("SQUID_TLS_ERR_ACCEPT+TLS_LIB_ERR=A000418+TLS_IO_ERR=1:failure", true),
         ILLEGAL_PARAMETER("SQUID_TLS_ERR_ACCEPT+TLS_LIB_ERR=A000417+TLS_IO_ERR=1:failure", false),
@@ -99,7 +106,6 @@ public class AutoTrustAppService implements SquidWarningService.FailedConnection
         SSL_ERROR_SYSCALL("SQUID_TLS_ERR_ACCEPT+TLS_IO_ERR=5:system call failure", false);
 
         // Not seen with Squid 7.1 yet:
-        //BAD_CERTIFICATE("ssl:1:error:14094412:SSL routines:ssl3_read_bytes:sslv3 alert bad certificate", true), // TODO seen for lookaside.facebook.com, i.instagram.com, graph.instagram.com, graph.facebook.com so is this really a isCertError?
         //UNSUPPORTED_PROTOCOL("ssl:1:error:14209102:SSL routines:tls_early_post_process_client_hello:unsupported protocol", true),
         //NO_ERROR("io:0:(0) No error.", false),
         //BROKEN_PIPE("io:32:(32) Broken pipe", false),
@@ -141,6 +147,7 @@ public class AutoTrustAppService implements SquidWarningService.FailedConnection
     private final AppModuleService appModuleService;
     private final DomainBlockingService domainBlockingService;
     private final DeviceService deviceService;
+    private volatile FilterManager filterManager;
     private final Map<String, List<Instant>> pendingDomains = new ConcurrentHashMap<>();
     private final SuccessfulSSLDomains successfulSSLDomains = new SuccessfulSSLDomains(1000, 100, 0.001);
 
@@ -156,6 +163,23 @@ public class AutoTrustAppService implements SquidWarningService.FailedConnection
         squidWarningService.addListener(this);
     }
 
+    @Inject(optional = true)
+    public void setFilterManager(FilterManager filterManager) {
+        this.filterManager = filterManager;
+    }
+
+    @org.eblocker.server.common.startup.SubSystemInit
+    public void init() {
+        try {
+            AppWhitelistModule autoTrustAppModule = getAutoTrustAppModule();
+            if (autoTrustAppModule != null) {
+                purgeBlockedAutoTrustDomains(autoTrustAppModule);
+            }
+        } catch (Exception e) {
+            log.warn("Initial AutoTrustApp blocked-domain purge skipped: {}", e.getMessage());
+        }
+    }
+
     @Override
     public void onChange(List<FailedConnection> failedConnections) {
         updateFromAllFailedConnections(failedConnections);
@@ -163,7 +187,7 @@ public class AutoTrustAppService implements SquidWarningService.FailedConnection
 
     private void updateFromAllFailedConnections(List<FailedConnection> failedConnections) {
         AppWhitelistModule autoTrustAppModule = getAutoTrustAppModule();
-        List<String> existingWhitelistedDomains = autoTrustAppModule.getWhitelistedDomains();
+        List<String> existingWhitelistedDomains = purgeBlockedAutoTrustDomains(autoTrustAppModule);
 
         List<SSLWhitelistUrl> newWhiteListUrls =
                 failedConnections.stream()
@@ -188,6 +212,36 @@ public class AutoTrustAppService implements SquidWarningService.FailedConnection
         }
 
         pruneTooOldPendingDomains();
+    }
+
+    private List<String> purgeBlockedAutoTrustDomains(AppWhitelistModule autoTrustAppModule) {
+        List<String> existing = autoTrustAppModule.getWhitelistedDomains();
+        if (existing == null || existing.isEmpty()) {
+            return existing != null ? existing : Collections.emptyList();
+        }
+        List<String> kept = new ArrayList<>(existing.size());
+        List<String> removed = null;
+        for (String entry : existing) {
+            if (entry == null) {
+                continue;
+            }
+            String normalized = entry.startsWith(".") ? entry.substring(1) : entry;
+            if (isBlocked(normalized) || isExplicitlyExcluded(normalized)) {
+                if (removed == null) {
+                    removed = new ArrayList<>();
+                }
+                removed.add(entry);
+            } else {
+                kept.add(entry);
+            }
+        }
+        if (removed != null && !removed.isEmpty()) {
+            log.info("Purging {} blocked ad/tracker domains from AutoTrustApp SSL bypass: {}", removed.size(), removed);
+            autoTrustAppModule.setWhitelistedDomains(kept);
+            appModuleService.update(autoTrustAppModule, autoTrustAppModule.getId());
+            return kept;
+        }
+        return existing;
     }
 
     private Optional<String> processDomain(String domain, FailedConnection fc) {
@@ -303,11 +357,59 @@ public class AutoTrustAppService implements SquidWarningService.FailedConnection
     }
 
     private boolean isBlocked(String domain) {
-        boolean blocked = domainBlockingService.isDomainBlockedByMalwareAdsTrackersFilters(domain).isBlocked();
+        if (domain == null || domain.isEmpty()) {
+            return false;
+        }
+        DomainBlockingService.Decision decision = domainBlockingService.isDomainBlockedByMalwareAdsTrackersFilters(domain);
+        boolean blocked = decision != null && decision.isBlocked();
+        if (!blocked) {
+            blocked = isBlockedByPatternFilters(domain);
+        }
         if (blocked) {
             log.trace("Domain is blocked: {}", domain);
         }
         return blocked;
+    }
+
+    private boolean isBlockedByPatternFilters(String domain) {
+        FilterManager fm = this.filterManager;
+        if (fm == null) {
+            return false;
+        }
+        String normalized = domain.toLowerCase(java.util.Locale.ROOT);
+        if (normalized.startsWith(".")) {
+            normalized = normalized.substring(1);
+        }
+        if (normalized.isEmpty()) {
+            return false;
+        }
+        final String host = normalized;
+        final String probeUrl = "https://" + host + "/";
+        TransactionContext probeContext = new TransactionContext() {
+            @Override public String getSessionId() { return "autotrust-probe"; }
+            @Override public String getUrl() { return probeUrl; }
+            @Override public String getDomain() { return host; }
+            @Override public String getReferrer() { return "https://eblocker-autotrust-probe.invalid/"; }
+            @Override public String getReferrerHostname() { return "eblocker-autotrust-probe.invalid"; }
+            @Override public String getAccept() { return "*/*"; }
+            @Override public Decision getDecision() { return Decision.NO_DECISION; }
+            @Override public String getRedirectTarget() { return null; }
+            @Override public boolean isThirdParty() { return true; }
+        };
+        for (Category category : new Category[] { Category.ADS, Category.TRACKER_BLOCKER, Category.MALWARE }) {
+            try {
+                Filter filter = fm.getFilter(category);
+                if (filter != null) {
+                    FilterResult result = filter.filter(probeContext);
+                    if (result != null && result.getDecision() == Decision.BLOCK) {
+                        return true;
+                    }
+                }
+            } catch (Exception e) {
+                log.debug("Pattern filter probe failed for {} in {}: {}", host, category, e.getMessage());
+            }
+        }
+        return false;
     }
 
     private boolean isDomainAlreadySucessful(String domain) {

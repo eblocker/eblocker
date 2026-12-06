@@ -16,14 +16,17 @@
  */
 package org.eblocker.server.icap.filter;
 
-import org.apache.commons.io.IOUtils;
+import org.eblocker.server.icap.filter.easylist.EasyListPreprocessor;
 
+import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
-import java.util.stream.Collectors;
 
 public class FilterParser {
 
@@ -34,10 +37,31 @@ public class FilterParser {
     }
 
     public List<Filter> parse(InputStream in) throws IOException {
-        return IOUtils.readLines(in).stream()
-                .map(line -> lineParserSupplier.get().parseLine(line))
-                .filter(Objects::nonNull)
-                .collect(Collectors.toList());
+        List<Filter> filters = new ArrayList<>();
+        parse(in, filters::add);
+        return filters;
+    }
+
+    public void parse(InputStream in, Consumer<Filter> consumer) throws IOException {
+        parse(in, consumer, null);
+    }
+
+    public void parse(InputStream in, Consumer<Filter> consumer, Consumer<String> rawLineObserver) throws IOException {
+        EasyListPreprocessor preprocessor = new EasyListPreprocessor();
+        BufferedReader reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8), 16384);
+        String line;
+        while ((line = reader.readLine()) != null) {
+            if (!preprocessor.shouldProcessLine(line)) {
+                continue;
+            }
+            if (rawLineObserver != null) {
+                rawLineObserver.accept(line);
+            }
+            Filter parsed = lineParserSupplier.get().parseLine(line);
+            if (parsed != null) {
+                consumer.accept(parsed);
+            }
+        }
     }
 
 }

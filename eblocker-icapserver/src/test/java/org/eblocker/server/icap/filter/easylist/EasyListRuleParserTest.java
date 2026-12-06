@@ -33,10 +33,13 @@ public class EasyListRuleParserTest {
     public void test() {
         assertBlock("&ad_box_", "http://www.example.com/some/page&ad_box_=foobar");
 
-        assertBlock("||sascdn.com^$third-party", "http://ced.sascdn.com/diff/251/3790622/vw_caddy_teaser_961x120.jpg");
-        assertBlock("||sascdn.com^$third-party", "http://www.sascdn.com/diff/251/3790622/vw_caddy_teaser_961x120.jpg");
-        assertBlock("||sascdn.com^$third-party", "http://sascdn.com/diff/251/3790622/vw_caddy_teaser_961x120.jpg");
-        assertBlock("||sascdn.com^$third-party", "http://www.foobar.sascdn.com/diff/251/3790622/vw_caddy_teaser_961x120.jpg");
+        String thirdPartyReferrer = "http://www.example.com/";
+        assertFilter("||sascdn.com^$third-party", "http://ced.sascdn.com/diff/251/3790622/vw_caddy_teaser_961x120.jpg", thirdPartyReferrer, null, Decision.BLOCK);
+        assertFilter("||sascdn.com^$third-party", "http://www.sascdn.com/diff/251/3790622/vw_caddy_teaser_961x120.jpg", thirdPartyReferrer, null, Decision.BLOCK);
+        assertFilter("||sascdn.com^$third-party", "http://sascdn.com/diff/251/3790622/vw_caddy_teaser_961x120.jpg", thirdPartyReferrer, null, Decision.BLOCK);
+        assertFilter("||sascdn.com^$third-party", "http://www.foobar.sascdn.com/diff/251/3790622/vw_caddy_teaser_961x120.jpg", thirdPartyReferrer, null, Decision.BLOCK);
+        // Without a third-party referrer, $third-party must not block direct first-party requests
+        assertFilter("||sascdn.com^$third-party", "http://sascdn.com/", null, null, Decision.NO_DECISION);
     }
 
     @Test
@@ -185,9 +188,9 @@ public class EasyListRuleParserTest {
     }
 
     @Test
-    public void testIgnoringPopupRules() {
+    public void testPopupRuleMatchesOnlyCrossSiteNavigations() {
         Filter rule = new EasyListLineParser().parseLine("||shortpixel.ai^$popup");
-        Assert.assertNull(rule);
+        Assert.assertNotNull(rule);
     }
 
     @Test
@@ -217,8 +220,10 @@ public class EasyListRuleParserTest {
     @Test
     public void endMatchWithOption() {
         String definition = "/ad.php|$object";
-        assertFilter(definition, "https://example.com/path/ad.php?extra", null, null, Decision.NO_DECISION);
-        assertFilter(definition, "https://example.com/path/ad.php", null, null, Decision.BLOCK);
+        assertFilter(definition, "https://example.com/path/ad.php?extra", null, "application/x-shockwave-flash", Decision.NO_DECISION);
+        assertFilter(definition, "https://example.com/path/ad.php", null, "application/x-shockwave-flash", Decision.BLOCK);
+        // Non-object request must NOT be overblocked by $object
+        assertFilter(definition, "https://example.com/path/ad.php", null, "text/html", Decision.NO_DECISION);
     }
 
     @Test

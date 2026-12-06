@@ -56,12 +56,57 @@ public class HttpTransactionContext implements TransactionContext {
     @Override
     public String getReferrerHostname() {
         String referrer = getReferrer();
-        return referrer != null ? UrlUtils.getHostname(getReferrer()) : null;
+        if (referrer != null && !referrer.isEmpty()) {
+            try {
+                return UrlUtils.getHostname(referrer);
+            } catch (Exception ignored) {
+                // fall through to Origin
+            }
+        }
+        String origin = getOrigin();
+        if (origin != null && !origin.isEmpty() && !"null".equalsIgnoreCase(origin)) {
+            try {
+                return UrlUtils.getHostname(origin);
+            } catch (Exception ignored) {
+                // ignore malformed Origin
+            }
+        }
+        return null;
     }
 
     @Override
     public String getAccept() {
         return request.headers().get(HttpHeaders.Names.ACCEPT);
+    }
+
+    @Override
+    public String getSecFetchDest() {
+        return request.headers().get("Sec-Fetch-Dest");
+    }
+
+    @Override
+    public String getSecFetchSite() {
+        return request.headers().get("Sec-Fetch-Site");
+    }
+
+    @Override
+    public String getSecFetchMode() {
+        return request.headers().get("Sec-Fetch-Mode");
+    }
+
+    @Override
+    public String getOrigin() {
+        return request.headers().get(HttpHeaders.Names.ORIGIN);
+    }
+
+    @Override
+    public String getHttpMethod() {
+        return request.method() != null ? request.method().name() : null;
+    }
+
+    @Override
+    public String getXRequestedWith() {
+        return request.headers().get("X-Requested-With");
     }
 
     @Override
@@ -76,6 +121,21 @@ public class HttpTransactionContext implements TransactionContext {
 
     @Override
     public boolean isThirdParty() {
-        return !UrlUtils.isSameDomain(getDomain(), getReferrerHostname());
+        String secFetchSite = getSecFetchSite();
+        if (secFetchSite != null) {
+            if ("cross-site".equalsIgnoreCase(secFetchSite)) {
+                return true;
+            }
+            if ("same-origin".equalsIgnoreCase(secFetchSite)
+                    || "same-site".equalsIgnoreCase(secFetchSite)
+                    || "none".equalsIgnoreCase(secFetchSite)) {
+                return false;
+            }
+        }
+        String refHost = getReferrerHostname();
+        if (refHost == null) {
+            return false;
+        }
+        return !UrlUtils.isSameSite(UrlUtils.getHostname(request.uri()), refHost);
     }
 }

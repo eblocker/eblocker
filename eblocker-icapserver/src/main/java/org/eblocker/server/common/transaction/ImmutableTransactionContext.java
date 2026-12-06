@@ -27,8 +27,20 @@ public class ImmutableTransactionContext implements TransactionContext {
     private final Decision decision;
     private final String redirectTarget;
     private final boolean thirdParty;
+    private final String secFetchDest;
+    private final String secFetchSite;
+    private final String secFetchMode;
+    private final String origin;
+    private final String httpMethod;
+    private final String xRequestedWith;
 
     public ImmutableTransactionContext(String sessionId, String url, String referrer, String domain, String referrerHostname, String accept, Decision decision, String redirectTarget, boolean thirdParty) {
+        this(sessionId, url, referrer, domain, referrerHostname, accept, decision, redirectTarget, thirdParty,
+                null, null, null, null, null, null);
+    }
+
+    public ImmutableTransactionContext(String sessionId, String url, String referrer, String domain, String referrerHostname, String accept, Decision decision, String redirectTarget, boolean thirdParty,
+                                       String secFetchDest, String secFetchSite, String secFetchMode, String origin, String httpMethod, String xRequestedWith) {
         this.sessionId = sessionId;
         this.url = url;
         this.referrer = referrer;
@@ -38,6 +50,12 @@ public class ImmutableTransactionContext implements TransactionContext {
         this.decision = decision;
         this.redirectTarget = redirectTarget;
         this.thirdParty = thirdParty;
+        this.secFetchDest = secFetchDest;
+        this.secFetchSite = secFetchSite;
+        this.secFetchMode = secFetchMode;
+        this.origin = origin;
+        this.httpMethod = httpMethod;
+        this.xRequestedWith = xRequestedWith;
     }
 
     public ImmutableTransactionContext(TransactionContext context) {
@@ -50,6 +68,12 @@ public class ImmutableTransactionContext implements TransactionContext {
         decision = context.getDecision();
         redirectTarget = context.getRedirectTarget();
         this.thirdParty = context.isThirdParty();
+        this.secFetchDest = context.getSecFetchDest();
+        this.secFetchSite = context.getSecFetchSite();
+        this.secFetchMode = context.getSecFetchMode();
+        this.origin = context.getOrigin();
+        this.httpMethod = context.getHttpMethod();
+        this.xRequestedWith = context.getXRequestedWith();
     }
 
     @Override
@@ -95,6 +119,36 @@ public class ImmutableTransactionContext implements TransactionContext {
     @Override
     public boolean isThirdParty() {
         return thirdParty;
+    }
+
+    @Override
+    public String getSecFetchDest() {
+        return secFetchDest;
+    }
+
+    @Override
+    public String getSecFetchSite() {
+        return secFetchSite;
+    }
+
+    @Override
+    public String getSecFetchMode() {
+        return secFetchMode;
+    }
+
+    @Override
+    public String getOrigin() {
+        return origin;
+    }
+
+    @Override
+    public String getHttpMethod() {
+        return httpMethod;
+    }
+
+    @Override
+    public String getXRequestedWith() {
+        return xRequestedWith;
     }
 
 }

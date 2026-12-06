@@ -201,13 +201,55 @@ public class UrlUtils {
         return (hostname != null
                 && domain != null
                 && (
-                hostname.equals(domain)
+                hostname.equalsIgnoreCase(domain)
                         ||
                         hostname.length() > domain.length()
-                                && hostname.endsWith(domain)
+                                && hostname.regionMatches(true, hostname.length() - domain.length(), domain, 0, domain.length())
                                 && hostname.charAt(hostname.length() - domain.length() - 1) == '.'
         )
         );
+    }
+
+    /**
+     * Extracts the registrable domain (eTLD+1) using Guava's Public Suffix List,
+     * falling back safely for IP addresses, localhost, and non-standard hostnames.
+     */
+    public static String getRegistrableDomain(String hostname) {
+        if (hostname == null || hostname.isEmpty()) {
+            return null;
+        }
+        String lower = hostname.toLowerCase(java.util.Locale.ROOT);
+        if (lower.endsWith(".")) {
+            lower = lower.substring(0, lower.length() - 1);
+        }
+        if (lower.isEmpty()) {
+            return null;
+        }
+        try {
+            com.google.common.net.InternetDomainName idn = com.google.common.net.InternetDomainName.from(lower);
+            if (idn.isUnderPublicSuffix()) {
+                return idn.topPrivateDomain().toString();
+            }
+            if (idn.isPublicSuffix()) {
+                return idn.toString();
+            }
+        } catch (IllegalArgumentException | IllegalStateException ignored) {
+            // IP address, single-label host, or non-ICANN host: fall through
+        }
+        String fallback = getDomain(lower);
+        return fallback != null ? fallback : lower;
+    }
+
+    /**
+     * Checks whether two hostnames share the same registrable domain (eTLD+1).
+     */
+    public static boolean isSameSite(String hostA, String hostB) {
+        if (hostA == null || hostB == null) {
+            return false;
+        }
+        String regA = getRegistrableDomain(hostA);
+        String regB = getRegistrableDomain(hostB);
+        return regA != null && regA.equalsIgnoreCase(regB);
     }
 
     /**

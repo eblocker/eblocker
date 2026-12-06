@@ -49,8 +49,10 @@ class ContentMatchers {
     }
 
     private static ContentMatcher createMatcher(String name, Properties properties) {
-        String contentTypes[] = properties.getProperty(name + ".contentTypes").split(" ");
-        String suffixes[] = properties.getProperty(name + ".suffixes").split(" ");
+        String ctProp = properties.getProperty(name + ".contentTypes", "").trim();
+        String sufProp = properties.getProperty(name + ".suffixes", "").trim();
+        String[] contentTypes = ctProp.isEmpty() ? new String[0] : ctProp.split("\\s+");
+        String[] suffixes = sufProp.isEmpty() ? new String[0] : sufProp.split("\\s+");
         return new ContentMatcher(contentTypes, suffixes);
     }
 }

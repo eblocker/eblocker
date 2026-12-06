@@ -26,6 +26,7 @@ import org.slf4j.LoggerFactory;
 import java.math.BigInteger;
 import java.util.Iterator;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 @Singleton
@@ -38,10 +39,11 @@ public class SslCertificateClientInstallationTracker {
 
     private final SslService sslService;
 
-    private BigInteger caSerialNumber;
-    private BigInteger renewalCaSerialNumber;
+    private volatile BigInteger caSerialNumber;
+    private volatile BigInteger renewalCaSerialNumber;
 
     private Map<Key, Boolean> certificateStatus;
+    private final Set<Key> verifiedByHttpsTraffic = ConcurrentHashMap.newKeySet();
 
     @Inject
     public SslCertificateClientInstallationTracker(SslService sslService) {
@@ -68,8 +70,35 @@ public class SslCertificateClientInstallationTracker {
     }
 
     public void markCertificateAsInstalled(String deviceId, String userAgent, BigInteger serialNumber, boolean isInstalled) {
+        if (deviceId == null || userAgent == null || serialNumber == null) {
+            return;
+        }
+        Key key = new Key(serialNumber, deviceId, userAgent);
+        if (!isInstalled && verifiedByHttpsTraffic.contains(key)) {
+            log.debug("ignoring false-negative certificate check for {} / {} (serial {} already verified by decrypted HTTPS traffic)",
+                    deviceId, userAgent, serialNumber);
+            return;
+        }
         log.debug("marking certificate {} as {} for {} / {}", serialNumber, isInstalled, deviceId, userAgent);
-        certificateStatus.put(new Key(serialNumber, deviceId, userAgent), isInstalled);
+        certificateStatus.put(key, isInstalled);
+    }
+
+    /**
+     * Marks the current root CA as installed when Squid has already decrypted an HTTPS
+     * transaction for this device/user-agent (cryptographic proof the client trusts the CA).
+     */
+    public void markCurrentCaObservedInHttpsTraffic(String deviceId, String userAgent) {
+        BigInteger serial = this.caSerialNumber;
+        if (serial == null || deviceId == null || userAgent == null) {
+            return;
+        }
+        Key key = new Key(serial, deviceId, userAgent);
+        if (!verifiedByHttpsTraffic.contains(key) || !Boolean.TRUE.equals(certificateStatus.get(key))) {
+            verifiedByHttpsTraffic.add(key);
+            certificateStatus.put(key, Boolean.TRUE);
+            log.debug("verified current CA {} as INSTALLED via decrypted HTTPS traffic for {} / {}",
+                    serial, deviceId, userAgent);
+        }
     }
 
     /**
@@ -95,8 +124,8 @@ public class SslCertificateClientInstallationTracker {
     }
 
     private Status isCertificateInstalled(BigInteger serialNumber, String deviceId, String userAgent) {
-        if (serialNumber == null) {
-            return Status.NOT_AVAILABLE;
+        if (serialNumber == null || deviceId == null || userAgent == null) {
+            return serialNumber == null ? Status.NOT_AVAILABLE : Status.UNKNOWN;
         }
 
         Boolean isInstalled = certificateStatus.get(new Key(serialNumber, deviceId, userAgent));
@@ -122,6 +151,7 @@ public class SslCertificateClientInstallationTracker {
                 i.remove();
             }
         }
+        verifiedByHttpsTraffic.removeIf(k -> !k.getSerialNumber().equals(caSerialNumber));
 
         long elapsed = System.currentTimeMillis() - start;
         int size = certificateStatus.size();

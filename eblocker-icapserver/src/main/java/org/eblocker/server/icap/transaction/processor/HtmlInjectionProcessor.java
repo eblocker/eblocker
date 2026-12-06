@@ -50,8 +50,22 @@ public class HtmlInjectionProcessor implements TransactionProcessor {
             return true;
         }
 
+        List<String> headInjections = transaction.getInjections().getHeadInjections();
+        if (headInjections != null && !headInjections.isEmpty()) {
+            injectHead(content, headInjections);
+        }
         inject(content, transaction.getInjections().getInjections());
         return true;
+    }
+
+    private void injectHead(StringBuilder content, List<String> headInjections) {
+        StringBuilder headTotal = new StringBuilder();
+        for (String injection : headInjections) {
+            headTotal.append(injection);
+        }
+        if (headTotal.length() > 0) {
+            HtmlUtils.insertAfterHeadStart(content, headTotal.toString());
+        }
     }
 
     /**

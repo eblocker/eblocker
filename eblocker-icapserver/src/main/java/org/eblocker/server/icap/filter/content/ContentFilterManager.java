@@ -56,7 +56,9 @@ public class ContentFilterManager {
 
     private void updateFilters() {
         try {
-            ContentFilterList filterList = isEnabled() ? loadFilters() : ContentFilterList.emptyList();
+            boolean enabled = isEnabled();
+            contentFilterService.setEnabled(enabled);
+            ContentFilterList filterList = enabled ? loadFilters() : ContentFilterList.emptyList();
             log.info("Updating content filter with {} filters.", filterList.size());
             contentFilterService.setFilterList(filterList);
         } catch (IOException e) {

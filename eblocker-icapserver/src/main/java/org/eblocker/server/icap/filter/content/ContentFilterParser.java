@@ -16,8 +16,11 @@
  */
 package org.eblocker.server.icap.filter.content;
 
-import java.util.Arrays;
+import org.eblocker.server.icap.filter.easylist.EasyListPreprocessor;
+
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -28,19 +31,21 @@ import java.util.stream.Stream;
  * Parses content filters from lists in
  * <a href="https://github.com/gorhill/uBlock/wiki/Static-filter-syntax#static-extended-filtering">uBlock Origin's format</a>.
  *
- * Not supported:
- * <ul>
- *     <li>specific-generic filters (<code>*##...</code>)</li>
- *     <li>conditionals</li>
- * </ul>
+ * Evaluates {@code !#if}/{@code !#else}/{@code !#endif} conditionals, respects negated domains ({@code ~example.com}),
+ * and safely skips procedural / extended CSS operators that are invalid in injected standard {@code <style>} tags.
  */
 public class ContentFilterParser {
-    private boolean inConditional;
-    private final Pattern linePattern = Pattern.compile("(.+?)(#@?#)(.+)");
-    private final Pattern scriptletPattern = Pattern.compile("\\+js\\((.*)\\)");
+    private static final Pattern LINE_PATTERN = Pattern.compile("^([^#$%@?]+?)(#@?#)(.+)$");
+    private static final Pattern SCRIPTLET_PATTERN = Pattern.compile("^\\+js\\((.*)\\)$");
+    private static final Pattern PROCEDURAL_CSS_PATTERN = Pattern.compile(
+            ":(?:has-text|upward|xpath|matches-css(?:-before|-after)?|matches-attr|matches-prop|matches-path|style|remove|remove-attr|remove-class|watch-attr|others|min-text-length|-abp-[a-z-]+)\\b",
+            Pattern.CASE_INSENSITIVE
+    );
+
+    private final EasyListPreprocessor preprocessor = new EasyListPreprocessor();
 
     public List<ContentFilter> parse(Stream<String> lines) {
-        inConditional = false;
+        preprocessor.reset();
         return lines
                 .map(String::trim)
                 .map(this::parseLine)
@@ -49,46 +54,83 @@ public class ContentFilterParser {
     }
 
     private ContentFilter parseLine(String string) {
-        if (string.equals("!#endif")) {
-            inConditional = false;
+        if (!preprocessor.shouldProcessLine(string)) {
             return null;
         }
-        if (inConditional) { // rules enclosed in conditionals are ignored
+        if (string.isEmpty() || string.startsWith("!")) {
             return null;
         }
-        if (string.startsWith("!#if ")) {
-            inConditional = true;
-            return null;
-        }
-        if (string.startsWith("!")) { // other comments
-            return null;
-        }
-        Matcher m = linePattern.matcher(string);
+        Matcher m = LINE_PATTERN.matcher(string);
         if (!m.matches()) {
             return null;
         }
-        List<Domain> domains = parseDomains(m.group(1));
-        if (domains.size() == 0) {
+        String domainSpec = m.group(1).trim();
+        if (domainSpec.isEmpty() || domainSpec.startsWith("[") || domainSpec.contains("://")) {
             return null;
         }
-        ContentAction action = m.group(2).equals("##") ? ContentAction.ADD : ContentAction.REMOVE;
-        String definition = m.group(3);
-        Matcher scriptlet = scriptletPattern.matcher(definition);
-        if (scriptlet.matches()) {
-            return new ScriptletFilter(domains, action, scriptlet.group(1));
-        } else {
-            return new ElementHidingFilter(domains, action, definition);
-        }
-    }
 
-    private List<Domain> parseDomains(String string) {
-        return Arrays.stream(string.split(","))
-                .filter(d -> !d.equals("*")) // ignore specific-generic filters
-                .map(ContentFilterParser::createDomain)
-                .collect(Collectors.toList());
+        List<Domain> includeDomains = new ArrayList<>();
+        List<Domain> excludeDomains = new ArrayList<>();
+        for (String rawDom : domainSpec.split(",")) {
+            String d = rawDom.trim().toLowerCase(Locale.ROOT);
+            if (d.isEmpty() || d.equals("*") || (d.startsWith("/") && d.endsWith("/"))) {
+                continue;
+            }
+            boolean excluded = d.startsWith("~");
+            if (excluded) {
+                d = d.substring(1).trim();
+            }
+            if (d.isEmpty() || d.equals("*")) {
+                continue;
+            }
+            Domain domObj = createDomain(d);
+            if (domObj == null) {
+                continue;
+            }
+            if (excluded) {
+                excludeDomains.add(domObj);
+            } else {
+                includeDomains.add(domObj);
+            }
+        }
+        if (includeDomains.isEmpty()) {
+            return null;
+        }
+
+        ContentAction action = m.group(2).equals("##") ? ContentAction.ADD : ContentAction.REMOVE;
+        String definition = m.group(3).trim();
+        if (definition.isEmpty()) {
+            return null;
+        }
+        // Skip HTML response filters (##^...)
+        if (definition.startsWith("^")) {
+            return null;
+        }
+        Matcher scriptlet = SCRIPTLET_PATTERN.matcher(definition);
+        if (scriptlet.matches()) {
+            ScriptletFilter filter = new ScriptletFilter(includeDomains, action, scriptlet.group(1));
+            filter.setExcludedDomains(excludeDomains);
+            return filter;
+        }
+        // Skip procedural/extended CSS selectors that are invalid inside standard <style> tags
+        if (PROCEDURAL_CSS_PATTERN.matcher(definition).find()) {
+            return null;
+        }
+        ElementHidingFilter filter = new ElementHidingFilter(includeDomains, action, definition);
+        filter.setExcludedDomains(excludeDomains);
+        return filter;
     }
 
     private static Domain createDomain(String string) {
-        return string.endsWith("*") ? new DomainEntity(string) : new Domain(string);
+        if (string.endsWith(".*")) {
+            if (string.length() <= 2) {
+                return null;
+            }
+            return new DomainEntity(string);
+        }
+        if (string.contains("*")) {
+            return null;
+        }
+        return new Domain(string);
     }
 }

@@ -25,13 +25,25 @@ import java.util.stream.Collectors;
  */
 public abstract class ContentFilter {
     private final List<Domain> domains;
+    private List<Domain> excludedDomains;
     private final ContentAction action;
     public ContentFilter(List<Domain> domains, ContentAction action) {
         this.domains = domains;
         this.action = action;
     }
 
+    public void setExcludedDomains(List<Domain> excludedDomains) {
+        this.excludedDomains = (excludedDomains == null || excludedDomains.isEmpty()) ? null : excludedDomains;
+    }
+
     public boolean matches(String hostname) {
+        if (excludedDomains != null) {
+            for (Domain excluded : excludedDomains) {
+                if (excluded.matches(hostname)) {
+                    return false;
+                }
+            }
+        }
         for (Domain domain: domains) {
             if (domain.matches(hostname)) {
                 return true;

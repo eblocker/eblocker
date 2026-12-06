@@ -58,13 +58,47 @@ public class ContentFilterProcessor implements TransactionProcessor {
         Session session = transaction.getSession();
         if (session.isPatternFiltersEnabled()) {
             String hostname = UrlUtils.getHostname(transaction.getUrl());
-            String html = contentFilterService.getHtmlToInject(hostname);
+            String ancestorHostname = resolveIframeAncestorHostname(transaction);
+            int strippedScripts = contentFilterService.stripMatchingInlineScripts(
+                    hostname, ancestorHostname, transaction.getContent());
+
+            String cspNonce = transaction.getCspNonce();
+            boolean hasCsp = transaction.getResponse() != null
+                    && transaction.getResponse().headers().contains("Content-Security-Policy");
+            if (hasCsp && (cspNonce == null || cspNonce.isEmpty())) {
+                // Only allocate a nonce if we actually have content to inject
+                String preview = contentFilterService.getHtmlToInject(hostname, ancestorHostname, null);
+                if (!preview.isEmpty()) {
+                    cspNonce = java.util.UUID.randomUUID().toString().replace("-", "");
+                    transaction.setCspNonce(cspNonce);
+                }
+            }
+            String html = contentFilterService.getHtmlToInject(hostname, ancestorHostname, cspNonce);
             if (!html.isEmpty()) {
-                transaction.getInjections().inject(html);
+                transaction.getInjections().injectHead(html);
+            }
+            if (!html.isEmpty() || strippedScripts > 0) {
                 filterStatisticsService.countBlocked("pattern", transaction.getOriginalClientIP(), "CONTENT");
             }
         }
         return true;
+    }
+
+    private static String resolveIframeAncestorHostname(Transaction transaction) {
+        if (transaction.getRequest() == null || transaction.getRequest().headers() == null) {
+            return null;
+        }
+        String secFetchDest = transaction.getRequest().headers().get("Sec-Fetch-Dest");
+        if (secFetchDest == null || secFetchDest.isEmpty()) {
+            return null;
+        }
+        if ("iframe".equalsIgnoreCase(secFetchDest)
+                || "frame".equalsIgnoreCase(secFetchDest)
+                || "fencedframe".equalsIgnoreCase(secFetchDest)) {
+            String refHost = transaction.getReferrerHostname();
+            return (refHost != null && !refHost.isEmpty()) ? refHost : null;
+        }
+        return null;
     }
 
     /**

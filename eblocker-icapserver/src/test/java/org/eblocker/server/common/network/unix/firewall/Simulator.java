@@ -51,6 +51,14 @@ public class Simulator {
         return udpPacket(sourceIp, destinationIp, destinationPort, Rule.State.NEW);
     }
 
+    public Action tcpPacket(String sourceIp, String destinationIp, int destinationPort, String sourceMac) {
+        return getAction(new Packet(Protocol.TCP, sourceIp, destinationIp, destinationPort, Rule.State.NEW, 0, sourceMac));
+    }
+
+    public Action udpPacket(String sourceIp, String destinationIp, int destinationPort, String sourceMac) {
+        return getAction(new Packet(Protocol.UDP, sourceIp, destinationIp, destinationPort, Rule.State.NEW, 0, sourceMac));
+    }
+
     public Action tcpPacket(String sourceIp, String destinationIp, int destinationPort, Rule.State state) {
         return tcpPacket(sourceIp, destinationIp, destinationPort, state, 0);
     }
@@ -60,11 +68,11 @@ public class Simulator {
     }
 
     public Action tcpPacket(String sourceIp, String destinationIp, int destinationPort, Rule.State state, int mark) {
-        return getAction(new Packet(Protocol.TCP, sourceIp, destinationIp, destinationPort, state, mark));
+        return getAction(new Packet(Protocol.TCP, sourceIp, destinationIp, destinationPort, state, mark, null));
     }
 
     public Action udpPacket(String sourceIp, String destinationIp, int destinationPort, Rule.State state, int mark) {
-        return getAction(new Packet(Protocol.UDP, sourceIp, destinationIp, destinationPort, state, mark));
+        return getAction(new Packet(Protocol.UDP, sourceIp, destinationIp, destinationPort, state, mark, null));
     }
 
     private Action getAction(Packet packet) {
@@ -104,6 +112,9 @@ public class Simulator {
         if (!matchIp(rule.getDestinationIp(), packet.destinationIp)) {
             return false;
         }
+        if (!matchMac(rule.getMacSource(), packet.sourceMac)) {
+            return false;
+        }
         if (!matchPort(rule.getDestinationPort(), packet.destinationPort)) {
             return false;
         }
@@ -114,6 +125,13 @@ public class Simulator {
             return false;
         }
         return true;
+    }
+
+    private boolean matchMac(String ruleMac, String packetMac) {
+        if (ruleMac == null) { // all MACs allowed
+            return true;
+        }
+        return packetMac != null && ruleMac.equalsIgnoreCase(packetMac);
     }
 
     private boolean matchMark(int ruleMark, int packetMark) {
@@ -183,14 +201,16 @@ public class Simulator {
         int destinationPort;
         Rule.State state;
         int mark;
+        String sourceMac;
 
-        private Packet(Protocol protocol, String sourceIp, String destinationIp, int destinationPort, Rule.State state, int mark) {
+        private Packet(Protocol protocol, String sourceIp, String destinationIp, int destinationPort, Rule.State state, int mark, String sourceMac) {
             this.protocol = protocol;
             this.sourceIp = sourceIp;
             this.destinationIp = destinationIp;
             this.destinationPort = destinationPort;
             this.state = state;
             this.mark = mark;
+            this.sourceMac = sourceMac;
         }
     }
 }

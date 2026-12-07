@@ -121,10 +121,8 @@ public class TableGeneratorIp4Test extends TableGeneratorTestBase {
         // DNS from enabled devices to external servers is redirected to eblocker-dns
         Assert.assertEquals(Action.redirectTo(eBlockerIp, localDnsPort), sim.udpPacket(enabledDevice, externalHost, 53));
 
-        // DNS from disabled devices to external servers is also redirected to eblocker-dns
-        // FIXME: shouldn't this pass through?
-        // (In case traffic is routed to the eBlocker anyway, e.g. if the device is disabled, but still has a DHCP lease from eBlocker)
-        Assert.assertEquals(Action.redirectTo(eBlockerIp, localDnsPort), sim.udpPacket(disabledDevice, externalHost, 53));
+        // DNS from disabled devices also passes through
+        Assert.assertEquals(Action.returnFromChain(), sim.udpPacket(disabledDevice, externalHost, 53));
 
         // Local network traffic to other devices passes through
         Assert.assertEquals(Action.returnFromChain(), sim.tcpPacket(enabledDevice, otherLocalDevice, 80));
@@ -277,6 +275,22 @@ public class TableGeneratorIp4Test extends TableGeneratorTestBase {
         // But eBlocker may establish connections to public addresses and get responses:
         Assert.assertEquals(Action.accept(), filterInput.tcpPacket(externalHost, eBlockerIp, 1234, Rule.State.ESTABLISHED));
         Assert.assertEquals(Action.accept(), filterInput.udpPacket(externalHost, eBlockerIp, 1234, Rule.State.ESTABLISHED));
+    }
+
+    @Test
+    public void testDisabledDeviceMacBypassDoesNotAffectEnabledDevices() {
+        Mockito.when(deviceIpFilter.getDisabledDevicesMacs()).thenReturn(List.of("66:77:88:99:aa:bb"));
+        createTablesAndSimulators(generator);
+        natPre.setInput(standardInterface);
+
+        // MAC-based RETURN rule isolates packets matching the disabled MAC even from an unknown IP
+        Assert.assertEquals(Action.returnFromChain(), natPre.udpPacket("192.168.1.240", externalHost, 53, "66:77:88:99:aa:bb"));
+        Assert.assertEquals(Action.returnFromChain(), natPre.tcpPacket("192.168.1.240", externalHost, 80, "66:77:88:99:aa:bb"));
+
+        // Enabled device packets (with enabled MAC or IP-only test calls) are still redirected normally
+        Assert.assertEquals(Action.redirectTo(eBlockerIp, localDnsPort), natPre.udpPacket(enabledDevice, externalHost, 53, "00:11:22:33:44:55"));
+        Assert.assertEquals(Action.redirectTo(eBlockerIp, localDnsPort), natPre.udpPacket(enabledDevice, externalHost, 53));
+        Assert.assertEquals(Action.redirectTo(eBlockerIp, proxyPort), natPre.tcpPacket(enabledDevice, externalHost, 80));
     }
 
     @Test

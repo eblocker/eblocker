@@ -50,7 +50,7 @@ public class IntermediateProvidingValidator implements CertificateValidator {
         }
 
         log.debug("trying to fill in intermediate certificates to request {} for {}", request.getId(), request.getCert()[0].getSubjectDN());
-        X509Certificate[] chain = addIntermediateCertifcates(request.getCert());
+        X509Certificate[] chain = addIntermediateCertificates(request.getCert());
         CertificateValidationRequest completedRequest = new CertificateValidationRequest(request.getId(),
                 request.getProtoVersion(), request.getCipher(), request.getHost(), chain, new String[0], new String[0],
                 useConcurrency);
@@ -66,7 +66,7 @@ public class IntermediateProvidingValidator implements CertificateValidator {
         return false;
     }
 
-    private X509Certificate[] addIntermediateCertifcates(X509Certificate[] certificates) {
+    private X509Certificate[] addIntermediateCertificates(X509Certificate[] certificates) {
         Deque<X509Certificate> checkCertificates = new ArrayDeque<>();
         Map<X500Principal, X509Certificate> certificatesBySubject = new HashMap<>();
         for (X509Certificate certificate : certificates) {

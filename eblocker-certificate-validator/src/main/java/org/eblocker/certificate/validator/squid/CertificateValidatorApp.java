@@ -297,8 +297,8 @@ public class CertificateValidatorApp {
             try {
                 // SONAR "resource-leak" warnings are disabled here because both streams lifetime exceeds this method,
                 // so closing them here will be an error.
-                in = new TeeInputStream(in, new FileOutputStream(debugMessagesPath + "/" + DEBUG_MESSAGES_IN_FILE_NAME)); //NOSONAR
-                out = new TeeOutputStream(out, new FileOutputStream(debugMessagesPath + "/" + DEBUG_MESSAGES_OUT_FILE_NAME)); //NOSONAR
+                in = new TeeInputStream(in, new FileOutputStream(debugMessagesPath + "/" + DEBUG_MESSAGES_IN_FILE_NAME, true)); //NOSONAR
+                out = new TeeOutputStream(out, new FileOutputStream(debugMessagesPath + "/" + DEBUG_MESSAGES_OUT_FILE_NAME, true)); //NOSONAR
             } catch (FileNotFoundException e) {
                 throw new IllegalArgumentException("could not open file for debug, please check " + debugMessagesPath + " setting", e);
             }

@@ -108,6 +108,10 @@ public class OcspCache {
         return ocspResponses.size();
     }
 
+    public void clear() {
+        ocspResponses.invalidateAll();
+    }
+
     public void refresh() {
         log.info("starting refresh");
         long start = System.currentTimeMillis();
@@ -174,7 +178,7 @@ public class OcspCache {
             hasEntry = oin.readBoolean();
             ++readEntries;
         }
-        STATUS_LOG.info("loaded {} cached crls", readEntries);
+        STATUS_LOG.info("loaded {} cached OCSP responses", readEntries);
     }
 
     private Entry ocspQuery(String url, X509Certificate issuerCertificate, BigInteger serialNumber) throws OcspException {

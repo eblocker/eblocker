@@ -19,9 +19,7 @@
 BASEDIR=/opt/eblocker-network/certificate-validator/
 LOG4JCONF=file://$BASEDIR/bin/certificate-validator-log4j2.xml
 
-MEMORY_SETTINGS="\
--XX:+ExitOnOutOfMemoryError \
--Xmx250m"
+MEMORY_SETTINGS="-Xmx250m"
 
 #exec java -Dcom.sun.management.jmxremote -Dcom.sun.management.jmxremote.port=9000 -Dcom.sun.management.jmxremote.local.only=false -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false $MEMORY_SETTINGS -Dlog4j.configuration=$LOG4JCONF -jar $BASEDIR/lib/${project.build.finalName}.jar true
 exec java $MEMORY_SETTINGS -Dlog4j2.configurationFile=$LOG4JCONF -jar $BASEDIR/lib/${project.build.finalName}.jar true

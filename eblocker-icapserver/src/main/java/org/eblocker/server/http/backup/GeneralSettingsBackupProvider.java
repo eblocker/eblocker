@@ -125,11 +125,15 @@ public class GeneralSettingsBackupProvider extends BackupProvider {
             productInfoService.save(productInfo);
         }
 
-        byte[] pwHash = backup.getConsolePasswordHash();
-        if (pwHash != null) {
-            dataSource.setPasswordHash(pwHash);
+        if (canDecrypt()) {
+            byte[] pwHash = backup.getConsolePasswordHash();
+            if (pwHash != null) {
+                dataSource.setPasswordHash(pwHash);
+            } else {
+                LOG.warn("Backup does not contain a console password hash.");
+            }
         } else {
-            LOG.warn("Backup does not contain a console password hash.");
+            LOG.warn("Cannot restore console password hash, because no password for decrypting the backup was given.");
         }
     }
 }

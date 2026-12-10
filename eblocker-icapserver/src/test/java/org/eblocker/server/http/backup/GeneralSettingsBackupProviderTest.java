@@ -86,7 +86,7 @@ class GeneralSettingsBackupProviderTest extends BackupProviderTestBase {
         Mockito.when(dataSource.getPasswordHash()).thenReturn(passwordHash);
         byte[] backup = exportBackup(provider);
         importBackup(backup, providerNoPassword);
-        Mockito.verify(dataSource, Mockito.never()).setPasswordHash(passwordHash);
+        Mockito.verify(dataSource, Mockito.never()).setPasswordHash(Mockito.any());
         Mockito.verify(dataSource, Mockito.never()).deletePasswordHash();
         List<BackupWarning> warnings = providerNoPassword.getWarnings();
         assertEquals(List.of(new BackupWarning(BackupWarning.Id.NO_PASSWORD_CONSOLE_PASSWORD_NOT_IMPORTED)), warnings);

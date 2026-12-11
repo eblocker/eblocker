@@ -37,7 +37,7 @@ public class CertificateValidationResponse extends CertificateValidationMessage 
     public CertificateValidationResponse(CertificateValidationRequest request, boolean useConcurrency, boolean success) {
         super(request.getId(), null, null, useConcurrency);
         this.success = success;
-        if (!success) { //no error names specified, but it is not valid, so add default error name
+        if (!success) { // no error names specified, but it is not valid, so add default error name
             this.errorName = new String[]{ DEFAULT_ERROR_NAME };
         }
         this.errorReason = new String[]{ ERROR_REASON_DEFAULT };
@@ -46,7 +46,7 @@ public class CertificateValidationResponse extends CertificateValidationMessage 
     public CertificateValidationResponse(CertificateValidationRequest request, boolean useConcurrency, String[] errorName) {
         super(request.getId(), errorName, null, useConcurrency);
         this.success = false;
-        if (errorName == null) {//this constructor implies, that the responds is false, so we have to make sure to at least add our default error
+        if (errorName == null) { // this constructor implies, that the response is false, so we have to make sure to at least add our default error
             this.errorName = new String[]{ ERROR_REASON_DEFAULT };
         }
         this.errorReason = new String[]{ ERROR_REASON_DEFAULT };

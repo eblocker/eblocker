@@ -36,9 +36,29 @@ class DomainFilterLoader {
             case "domainblacklist/hash-md5":
             case "domainblacklist/hash-sha1":
                 return loadHashFilter(storedFilter);
+            case "domainblacklist/rules":
+                return loadRuleSetFilter(storedFilter);
             default:
                 log.error("unknown format {}", storedFilter.getFormat());
                 return null;
+        }
+    }
+
+    @Nullable
+    private DomainFilter<String> loadRuleSetFilter(@Nonnull CachedFileFilter storedFilter) {
+        try {
+            long start = System.currentTimeMillis();
+            DomainRuleSetFilter filter;
+            try (InputStream in = Files.newInputStream(Paths.get(cachePath, storedFilter.getFileFilterFileName()))) {
+                filter = DomainRuleSetFilter.readFrom(in);
+            }
+            long stop = System.currentTimeMillis();
+            log.debug("read rule-set filter {} ({}) with {} rules in {}ms.",
+                    storedFilter.getKey().getId(), storedFilter.getKey().getVersion(), filter.getSize(), (stop - start));
+            return filter;
+        } catch (IOException e) {
+            log.error("Failed to load stored rule-set filter {}", storedFilter.getKey(), e);
+            return null;
         }
     }
 

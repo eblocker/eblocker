@@ -21,5 +21,10 @@ public enum Format {
     URLS,
     DOMAINS,
     SQUID_ACL,
-    ETC_HOSTS
+    ETC_HOSTS,
+    AUTO,
+    REGEX,
+    DNSMASQ,
+    UNBOUND,
+    RPZ
 }

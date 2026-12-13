@@ -50,6 +50,7 @@ import org.eblocker.server.icap.transaction.processor.SetDntHeaderProcessor;
 import org.eblocker.server.icap.transaction.processor.SetInjectionsProcessor;
 import org.eblocker.server.icap.transaction.processor.SuccessfulSSLDetector;
 import org.eblocker.server.icap.transaction.processor.TrackingBlockerProcessor;
+import org.eblocker.server.icap.transaction.processor.UpstreamTlsForwarderProcessor;
 import org.eblocker.server.icap.transaction.processor.UserAgentSpoofProcessor;
 import org.eblocker.server.icap.transaction.processor.WebRTCBlocker;
 
@@ -82,6 +83,7 @@ public class TransactionProcessorsModule extends AbstractModule {
                                                            SetBaseUrlProcessor setBaseUrlProcessor,
                                                            SetDntHeaderProcessor setDntHeaderProcessor,
                                                            TrackingBlockerProcessor trackingBlockerProcessor,
+                                                           UpstreamTlsForwarderProcessor upstreamTlsForwarderProcessor,
                                                            UserAgentSpoofProcessor userAgentSpoofProcessor,
                                                            SuccessfulSSLDetector successfulSSLDetector,
                                                            CaptivePortalCheckProcessor captivePortalCheckProcessor) {
@@ -106,6 +108,7 @@ public class TransactionProcessorsModule extends AbstractModule {
                 referrerRemoveProcessor,
                 removeTrackingParametersProcessor,
                 setDntHeaderProcessor,
+                upstreamTlsForwarderProcessor,
                 finalizeProcessor
         );
     }

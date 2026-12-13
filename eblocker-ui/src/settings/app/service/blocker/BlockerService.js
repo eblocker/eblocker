@@ -20,11 +20,16 @@ export default function BlockerService(logger, $http, $q, $filter, DataCachingSe
     const PATH = '/api/blockers/';
 
     const BLOCKER_FORMAT = [
-        {key: 'EASYLIST', availableTypeList: [BLOCKER_TYPE.PATTERN]},
+        {key: 'AUTO', availableTypeList: [BLOCKER_TYPE.DOMAIN]},
+        {key: 'EASYLIST', availableTypeList: [BLOCKER_TYPE.PATTERN, BLOCKER_TYPE.DOMAIN]},
         {key: 'URLS', availableTypeList: [BLOCKER_TYPE.PATTERN]},
         {key: 'DOMAINS', availableTypeList: [BLOCKER_TYPE.DOMAIN]},
         {key: 'SQUID_ACL', availableTypeList: [BLOCKER_TYPE.DOMAIN]},
-        {key: 'ETC_HOSTS', availableTypeList: [BLOCKER_TYPE.DOMAIN]}
+        {key: 'ETC_HOSTS', availableTypeList: [BLOCKER_TYPE.DOMAIN]},
+        {key: 'REGEX', availableTypeList: [BLOCKER_TYPE.DOMAIN]},
+        {key: 'DNSMASQ', availableTypeList: [BLOCKER_TYPE.DOMAIN]},
+        {key: 'UNBOUND', availableTypeList: [BLOCKER_TYPE.DOMAIN]},
+        {key: 'RPZ', availableTypeList: [BLOCKER_TYPE.DOMAIN]}
     ];
 
     let blockerCache;

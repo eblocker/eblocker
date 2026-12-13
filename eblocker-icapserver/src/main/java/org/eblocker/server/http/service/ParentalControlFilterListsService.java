@@ -240,9 +240,14 @@ public class ParentalControlFilterListsService {
         Path fileFilterPath = getCustomFileFilterPath(filterlist.getId());
         Path bloomFilterPath = getCustomBloomFilterPath(filterlist.getId());
 
+        String storedFormat = filterlist.getFormat();
+        boolean isRuleSet = storedFormat != null && storedFormat.startsWith("domainblacklist/rules");
+        String metaFormat = isRuleSet ? "domainblacklist/rules" : "domainblacklist/string";
+        org.eblocker.server.common.blocker.Format parseFormat = parseRuleSetFormat(storedFormat);
+
         ParentalControlFilterMetaData metaData = new ParentalControlFilterMetaData();
         metaData.setId(filterlist.getId());
-        metaData.setFormat("domainblacklist/string");
+        metaData.setFormat(metaFormat);
         metaData.setBuiltin(false);
         metaData.setCategory(filterlist.getCategory() != null ? filterlist.getCategory() : Category.PARENTAL_CONTROL);
         metaData.setCustomerCreatedName(filterlist.getCustomerCreatedName());
@@ -253,7 +258,24 @@ public class ParentalControlFilterListsService {
         metaData.setDisabled(filterlist.isDisabled());
 
         // save domain list and compile filter if changed
-        if (filterlist.getDomains() != null) {
+        if (isRuleSet && filterlist.getDomainsStreamSupplier() != null) {
+            blacklistCompiler.compileRuleSet(filterlist.getId(),
+                    filterlist.getCustomerCreatedName(),
+                    parseFormat,
+                    filterlist.getDomainsStreamSupplier(),
+                    fileFilterPath.toString(),
+                    bloomFilterPath.toString());
+            metaData.setDate(new Date());
+        } else if (isRuleSet && filterlist.getDomains() != null) {
+            saveCustomerCreatedFilter(filterlist.getId(), filterlist.getDomains());
+            blacklistCompiler.compileRuleSet(filterlist.getId(),
+                    filterlist.getCustomerCreatedName(),
+                    parseFormat,
+                    () -> filterlist.getDomains().stream(),
+                    fileFilterPath.toString(),
+                    bloomFilterPath.toString());
+            metaData.setDate(new Date());
+        } else if (filterlist.getDomains() != null) {
             saveCustomerCreatedFilter(filterlist.getId(), filterlist.getDomains());
             blacklistCompiler.compile(filterlist.getId(), filterlist.getCustomerCreatedName(),
                     filterlist.getDomains()
@@ -275,6 +297,18 @@ public class ParentalControlFilterListsService {
         }
 
         return saveFilter(metaData);
+    }
+
+    private static org.eblocker.server.common.blocker.Format parseRuleSetFormat(String storedFormat) {
+        if (storedFormat != null && storedFormat.startsWith("domainblacklist/rules:")) {
+            try {
+                return org.eblocker.server.common.blocker.Format.valueOf(
+                        storedFormat.substring("domainblacklist/rules:".length()));
+            } catch (IllegalArgumentException ignored) {
+                return org.eblocker.server.common.blocker.Format.AUTO;
+            }
+        }
+        return org.eblocker.server.common.blocker.Format.AUTO;
     }
 
     private ParentalControlFilterMetaData saveFilter(ParentalControlFilterMetaData metadata) {

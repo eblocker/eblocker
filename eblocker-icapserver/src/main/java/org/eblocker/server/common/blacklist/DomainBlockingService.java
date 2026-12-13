@@ -240,7 +240,8 @@ public class DomainBlockingService {
     @Nonnull
     private Filter createDeviceFilter(Device device) throws ExecutionException {
         DeviceConfig deviceConfig = new DeviceConfig(device);
-        FilterConfig filterConfig = new FilterConfig(deviceConfig, isSslEnabledGlobally());
+        boolean includeClientIdentity = anyEnabledRuleSetUsesClientModifier();
+        FilterConfig filterConfig = new FilterConfig(deviceConfig, isSslEnabledGlobally(), includeClientIdentity);
         DomainFilter<String> filter = filtersByConfig.get(filterConfig, () -> createFilter(filterConfig));
         return new Filter(filter, filterConfig, deviceConfig.getUser().getId(), deviceConfig.getProfile().getId());
     }
@@ -256,7 +257,7 @@ public class DomainBlockingService {
     @Nonnull
     private DomainFilter<String> createFilter(@Nonnull FilterConfig filterConfig) {
         Map<Integer, ParentalControlFilterMetaData> metadataById = getEnabledFilterMetadataById();
-        DomainFilter<String> malwareFilter = createMalwareFilter(filterConfig, metadataById.values());
+        DomainFilter<String> malwareFilter = createMalwareFilter(filterConfig, metadataById);
         DomainFilter<String> parentalControlFilter = createParentalControlFilter(filterConfig, metadataById);
         DomainFilter<String> adsTrackersFilter = createAdsTrackersFilter(filterConfig, metadataById);
         DomainFilter<String> orFilter = Filters.or(malwareFilter, parentalControlFilter, adsTrackersFilter);
@@ -273,7 +274,7 @@ public class DomainBlockingService {
     }
 
     @Nonnull
-    private DomainFilter<String> createMalwareFilter(@Nonnull FilterConfig config, @Nonnull Collection<ParentalControlFilterMetaData> metaData) {
+    private DomainFilter<String> createMalwareFilter(@Nonnull FilterConfig config, @Nonnull Map<Integer, ParentalControlFilterMetaData> metaDataById) {
         if (!productInfoService.hasFeature(ProductFeature.PRO)) {
             return Filters.staticFalse();
         }
@@ -282,8 +283,13 @@ public class DomainBlockingService {
             return Filters.staticFalse();
         }
 
-        Set<Integer> ids = filterByCategory(metaData, EnumSet.of(Category.MALWARE));
-        DomainFilter<String> filter = Filters.hostname(createFilter(ids));
+        Set<Integer> ids = filterByCategory(metaDataById.values(), EnumSet.of(Category.MALWARE));
+        List<Integer> legacyIds = new ArrayList<>();
+        List<DomainRuleSetFilter> ruleSetFilters = new ArrayList<>();
+        partitionRuleSetIds(ids, metaDataById, legacyIds, ruleSetFilters);
+
+        DomainFilter<String> legacyFilter = Filters.hostname(createFilter(legacyIds));
+        DomainFilter<String> filter = combineWithRuleSets(legacyFilter, ruleSetFilters, config);
         return attributeFilter(filter, Collections.singletonMap(ATTRIBUTE_TARGET, accessDeniedIp));
     }
 
@@ -298,8 +304,8 @@ public class DomainBlockingService {
         }
 
         BloomFilter<String> topLevelBloomDomainFilter = getTopLevelBloomFilter(metaDataById.values(), Category.PARENTAL_CONTROL_BLOOM_FILTER);
-        DomainFilter<String> permittedFilter = createHostnameFilters(config.getParentalControlPermittedIds(), metaDataById, topLevelBloomDomainFilter);
-        DomainFilter<String> prohibitedFilter = createHostnameFilters(config.getParentalControlProhibitedIds(), metaDataById, topLevelBloomDomainFilter);
+        DomainFilter<String> permittedFilter = createPermittedOrProhibitedFilter(config.getParentalControlPermittedIds(), metaDataById, topLevelBloomDomainFilter, config);
+        DomainFilter<String> prohibitedFilter = createPermittedOrProhibitedFilter(config.getParentalControlProhibitedIds(), metaDataById, topLevelBloomDomainFilter, config);
 
         DomainFilter<String> parentalFilter = config.isParentalControlDefaultDeny()
                 ? Filters.or(Filters.not(permittedFilter), prohibitedFilter)
@@ -309,6 +315,21 @@ public class DomainBlockingService {
         attributes.put(ATTRIBUTE_ADD_PROFILE_ID, Boolean.TRUE);
         attributes.put(ATTRIBUTE_TARGET, accessDeniedIp);
         return attributeFilter(parentalFilter, attributes);
+    }
+
+    @Nonnull
+    private DomainFilter<String> createPermittedOrProhibitedFilter(@Nonnull Set<Integer> ids,
+                                                                   @Nonnull Map<Integer, ParentalControlFilterMetaData> metaDataById,
+                                                                   @Nullable BloomFilter<String> topLevelBloomFilter,
+                                                                   @Nonnull FilterConfig config) {
+        List<Integer> legacyIds = new ArrayList<>();
+        List<DomainRuleSetFilter> ruleSetFilters = new ArrayList<>();
+        partitionRuleSetIds(ids, metaDataById, legacyIds, ruleSetFilters);
+
+        DomainFilter<String> legacyFilter = legacyIds.isEmpty()
+                ? Filters.staticFalse()
+                : createHostnameFilters(new HashSet<>(legacyIds), metaDataById, topLevelBloomFilter);
+        return combineWithRuleSets(legacyFilter, ruleSetFilters, config);
     }
 
     @Nullable
@@ -424,11 +445,60 @@ public class DomainBlockingService {
         BloomFilter<String> topLevelBloomFilter = getTopLevelBloomFilter(metadataById.values(), Category.ADS_TRACKERS_BLOOM_FILTER);
         DomainFilter<String> blacklistFilter = createHostnameFilters(toSet(config.getCustomBlacklistId()), metadataById, null);
         DomainFilter<String> whitelistFilter = createHostnameFilters(toSet(config.getCustomWhitelistId()), metadataById, null);
-        DomainFilter<String> adsTrackerFilter = createHostnameFilters(filterByCategory(metadataById.values(), categories), metadataById, topLevelBloomFilter);
+
+        Set<Integer> categoryIds = filterByCategory(metadataById.values(), categories);
+        List<Integer> legacyCategoryIds = new ArrayList<>();
+        List<DomainRuleSetFilter> ruleSetFilters = new ArrayList<>();
+        partitionRuleSetIds(categoryIds, metadataById, legacyCategoryIds, ruleSetFilters);
+
+        DomainFilter<String> legacyAdsTrackerFilter = createHostnameFilters(new HashSet<>(legacyCategoryIds), metadataById, topLevelBloomFilter);
+        DomainFilter<String> adsTrackerFilter = combineWithRuleSets(legacyAdsTrackerFilter, ruleSetFilters, config);
         DomainFilter<String> filter = Filters.and(Filters.not(whitelistFilter), Filters.or(blacklistFilter, adsTrackerFilter));
 
         String target = redirectDespiteDisabledSSL || config.isSslEnabled() ? accessDeniedIp : null;
         return attributeFilter(filter, Collections.singletonMap(ATTRIBUTE_TARGET, target));
+    }
+
+    private void partitionRuleSetIds(@Nonnull Set<Integer> ids,
+                                     @Nonnull Map<Integer, ParentalControlFilterMetaData> metadataById,
+                                     @Nonnull List<Integer> legacyIds,
+                                     @Nonnull List<DomainRuleSetFilter> ruleSetFilters) {
+        for (Integer id : ids) {
+            ParentalControlFilterMetaData meta = metadataById.get(id);
+            if (meta != null && "domainblacklist/rules".equals(meta.getFormat())) {
+                DomainFilter<?> loaded = domainBlacklistService.getFilter(id);
+                if (loaded instanceof DomainRuleSetFilter) {
+                    ruleSetFilters.add((DomainRuleSetFilter) loaded);
+                    continue;
+                }
+            }
+            DomainFilter<?> loaded = domainBlacklistService.getFilter(id);
+            if (loaded instanceof DomainRuleSetFilter) {
+                ruleSetFilters.add((DomainRuleSetFilter) loaded);
+            } else {
+                legacyIds.add(id);
+            }
+        }
+    }
+
+    @Nonnull
+    private DomainFilter<String> combineWithRuleSets(@Nonnull DomainFilter<String> legacyFilter,
+                                                     @Nonnull List<DomainRuleSetFilter> ruleSetFilters,
+                                                     @Nonnull FilterConfig config) {
+        if (ruleSetFilters.isEmpty()) {
+            return legacyFilter;
+        }
+        return new RuleSetCompositeFilter(ruleSetFilters, legacyFilter, config.getClientName(), config.getClientIps());
+    }
+
+    private boolean anyEnabledRuleSetUsesClientModifier() {
+        for (ParentalControlFilterMetaData meta : getEnabledFilterMetadataById().values()) {
+            DomainFilter<?> filter = domainBlacklistService.getFilter(meta.getId());
+            if (filter instanceof DomainRuleSetFilter && ((DomainRuleSetFilter) filter).hasClientRules()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Nonnull
@@ -530,7 +600,7 @@ public class DomainBlockingService {
             return;
         }
 
-        FilterConfig currentConfig = new FilterConfig(new DeviceConfig(device), isSslEnabledGlobally());
+        FilterConfig currentConfig = new FilterConfig(new DeviceConfig(device), isSslEnabledGlobally(), anyEnabledRuleSetUsesClientModifier());
         if (currentConfig.equals(filter.getConfig())) {
             logger.debug("configuration unchanged");
             return;
@@ -785,6 +855,82 @@ public class DomainBlockingService {
         }
     }
 
+    private static class RuleSetCompositeFilter implements DomainFilter<String> {
+        private final List<DomainRuleSetFilter> ruleSetFilters;
+        private final DomainFilter<String> legacyFallback;
+        @Nullable
+        private final String clientName;
+        @Nonnull
+        private final Set<IpAddress> clientIps;
+
+        RuleSetCompositeFilter(@Nonnull List<DomainRuleSetFilter> ruleSetFilters,
+                               @Nonnull DomainFilter<String> legacyFallback,
+                               @Nullable String clientName,
+                               @Nonnull Set<IpAddress> clientIps) {
+            this.ruleSetFilters = ruleSetFilters;
+            this.legacyFallback = legacyFallback;
+            this.clientName = clientName;
+            this.clientIps = clientIps;
+        }
+
+        @Nullable
+        @Override
+        public Integer getListId() {
+            return null;
+        }
+
+        @Nonnull
+        @Override
+        public String getName() {
+            return "(ruleset-composite " + ruleSetFilters.size() + " rulesets + " + legacyFallback.getName() + ")";
+        }
+
+        @Override
+        public int getSize() {
+            return legacyFallback.getSize() + ruleSetFilters.stream().mapToInt(DomainRuleSetFilter::getSize).sum();
+        }
+
+        @Nonnull
+        @Override
+        public Stream<String> getDomains() {
+            return Stream.concat(
+                    legacyFallback.getDomains(),
+                    ruleSetFilters.stream().flatMap(DomainRuleSetFilter::getDomains));
+        }
+
+        @Nonnull
+        @Override
+        public FilterDecision<String> isBlocked(String domain) {
+            DomainRule.Tier bestTier = DomainRule.Tier.NONE;
+            DomainRuleSetFilter bestFilter = null;
+
+            for (DomainRuleSetFilter filter : ruleSetFilters) {
+                DomainRule.Tier tier = filter.evaluate(domain, clientName, clientIps);
+                if (tier.getRank() > bestTier.getRank()) {
+                    bestTier = tier;
+                    bestFilter = filter;
+                    if (bestTier == DomainRule.Tier.IMPORTANT_ALLOW) {
+                        break;
+                    }
+                }
+            }
+
+            if (bestTier != DomainRule.Tier.NONE) {
+                return new FilterDecision<>(domain, bestTier.isBlocked(), bestFilter);
+            }
+            return legacyFallback.isBlocked(domain);
+        }
+
+        @Nonnull
+        @Override
+        public List<DomainFilter<?>> getChildFilters() {
+            List<DomainFilter<?>> children = new ArrayList<>(ruleSetFilters.size() + 1);
+            children.addAll(ruleSetFilters);
+            children.add(legacyFallback);
+            return children;
+        }
+    }
+
     private static class FilterConfig {
         private final FilterMode filterMode;
         private final boolean sslEnabled;
@@ -801,7 +947,16 @@ public class DomainBlockingService {
         private final Set<Integer> parentalControlPermittedIds;
         private final Set<Integer> parentalControlProhibitedIds;
 
+        @Nullable
+        private final String clientName;
+        @Nonnull
+        private final Set<IpAddress> clientIps;
+
         FilterConfig(DeviceConfig deviceConfig, boolean sslEnabledGlobally) {
+            this(deviceConfig, sslEnabledGlobally, false);
+        }
+
+        FilterConfig(DeviceConfig deviceConfig, boolean sslEnabledGlobally, boolean includeClientIdentity) {
             Device device = deviceConfig.getDevice();
             filterMode = FilterModeUtils.getEffectiveFilterMode(sslEnabledGlobally, device);
             sslEnabled = device.isSslEnabled();
@@ -819,6 +974,15 @@ public class DomainBlockingService {
             parentalControlDefaultDeny = UserProfileModule.InternetAccessRestrictionMode.WHITELIST == profile.getInternetAccessRestrictionMode();
             parentalControlPermittedIds = profile.getAccessibleSitesPackages();
             parentalControlProhibitedIds = profile.getInaccessibleSitesPackages();
+
+            if (includeClientIdentity) {
+                this.clientName = device.getName();
+                List<IpAddress> ips = device.getIpAddresses();
+                this.clientIps = ips != null ? new HashSet<>(ips) : Collections.emptySet();
+            } else {
+                this.clientName = null;
+                this.clientIps = Collections.emptySet();
+            }
         }
 
         FilterConfig() {
@@ -836,6 +1000,8 @@ public class DomainBlockingService {
             parentalControlPermittedIds = Collections.emptySet();
             parentalControlProhibitedIds = Collections.emptySet();
             domainRecordingEnabled = false;
+            clientName = null;
+            clientIps = Collections.emptySet();
         }
 
         FilterMode getFilterMode() {
@@ -886,6 +1052,16 @@ public class DomainBlockingService {
             return parentalControlProhibitedIds;
         }
 
+        @Nullable
+        String getClientName() {
+            return clientName;
+        }
+
+        @Nonnull
+        Set<IpAddress> getClientIps() {
+            return clientIps;
+        }
+
         @Override
         public boolean equals(Object o) {
             if (this == o)
@@ -903,14 +1079,16 @@ public class DomainBlockingService {
                     Objects.equals(customBlacklistId, that.customBlacklistId) &&
                     Objects.equals(customWhitelistId, that.customWhitelistId) &&
                     Objects.equals(parentalControlPermittedIds, that.parentalControlPermittedIds) &&
-                    Objects.equals(parentalControlProhibitedIds, that.parentalControlProhibitedIds);
+                    Objects.equals(parentalControlProhibitedIds, that.parentalControlProhibitedIds) &&
+                    Objects.equals(clientName, that.clientName) &&
+                    Objects.equals(clientIps, that.clientIps);
         }
 
         @Override
         public int hashCode() {
             return Objects.hash(filterMode, sslEnabled, filterAds, filterTrackers, customBlacklistId, customWhitelistId,
                     parentalControlUrlControlModeEnabled, parentalControlDefaultDeny, parentalControlPermittedIds,
-                    parentalControlProhibitedIds);
+                    parentalControlProhibitedIds, clientName, clientIps);
         }
     }
 }

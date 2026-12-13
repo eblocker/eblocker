@@ -56,6 +56,21 @@ public class BlacklistCompiler {
         createBloomFilter(bloomFilterFileName, Funnels.byteArrayFunnel(), hashFileFilter);
     }
 
+    public void compileRuleSet(Integer id, String name, org.eblocker.server.common.blocker.Format format,
+                               Supplier<Stream<String>> linesSupplier,
+                               String ruleFilterFileName, String bloomFilterFileName) throws IOException {
+        log.debug("Compiling rule-set domain filter {} (format={})", name, format);
+        List<DomainRule> rules;
+        try (Stream<String> lines = linesSupplier.get()) {
+            rules = DomainRuleSetParser.parse(lines, format);
+        }
+        DomainRuleSetFilter ruleSetFilter = new DomainRuleSetFilter(id, name, rules);
+        try (FileOutputStream fos = new FileOutputStream(ruleFilterFileName)) {
+            ruleSetFilter.writeTo(fos);
+        }
+        createBloomFilter(bloomFilterFileName, new StringFunnel(Charsets.UTF_8), StaticFilter.FALSE);
+    }
+
     private <T> void createBloomFilter(String bloomFilterFileName, Funnel<T> funnel, DomainFilter<T> fileFilter) throws IOException {
         log.debug("creating bloom filter for {}", fileFilter.getName());
         BloomDomainFilter<T> bloomDomainFilter = new BloomDomainFilter<>(funnel, 0.01, fileFilter);

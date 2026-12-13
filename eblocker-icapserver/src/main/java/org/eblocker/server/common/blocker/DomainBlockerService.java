@@ -106,7 +106,7 @@ public class DomainBlockerService {
                 name,
                 description,
                 BlockerUtils.mapToDomainFilterCategory(category));
-        data.setDomainsStreamSupplier(new DomainStreamSupplier(path, format));
+        configureDomainDataSupplier(data, format, path);
         ParentalControlFilterSummaryData savedData = filterListsService.createFilterList(data, "blacklist");
         return savedData.getId();
     }
@@ -128,8 +128,47 @@ public class DomainBlockerService {
                 metadata.getCustomerCreatedName(),
                 metadata.getCustomerCreatedDescription(),
                 metadata.getCategory());
-        updatedData.setDomainsStreamSupplier(new DomainStreamSupplier(path, format));
+        configureDomainDataSupplier(updatedData, format, path);
         filterListsService.updateFilterList(updatedData, metadata.getFilterType());
+    }
+
+    private void configureDomainDataSupplier(ParentalControlFilterSummaryData data, Format format, Path path) {
+        if (usesRuleSetCompiler(format, path)) {
+            data.setFormat("domainblacklist/rules:" + format.name());
+            data.setDomainsStreamSupplier(new RawLineStreamSupplier(path));
+        } else {
+            data.setDomainsStreamSupplier(new DomainStreamSupplier(path, format));
+        }
+    }
+
+    private boolean usesRuleSetCompiler(Format format, Path path) {
+        switch (format) {
+            case EASYLIST:
+            case AUTO:
+            case REGEX:
+            case DNSMASQ:
+            case UNBOUND:
+            case RPZ:
+                return true;
+            case DOMAINS:
+                return fileContainsWildcardsOrRules(path);
+            default:
+                return false;
+        }
+    }
+
+    private boolean fileContainsWildcardsOrRules(Path path) {
+        if (path == null || !Files.isRegularFile(path)) {
+            return false;
+        }
+        try (Stream<String> lines = Files.lines(path, StandardCharsets.UTF_8)) {
+            return lines.anyMatch(l -> {
+                String t = l.trim();
+                return t.contains("*") || t.startsWith("@@") || t.startsWith("||") || t.startsWith("/") || t.startsWith("!#");
+            });
+        } catch (IOException e) {
+            return false;
+        }
     }
 
     private Blocker mapParentControlFilterMetadata(ParentalControlFilterMetaData metadata, ExternalDefinition definition) {
@@ -156,6 +195,30 @@ public class DomainBlockerService {
         }
 
         return BlockerUtils.mapDefinition(definition, metadata.getDate().getTime(), !metadata.isDisabled());
+    }
+
+    private static class RawLineStreamSupplier implements Supplier<Stream<String>> {
+        private final Path path;
+
+        RawLineStreamSupplier(Path path) {
+            this.path = path;
+        }
+
+        @Override
+        public Stream<String> get() {
+            try {
+                java.io.BufferedReader reader = Files.newBufferedReader(path, StandardCharsets.UTF_8);
+                return reader.lines().onClose(() -> {
+                    try {
+                        reader.close();
+                    } catch (IOException e) {
+                        throw new UncheckedIOException(e);
+                    }
+                });
+            } catch (IOException e) {
+                throw new UncheckedIOException(e);
+            }
+        }
     }
 
     private class DomainStreamSupplier implements Supplier<Stream<String>> {

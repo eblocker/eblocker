@@ -1885,11 +1885,16 @@
                 "RESET_COUNTERS" : "Reset Counters"
             },
             "FORMAT_LIST": {
-                "EASYLIST": "easylist",
+                "AUTO": "Auto-Detect (Adblock / Hosts / Domains)",
+                "EASYLIST": "easylist / Adblock",
                 "URLS": "URL List",
                 "DOMAINS": "Domain List",
                 "SQUID_ACL": "squid-acl List",
-                "ETC_HOSTS": "etc.hosts List"
+                "ETC_HOSTS": "etc.hosts List",
+                "REGEX": "Regex List",
+                "DNSMASQ": "dnsmasq List",
+                "UNBOUND": "Unbound List",
+                "RPZ": "RPZ Zone List"
             },
             "FILTER" : {
                 "NONE" : "No Blocker",

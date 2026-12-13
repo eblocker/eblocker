@@ -1893,11 +1893,16 @@
                 "RESET_COUNTERS": "Zähler zurücksetzen"
             },
             "FORMAT_LIST": {
-                "EASYLIST": "easylist",
+                "AUTO": "Automatisch (Adblock / Hosts / Domains)",
+                "EASYLIST": "easylist / Adblock",
                 "URLS": "URL-Liste",
                 "DOMAINS": "Domain-Liste",
                 "SQUID_ACL": "squid-acl-Liste",
-                "ETC_HOSTS": "etc.hosts-Liste"
+                "ETC_HOSTS": "etc.hosts-Liste",
+                "REGEX": "Regex-Liste",
+                "DNSMASQ": "dnsmasq-Liste",
+                "UNBOUND": "Unbound-Liste",
+                "RPZ": "RPZ-Zonen-Liste"
             },
             "FILTER": {
                 "NONE": "Keine Blocker",

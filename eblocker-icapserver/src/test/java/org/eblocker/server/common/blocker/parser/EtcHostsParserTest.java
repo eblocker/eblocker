@@ -41,4 +41,23 @@ public class EtcHostsParserTest {
                 .collect(Collectors.toList());
         Assert.assertEquals(Arrays.asList("www.eblocker.com", "google.com", "etracker.com"), parsedDomains);
     }
+
+    @Test
+    public void parseIpv6MultiHostAndSpecialHostFiltering() {
+        List<String> lines = Arrays.asList(
+                "\uFEFF# IPv4 & IPv6 hosts",
+                "0.0.0.0 ad1.example.com ad2.example.com # multi host",
+                ":: tracker-v6.example.com",
+                "::1 localhost localhost.localdomain ip6-localhost ip6-loopback broadcasthost",
+                "0.0.0.0 0.0.0.0",
+                "0:0:0:0:0:0:0:0 v6zero.example.org."
+        );
+
+        List<String> parsedDomains = new EtcHostsParser()
+                .parse(lines.stream())
+                .collect(Collectors.toList());
+        Assert.assertEquals(
+                Arrays.asList("ad1.example.com", "ad2.example.com", "tracker-v6.example.com", "v6zero.example.org"),
+                parsedDomains);
+    }
 }

@@ -405,4 +405,51 @@ public class UpdateTaskTest {
         Assert.assertEquals(Integer.valueOf(123), savedDefinitions.get(1).getReferenceId());
 
     }
+
+    @Test
+    public void testCreateEasyListDomainBlockerWithInclude() throws IOException {
+        Mockito.when(httpClient.download("https://filters.example.org/main.txt"))
+                .thenReturn(new ByteArrayInputStream(("! Main\n||ad1.example^\n!#include sub.txt\n").getBytes(StandardCharsets.UTF_8)));
+        Mockito.when(httpClient.download("https://filters.example.org/sub.txt"))
+                .thenReturn(new ByteArrayInputStream(("||ad2.example^\n@@||safe.ad1.example^\n").getBytes(StandardCharsets.UTF_8)));
+
+        ExternalDefinition definition = new ExternalDefinition(0, "easylist-domain", "desc", Category.ADS, Type.DOMAIN,
+                null, Format.EASYLIST, "https://filters.example.org/main.txt", UpdateInterval.DAILY, UpdateStatus.NEW,
+                null, sourceFile.toString(), true, "blacklist");
+        Mockito.when(dataSource.get(ExternalDefinition.class, 0)).thenReturn(definition);
+        Mockito.when(filterListsService.createFilterList(Mockito.any(ParentalControlFilterSummaryData.class), Mockito.anyString()))
+                .thenReturn(new ParentalControlFilterSummaryData(456, null, null, null, null, null, false, false, null, null, null, null));
+
+        updateTask.run();
+
+        ArgumentCaptor<ParentalControlFilterSummaryData> dataCaptor = ArgumentCaptor.forClass(ParentalControlFilterSummaryData.class);
+        Mockito.verify(filterListsService).createFilterList(dataCaptor.capture(), Mockito.eq("blacklist"));
+        ParentalControlFilterSummaryData data = dataCaptor.getValue();
+        Assert.assertEquals("domainblacklist/rules:EASYLIST", data.getFormat());
+        List<String> lines = data.getDomainsStreamSupplier().get().collect(Collectors.toList());
+        Assert.assertTrue(lines.contains("||ad1.example^"));
+        Assert.assertTrue(lines.contains("||ad2.example^"));
+        Assert.assertTrue(lines.contains("@@||safe.ad1.example^"));
+        Assert.assertEquals(Integer.valueOf(456), savedDefinitions.get(1).getReferenceId());
+    }
+
+    @Test
+    public void testCreateDnsmasqDomainBlocker() throws IOException {
+        Mockito.when(httpClient.download("https://filters.example.org/dnsmasq.conf"))
+                .thenReturn(new ByteArrayInputStream(("address=/ad.example.com/0.0.0.0\n").getBytes(StandardCharsets.UTF_8)));
+
+        ExternalDefinition definition = new ExternalDefinition(0, "dnsmasq-domain", "desc", Category.TRACKER, Type.DOMAIN,
+                null, Format.DNSMASQ, "https://filters.example.org/dnsmasq.conf", UpdateInterval.DAILY, UpdateStatus.NEW,
+                null, sourceFile.toString(), true, "blacklist");
+        Mockito.when(dataSource.get(ExternalDefinition.class, 0)).thenReturn(definition);
+        Mockito.when(filterListsService.createFilterList(Mockito.any(ParentalControlFilterSummaryData.class), Mockito.anyString()))
+                .thenReturn(new ParentalControlFilterSummaryData(789, null, null, null, null, null, false, false, null, null, null, null));
+
+        updateTask.run();
+
+        ArgumentCaptor<ParentalControlFilterSummaryData> dataCaptor = ArgumentCaptor.forClass(ParentalControlFilterSummaryData.class);
+        Mockito.verify(filterListsService).createFilterList(dataCaptor.capture(), Mockito.eq("blacklist"));
+        Assert.assertEquals("domainblacklist/rules:DNSMASQ", dataCaptor.getValue().getFormat());
+        Assert.assertEquals(Integer.valueOf(789), savedDefinitions.get(1).getReferenceId());
+    }
 }

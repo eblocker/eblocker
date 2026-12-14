@@ -80,16 +80,24 @@ public class RestoreFromBackupService {
         }
 
         if (backupAvailable) {
+            boolean networkRestoreSuccess = false;
             try {
                 // Restore network configuration
                 NetworkConfiguration networkConfiguration = restoreBackupReader.readNetworkConfiguration(backupPath);
                 if (networkConfiguration != null) {
                     networkStateMachine.updateConfiguration(networkConfiguration);
+                    networkRestoreSuccess = true;
                 } else {
                     LOG.error("Could not read network configuration from backup file {}", backupPath);
                 }
             } catch (IOException e) {
                 LOG.error("Could not import network configuration from backup file {}", backupPath, e);
+            }
+
+            if (! networkRestoreSuccess) {
+                LOG.warn("Network configuration could not be imported (older version?). Ignoring backup.");
+                backupAvailable = false;
+                return;
             }
 
             try {
@@ -124,22 +132,5 @@ public class RestoreFromBackupService {
             return false;
         }
         return true;
-    }
-
-    /**
-     * Moves the backup out of the way, so it is not imported again
-     * @param imported true if the import was successful, false if an error occurred.
-     * @return true if the file was moved, false if there was an error
-     */
-    public boolean renameBackup(boolean imported) {
-        String targetFilename = backupFileService.getTimestampedFilename(imported ? "imported" : "failed");
-        Path target = mountpoint.resolve(targetFilename);
-        try {
-            Files.move(backupPath, target, StandardCopyOption.REPLACE_EXISTING);
-            return true;
-        } catch (IOException e) {
-            LOG.error("Could not rename {} to {}", backupPath, target, e);
-            return false;
-        }
     }
 }

@@ -15,6 +15,6 @@
         <Root level="warn">
             <AppenderRef ref="SYSTEM"/>
         </Root>
-        <Logger name="STATUS" level="info" additivity="false"/>
+        <Logger name="STATUS" level="info" additivity="true"/>
     </Loggers>
 </Configuration>

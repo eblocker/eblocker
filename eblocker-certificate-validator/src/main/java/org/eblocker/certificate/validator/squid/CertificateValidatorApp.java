@@ -279,7 +279,7 @@ public class CertificateValidatorApp {
         STATUS_LOG.info("listening on port {}", serverPort);
         while (true) { // NOSONAR, serve until killed
             try {
-                Socket socket = serverSocket.accept();
+                Socket socket = serverSocket.accept(); // blocks until a new netcat process connects
                 STATUS_LOG.info("connection from {}", socket.getRemoteSocketAddress());
                 serve(socket.getInputStream(), socket.getOutputStream());
             } catch (SocketException e) {
@@ -297,8 +297,8 @@ public class CertificateValidatorApp {
             try {
                 // SONAR "resource-leak" warnings are disabled here because both streams lifetime exceeds this method,
                 // so closing them here will be an error.
-                in = new TeeInputStream(in, new FileOutputStream(debugMessagesPath + "/" + DEBUG_MESSAGES_IN_FILE_NAME)); //NOSONAR
-                out = new TeeOutputStream(out, new FileOutputStream(debugMessagesPath + "/" + DEBUG_MESSAGES_OUT_FILE_NAME)); //NOSONAR
+                in = new TeeInputStream(in, new FileOutputStream(debugMessagesPath + "/" + DEBUG_MESSAGES_IN_FILE_NAME, true)); //NOSONAR
+                out = new TeeOutputStream(out, new FileOutputStream(debugMessagesPath + "/" + DEBUG_MESSAGES_OUT_FILE_NAME, true)); //NOSONAR
             } catch (FileNotFoundException e) {
                 throw new IllegalArgumentException("could not open file for debug, please check " + debugMessagesPath + " setting", e);
             }
@@ -320,8 +320,7 @@ public class CertificateValidatorApp {
 
         @Override
         public void run() {
-            try {
-                BufferedReader ioReader = new BufferedReader(new InputStreamReader(in), 32768);
+            try (BufferedReader ioReader = new BufferedReader(new InputStreamReader(in), 32768)) {
                 while (true) {
                     LOG.info("Reading request...");
                     CertificateValidationRequest request = reader.read(ioReader);
@@ -335,7 +334,6 @@ public class CertificateValidatorApp {
                     }
                 }
                 STATUS_LOG.info("reader terminated");
-                ioReader.close();
             } catch (Exception e) {
                 STATUS_LOG.error("unexpected error", e);
             }
@@ -364,10 +362,30 @@ public class CertificateValidatorApp {
                 } else {
                     LOG.error("parsed response was null!");
                 }
-            } catch (Exception e) {
-                STATUS_LOG.error("unexpected error", e);
+            } catch (Throwable e) {
+                LOG.error("Unexpected exception or error. Returning broken helper response.", e);
+                responseQueue.add(new BrokenHelper(request));
+                if (outOfMemory(e)) {
+                    LOG.warn("Clearing caches due to OutOfMemoryError");
+                    crlCache.clear();
+                    ocspCache.clear();
+                }
             }
         }
+    }
+
+    private static boolean outOfMemory(Throwable e) {
+        int maxDepth = 5;
+        for (int i = 0; i < maxDepth; i++) {
+            if (e == null) {
+                return false;
+            }
+            if (e instanceof OutOfMemoryError) {
+                return true;
+            }
+            e = e.getCause();
+        }
+        return false;
     }
 
     private class Writer implements Runnable {
@@ -434,5 +452,21 @@ public class CertificateValidatorApp {
     }
 
     private class ShutdownMarker extends CertificateValidationResponse {
+    }
+
+    private class BrokenHelper extends CertificateValidationResponse {
+        public BrokenHelper(CertificateValidationRequest request) {
+            super(request, useConcurrency, false);
+        }
+
+        @Override
+        protected String getMessage() {
+            return "BH";
+        }
+
+        @Override
+        protected String getContent() {
+            return "";
+        }
     }
 }

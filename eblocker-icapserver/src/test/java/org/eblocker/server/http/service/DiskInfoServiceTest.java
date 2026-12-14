@@ -48,6 +48,19 @@ class DiskInfoServiceTest extends BackupProviderTestBase {
         assertEquals("USB", createService(createScriptRunner("vm-mounted.json")).getMountedPartition().getFriendlyName());
     }
 
+    @Test
+    void testGetPartitionByPath() throws Exception {
+        assertNull(createService(createScriptRunner("raspi-not-mounted.json"))
+                .getPartitionByPath("/dev/sda2"));
+        assertNull(createService(createScriptRunner("raspi-mounted.json"))
+                .getPartitionByPath("/dev/sda2"));
+
+        assertEquals("Slim Line / INTENSO", createService(createScriptRunner("raspi-not-mounted.json"))
+                .getPartitionByPath("/dev/sda1").getFriendlyName());
+        assertEquals("Slim Line / INTENSO", createService(createScriptRunner("raspi-mounted.json"))
+                .getPartitionByPath("/dev/sda1").getFriendlyName());
+    }
+
     private DiskInfoService createService(ScriptRunner scriptRunner) {
         return new DiskInfoService(scriptRunner, listBlockDevicesCommand, mountPoint);
     }

@@ -37,20 +37,17 @@ These can be cloned as follows: https://github.com/eblocker.
     cd eblocker
     mvn test
 
-### Known problems
+### Known issues
+
 #### eblocker-ui tests fail
 
-If the tests of the eblocker-ui module fail and the log (not at the end) says something like this:
+The unit test might complain that the Chrome browser could not be
+found.
 
-    [launcher]: Starting browser PhantomJS
-    [phantomjs.launcher]: Auto configuration failed
-    ... Cannot open the shared object file: File or directory not found
+On Debian Bookworm you can fix the issue with:
 
-Then the following environment variable could be missing in the system:
-
-    OPENSSL_CONF=/etc/ssl/
-
-To solve the problem, the variable can be entered in the /etc/environment file
+* `sudo apt-get install chromium-headless-shell`
+* `export CHROME_BIN=/usr/lib/chromium/chromium-headless-shell`
 
 ## Configure backend
 

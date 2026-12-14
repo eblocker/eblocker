@@ -287,13 +287,9 @@ public class ConfigurationBackupControllerImpl implements ConfigurationBackupCon
             throw new BadRequestException(message);
         }
         try {
-            BlockDevicePartition attachedPartition = getPartition();
-            if (attachedPartition != null) {
-                return attachedPartition;
-            } else {
-                givenPartition.setAttached(false);
-                return givenPartition;
-            }
+            BlockDevice attachedPartition = diskInfoService.getPartitionByPath(givenPartition.getPath());
+            givenPartition.setAttached(attachedPartition != null);
+            return givenPartition;
         } catch (IOException e) {
             LOG.error("Could not get partition status of {}", givenPartition.getPath(), e);
             throw new EblockerException("adminconsole.config_backup.error.disk_error");

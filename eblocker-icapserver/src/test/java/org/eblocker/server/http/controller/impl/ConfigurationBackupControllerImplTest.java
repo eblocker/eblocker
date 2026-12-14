@@ -202,9 +202,9 @@ public class ConfigurationBackupControllerImplTest {
 
     @Test
     public void getPartitionStatus() throws Exception {
-        BlockDevice mounted = new BlockDevice();
-        mounted.setPath("/dev/sda1");
-        Mockito.when(diskInfoService.getMountedPartition()).thenReturn(mounted);
+        BlockDevice device = new BlockDevice();
+        device.setPath("/dev/sda1");
+        Mockito.when(diskInfoService.getPartitionByPath("/dev/sda1")).thenReturn(device);
 
         BlockDevicePartition partition = new BlockDevicePartition();
         partition.setPath("/dev/sda1");
@@ -217,7 +217,7 @@ public class ConfigurationBackupControllerImplTest {
         assertTrue(result.isAttached());
 
         // disk removed:
-        Mockito.when(diskInfoService.getMountedPartition()).thenReturn(null);
+        Mockito.when(diskInfoService.getPartitionByPath("/dev/sda1")).thenReturn(null);
         BlockDevicePartition result2 = controller.getPartitionStatus(request, response);
         assertEquals("/dev/sda1", result2.getPath());
         assertFalse(result2.isAttached());

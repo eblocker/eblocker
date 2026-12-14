@@ -41,7 +41,7 @@
         },
         "FORMAT_DATE" : "MMM D, YYYY",
         "REGISTERED" : "eBlocker license:",
-        "VALID_TILL" : "valid till"
+        "VALID_TILL" : "valid until"
     },
     "NETWORK_STATUS" : {
         "EBLOCKER_IP" : "eBlocker address:",

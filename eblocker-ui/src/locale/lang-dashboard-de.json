@@ -74,7 +74,7 @@
             },
             "TEXT": "Dafür ist eventuell das Administratorpasswort erforderlich.",
             "TITLE": "Einstellungen",
-            "TOOLTIP": "Für die eBlocker-Einstellungen muss eventuell das Administratorpasswort eingegeben werden."
+            "TOOLTIP": "Für die eBlocker Einstellungen muss eventuell das Administratorpasswort eingegeben werden."
         }
     },
     "CONNECTION_TEST": {
@@ -142,9 +142,9 @@
                 "EXPLANATION": {
                     "CERT_NOT_INSTALLED": "Für dieses Gerät ist HTTPS aktiviert, das Zertifikat des eBlockers wurde jedoch nicht korrekt auf dem Gerät hinterlegt.",
                     "CONFIGURATION_DATA_MISSING": "Die Konfiguration konnte nicht gelesen werden. Bitte lade diese Seite neu und starte den Test erneut.",
-                    "DHCP_LEASE_OLD": "Du hast den eBlocker in die individuellen Einstellungen versetzt, das Gerät jedoch nicht neu gestartet.",
+                    "DHCP_LEASE_OLD": "Du hast den eBlocker auf individuelle Einstellungen umgestellt, das Gerät jedoch nicht neu gestartet.",
                     "DNS_RESPONSE_CACHED": "Dein Gerät verwendet eine zwischengespeicherte DNS-Antwort. Bitte starte den Test in einigen Minuten erneut.",
-                    "EXISTING_SSL_SESSION": "Bei Änderung der Einstellungen: Dein Browser verwendet eine bestehende HTTPS-Verbindung. Bitte starte deinen Browser neu.",
+                    "EXISTING_SSL_SESSION": "Du hast die eBlocker Einstellungen geändert, aber dein Browser verwendet eine bestehende HTTPS-Verbindung. Bitte starte deinen Browser neu.",
                     "HEADING": "Mögliche Ursachen:",
                     "INTERNET_CONNECTIVITY": "Die Verbindung zu deinem Internetprovider ist gestört.",
                     "IPV6_LEAK": "Es besteht eine IPv6-Verbindung, die nicht durch den eBlocker geschützt wird.",
@@ -167,18 +167,18 @@
                 "LEGEND_HIDE": "Legende ausblenden",
                 "LEGEND_SHOW": "Legende anzeigen",
                 "REFRESH": "Aktualisieren",
-                "RESET": "Löschen"
+                "RESET": "Zurücksetzen"
             },
             "LEGEND": {
                 "BLOCK": "Alle Anfragen wurden blockiert.",
-                "FILTER": "Einige Anfragen wurden vom Pattern-Blocker blockiert.",
+                "FILTER": "Einige Anfragen wurden vom Pattern Blocker blockiert.",
                 "PASS": "Alle Anfragen an diese Domain wurden erlaubt."
             },
             "MESSAGE": {
-                "BLOCK": "{{numberOfDomains}} Domain(s) der Blockierliste hinzugefügt",
-                "BLOCK_USER": "{{numberOfDomains}} Domain(s) der Blockierliste von {{userName}} hinzugefügt",
-                "ALLOW": "{{numberOfDomains}} Domain(s) der Ausnahmeliste hinzugefügt",
-                "ALLOW_USER": "{{numberOfDomains}} Domain(s) der Ausnahmeliste von {{userName}} hinzugefügt"
+                "BLOCK": "{{numberOfDomains}} Domain(s) zur Blockierliste hinzugefügt",
+                "BLOCK_USER": "{{numberOfDomains}} Domain(s) zur Blockierliste von {{userName}} hinzugefügt",
+                "ALLOW": "{{numberOfDomains}} Domain(s) zur Ausnahmeliste hinzugefügt",
+                "ALLOW_USER": "{{numberOfDomains}} Domain(s) zur Ausnahmeliste von {{userName}} hinzugefügt"
             },
             "RECORDING": {
                 "DISABLED": "Nicht aufzeichnen",
@@ -223,7 +223,7 @@
             "INPUT": "PIN-Eingabe",
             "PIN_CHANGE": {
                 "ERROR": {
-                    "INVALID": "Falsche PIN",
+                    "INVALID": "Falsche PIN.",
                     "MISMATCH": "PINs stimmen nicht überein.",
                     "REQUIRED": "Gib eine PIN ein.",
                     "TOO_LONG": "PIN ist zu lang.",
@@ -304,7 +304,7 @@
     "EXPIRED": {
         "CARD": {
             "BUTTON": {
-                "RESUME": "Starten"
+                "RESUME": "Fortsetzen"
             },
             "TITLE": "Dashboard gestoppt"
         }
@@ -363,8 +363,8 @@
                 },
                 "SERIES": {
                     "ADS": "Werbung",
-                    "CUSTOM": "Benutzerdefinierte Sperrliste",
-                    "NOT_BLOCKED": "zugelassen",
+                    "CUSTOM": "Benutzerdefinierte Blockierliste",
+                    "NOT_BLOCKED": "Zugelassen",
                     "PARENTAL_CONTROL": "Jugendschutz",
                     "TRACKERS": "Tracker",
                     "UNKNOWN": "Unbekannte/gelöschte Liste"
@@ -377,7 +377,7 @@
     "BLOCKER_STATISTICS_TOTAL": {
         "CARD": {
             "BUTTONS": {
-                "RESET_TOP_N": "Löschen"
+                "RESET_TOP_N": "Zurücksetzen"
             },
             "FORMAT_DATE_TIME": "D. MMM YYYY",
             "LABELS": {
@@ -415,7 +415,7 @@
     "IDLE": {
         "DIALOG": {
             "BUTTON": {
-                "RESUME": "zurück zu den Einstellungen"
+                "RESUME": "Fortfahren"
             },
             "TEXT": "Deine Sitzung läuft in {countdown} {countdown, select, 1{Sekunde} other{Sekunden}} ab.",
             "TITLE": "Ablaufhinweis"
@@ -451,7 +451,7 @@
                 "REVOKE": "Zurückziehen",
                 "START_WIZARD": "Setup-Assistent starten"
             },
-            "LABEL_STEP_1": "<b>Schritt 1</b>: Installation der VPN App",
+            "LABEL_STEP_1": "<b>Schritt 1</b>: Installation der VPN-App",
             "LABEL_STEP_2": "<b>Schritt 2</b>: Installation der eBlocker Mobile Konfiguration",
             "LABEL_STEP_3": "<b>Schritt 3</b>: Mit eBlocker Mobile verbinden",
             "LINK": {
@@ -512,7 +512,7 @@
                 "ADD_TIME": "+ 10&#8239;min",
                 "SUB_TIME": "- 10&#8239;min",
                 "RESET": "Statistik zurücksetzen",
-                "RESET_BONUS": "Online Zeit zurücksetzen"
+                "RESET_BONUS": "Online-Zeit zurücksetzen"
             },
             "LABEL": {
                 "ONLINE": "Online",
@@ -597,17 +597,17 @@
                 "RETRY": "Wiederholen",
                 "UNLOCK": "Sperre aufheben"
             },
-            "BLOCKED_DOMAIN_0": "Die Domäne ",
+            "BLOCKED_DOMAIN_0": "Die Domain ",
             "BLOCKED_DOMAIN_1": " ist Teil der gesperrten Webseiten-Kategorie ",
             "BLOCKED_DOMAIN_2": ".",
             "DEVICE_LOCKED": "Der Internet-Zugang für das Gerät ist gesperrt.",
             "MAX_USAGE_TIME_RESTRICTION": "Die maximale Internet-Nutzungszeit wurde für heute erreicht.",
-            "NON_WHITELISTED_DOMAIN": "Die Domäne {{domain}} ist nicht freigeschaltet.",
+            "NON_WHITELISTED_DOMAIN": "Die Domain {{domain}} ist nicht freigeschaltet.",
             "USER_0": "Für dieses Gerät sind die Schutzeinstellungen für den Benutzer ",
             "USER_1": " aktiviert.",
             "REASON": "Die Sperrung wurde durch folgende Einstellung verursacht:",
             "TEXT": "Die eBlocker Jugendschutzfunktionen haben den Zugriff auf die folgende URL verweigert: ",
-            "TIME_RESTRICTION": "Der Internet Zugriff ist zu dieser Uhrzeit nicht erlaubt.",
+            "TIME_RESTRICTION": "Der Internet-Zugriff ist zu dieser Uhrzeit nicht erlaubt.",
             "TITLE": "Der Zugriff wurde verweigert",
             "USAGE_DISABLED": "Internet-Zugang ist deaktiviert",
             "USAGE_ENABLED": "Internet-Zugang ist aktiviert",
@@ -618,20 +618,20 @@
             "ACTION": {
                 "GO_BACK": "Zurück",
                 "PAUSE_AND_CONTINUE": "eBlocker pausieren und fortfahren",
-                "REMOVE_DOMAIN": "Domäne entsperren",
+                "REMOVE_DOMAIN": "Domain entsperren",
                 "RETRY": "Nochmals versuchen",
                 "WHITELIST_DOMAIN": "Ausnahme hinzufügen"
             },
-            "BLOCKED_ADS_MESSAGE": "Diese Domäne ist als Werbe-Server bekannt:",
+            "BLOCKED_ADS_MESSAGE": "Diese Domain ist als Werbe-Server bekannt:",
             "BLOCKED_ADS_TARGET": "Der eBlocker hat den Zugriff auf die folgende URL verhindert:",
             "BLOCKED_ADS_TITLE": "Werbung erkannt!",
-            "BLOCKED_ADS_TRACKERS_ALREADY_WHITELISTED": "Die Domäne ist bereits als Ausnahme eingerichtet, aber der Zugriff wird noch blockiert. Bitte lösche den DNS-Cache und starte deinen Browser neu.",
+            "BLOCKED_ADS_TRACKERS_ALREADY_WHITELISTED": "Die Domain ist bereits als Ausnahme eingerichtet, aber der Zugriff wird noch blockiert. Bitte lösche den DNS-Cache und starte deinen Browser neu.",
             "BLOCKED_TRACKERS_MESSAGE": "Wenn du den Zugriff benötigst, kannst du den eBlocker für 5 Minuten pausieren und dann fortfahren. Beachte bitte, dass die Pause eventuell nicht sofort wirksam ist. Dies hängt vom Cache in deinem Browser / Betriebssystem ab.",
             "BLOCKED_TRACKERS_TARGET": "Der eBlocker hat den Zugriff auf die folgende URL verhindert:",
             "BLOCKED_TRACKERS_TITLE": "Tracker erkannt!",
-            "BLOCKED_CUSTOM_MESSAGE": "Wenn du Zugriff benötigst, kannst du die Domäne von der Blacklist entfernen. Abhängig von deinem Browser / Betriebssystem wird das nicht sofort wirksam.",
-            "BLOCKED_CUSTOM_TARGET": "Deine Liste der gesperrten Domänen hat den Zugriff auf folgende URL blockiert:",
-            "BLOCKED_CUSTOM_TITLE": "Gesperrte Domäne!",
+            "BLOCKED_CUSTOM_MESSAGE": "Wenn du Zugriff benötigst, kannst du die Domain von der Blockierliste entfernen. Abhängig von deinem Browser / Betriebssystem wird das nicht sofort wirksam.",
+            "BLOCKED_CUSTOM_TARGET": "Deine Liste der gesperrten Domains hat den Zugriff auf folgende URL blockiert:",
+            "BLOCKED_CUSTOM_TITLE": "Gesperrte Domain!",
             "ERROR_DEVICE_PAUSE_CANNOT_EXECUTE": "Der eBlocker konnte für dieses Gerät nicht pausiert werden.",
             "PAUSE_AND_CONTINUE": {
                 "BUTTON_CANCEL": "Abbrechen",
@@ -646,7 +646,7 @@
                 "BACK": "Zurück"
             },
             "MESSAGE": "Diese Seite ist bekannt dafür, Schadsoftware zu enthalten:",
-            "TARGET": "der eBlocker Schadsoftwareschutz hat den Zugriff auf die folgende URL verhindert:",
+            "TARGET": "Der eBlocker-Schadsoftwareschutz hat den Zugriff auf die folgende URL verhindert:",
             "TITLE": "Der Zugriff wurde verhindert"
         },
         "BLOCKED_WHITELISTED": {
@@ -654,7 +654,7 @@
                 "BACK": "Zurück",
                 "RETRY": "Nochmals versuchen"
             },
-            "MESSAGE": "Das kann passieren, wenn dein Gerät noch DNS-Antworten für die Domäne im Cache hat. Warte bitte einen kurzen Moment und versuche es erneut. Wenn dieser Fehler bestehen bleibt, versuche deinen Browser und/oder dein Betriebssystem neu zu starten.",
+            "MESSAGE": "Das kann passieren, wenn dein Gerät noch DNS-Antworten für die Domain im Cache hat. Warte bitte einen kurzen Moment und versuche es erneut. Wenn dieser Fehler bestehen bleibt, versuche deinen Browser und/oder dein Betriebssystem neu zu starten.",
             "TARGET": "Dein Gerät hat die Seite für Zugriffsbeschränkung anstelle der folgenden URL geöffnet:",
             "TITLE": "Zugriff geblockt"
         },
@@ -671,7 +671,7 @@
                 "ERR_CANNOT_FORWARD": "Kann die Anfrage zurzeit nicht weiterleiten.",
                 "ERR_CONNECT_FAIL": "Verbindung fehlgeschlagen.",
                 "ERR_DNS_FAIL": "Die Domain konnte nicht zu einer IP-Adresse aufgelöst werden.",
-                "ERR_GATEWAY_FAILURE": "Gateway Proxy Fehler",
+                "ERR_GATEWAY_FAILURE": "Gateway-Proxy-Fehler",
                 "ERR_INVALID_REQ": "Ungültige Anfrage",
                 "ERR_INVALID_RESP": "Ungültige Antwort",
                 "ERR_INVALID_URL": "Ungültige URL",
@@ -681,7 +681,7 @@
                 "ERR_READ_ERROR": "Lesefehler",
                 "ERR_READ_TIMEOUT": "Zeitüberschreitung beim Lesen.",
                 "ERR_SOCKET_FAILURE": "Socketfehler",
-                "ERR_UNSUP_HTTPVERSION": "Nicht unterstützte HTTP Version",
+                "ERR_UNSUP_HTTPVERSION": "Nicht unterstützte HTTP-Version",
                 "ERR_UNSUP_REQ": "Anfragemethode und Protokoll nicht unterstützt",
                 "ERR_WRITE_ERROR": "Fehler beim Schreiben",
                 "ERR_ZERO_SIZE_OBJECT": "Leere Antwort"
@@ -691,7 +691,7 @@
                 "ERR_ACCESS_DENIED": "Die Anfrage wurde aufgrund mangelnder Zugriffsrechte verweigert.",
                 "ERR_CANNOT_FORWARD": "Die Anfrage konnte nicht an den Server weitergeleitet werden.",
                 "ERR_CONNECT_FAIL": "Der Server oder das Zielnetzwerk sind momentan nicht verfügbar.",
-                "ERR_DNS_FAIL": "Das heißt, dass der eBlocker nicht in der Lage war den Domainnamen aufzulösen, der in der URL gefunden wurde.",
+                "ERR_DNS_FAIL": "Das heißt, der eBlocker konnte den in der URL gefundenen Domainnamen nicht auflösen.",
                 "ERR_GATEWAY_FAILURE": "Ein nicht-behebbarer interner Fehler oder eine Konfiguration verhindert, dass die Anfrage erfolgreich ausgeführt werden kann.",
                 "ERR_INVALID_REQ": "Anfrage ist zu lang.\nContent-Length fehlt für POST oder PUT Anfragen.\nUngültiges Zeichen im Domainnamen.\nVom Server nicht unterstützte HTTP-Version.",
                 "ERR_INVALID_RESP": "Die HTTP(S)-Antwortnachricht, die vom Server empfangen wurde, wurde nicht verstanden oder ist falsch.",
@@ -702,7 +702,7 @@
                 "ERR_READ_ERROR": "Ein Fehler ist beim Lesen vom Netzwerk aufgetreten.",
                 "ERR_READ_TIMEOUT": "Zeitüberschreitung beim Warten auf Daten des Netzwerks. Das Netzwerk oder der Server könnten nicht verfügbar oder überlastet sein.",
                 "ERR_SOCKET_FAILURE": "Der eBlocker kann keinen TCP-Socket erstellen - wahrscheinlich aufgrund von zu großer Systemlast.",
-                "ERR_UNSUP_HTTPVERSION": "Der eBlocker unterstützt die angeforderte HTTP Version nicht.",
+                "ERR_UNSUP_HTTPVERSION": "Der eBlocker unterstützt die angeforderte HTTP-Version nicht.",
                 "ERR_UNSUP_REQ": "Der eBlocker unterstützt nicht alle Anfragemethoden für alle Protokolle.",
                 "ERR_WRITE_ERROR": "Ein Fehler ist beim Schreiben auf das Netzwerk aufgetreten.",
                 "ERR_ZERO_SIZE_OBJECT": "Der eBlocker hat bei der Anfrage an den Server eine leere Antwort erhalten."
@@ -718,11 +718,11 @@
                 "ADD_AND_CONTINUE_SHORT": "Hinzufügen und fortsetzen",
                 "BACK": "Zurück"
             },
-            "ENTER_DOMAIN_LABEL": "Domäne",
+            "ENTER_DOMAIN_LABEL": "Domain",
             "ENTER_NAME_LABEL": "Name der Ausnahmeregel",
             "TEXT_1": "Der eBlocker konnte keine HTTPS-Verbindung herstellen mit",
             "TEXT_2": "Aufgetretener Fehler",
-            "TEXT_3": "Du kannst die Domäne jetzt zur HTTPS-Ausnahmeliste hinzufügen und das Laden der Seite fortsetzen.",
+            "TEXT_3": "Du kannst die Domain jetzt zur HTTPS-Ausnahmeliste hinzufügen und das Laden der Seite fortsetzen.",
             "TITLE": "HTTPS-Fehler auf aktueller Website"
         }
     },
@@ -768,7 +768,7 @@
                 }
             },
             "TITLE": "HTTPS-Unterstützung",
-            "TOOLTIP": "Übersicht über deine HTTPS Einstellungen. Aktiviere oder deaktiviere hier die HTTPS-Unterstützung für dieses Gerät."
+            "TOOLTIP": "Übersicht über deine HTTPS-Einstellungen. Aktiviere oder deaktiviere hier die HTTPS-Unterstützung für dieses Gerät."
         }
     },
     "USER": {
@@ -776,16 +776,16 @@
             "ACTION": {
                 "CHANGE_PIN": "PIN ändern",
                 "SET_PIN": "PIN setzen",
-                "CHANGE_USER": "Nutzer wechseln",
+                "CHANGE_USER": "Benutzer wechseln",
                 "LOCK_ACCESS": "Gerät sperren",
                 "UNLOCK_ACCESS": "Gerät entsperren"
             },
-            "LABEL_ASSIGNED_USER": "Gerät gehört:",
+            "LABEL_ASSIGNED_USER": "Dieses Gerät gehört:",
             "LABEL_LOCKED_USER": "Der Internet-Zugang ist für dieses Gerät gesperrt.",
             "LABEL_OPERATING_USER": "Gerät wird genutzt von:",
             "LABEL_SELECT_USER": "Benutzer wählen",
             "TITLE": "Benutzer",
-            "TOOLTIP_CARD": "Hier kannst du den Benutzer des aktuellen Geräts ändern, deine PIN ändern, das Gerät sperren oder an den eigentlichen Nutzer zurückgeben."
+            "TOOLTIP_CARD": "Hier kannst du den Benutzer des aktuellen Geräts ändern, deine PIN ändern, das Gerät sperren oder an den eigentlichen Benutzer zurückgeben."
         }
     },
     "WHITELIST": {
@@ -806,7 +806,7 @@
                 "MARK_DELETE": "Der eBlocker ist für diese Website nicht länger deaktiviert. Beim nächsten Laden des Dashboards wird der Eintrag aus der Liste entfernt."
             },
             "TITLE": "Tracker & Werbung",
-            "TOOLTIP": "Websites, auf denen Tracker-/ Werbe-Blocker deaktiviert sind."
+            "TOOLTIP": "Websites, auf denen Tracker-/Werbe-Blocker deaktiviert sind."
         }
     },
     "WIZARD": {
@@ -849,7 +849,7 @@
                 "TITLE": "HTTPS-Zertifikat hinterlegen (Android)"
             },
             "CERT_TEST_FAIL": {
-                "TEXT_FAIL": "Du musst ggf. deinen Browser neu starten. Du kannst den Status des eBlocker-Zertifikats jederzeit im Dashboard einsehen und den HTTPS-Assistenten erneut ausführen.",
+                "TEXT_FAIL": "Du musst gegebenenfalls deinen Browser neu starten. Du kannst den Status des eBlocker-Zertifikats jederzeit im Dashboard einsehen und den HTTPS-Assistenten erneut ausführen.",
                 "TEXT_FAIL_SUPPORT_MAIL": "https://eBlocker.org/community/",
                 "TEXT_FAIL_SUPPORT_POST": "",
                 "TEXT_FAIL_SUPPORT_PRE": "Bei Problemen mit der HTTPS-Unterstützung kannst du im Forum ",
@@ -860,7 +860,7 @@
                 "STEP_1": "Lade hier das eBlocker-Zertifikat für Firefox",
                 "STEP_2": "Speichere die Datei",
                 "STEP_3": "Öffne die Zertifikatsverwaltung unter Firefox > „Einstellungen“ > „Datenschutz & Sicherheit“ > „Zertifikate“ > „Zertifikate anzeigen“",
-                "STEP_4": "Wähle das Tab <b>Zertifizierungsstellen</b> und klicke „Importieren...“",
+                "STEP_4": "Wähle den Tab <b>Zertifizierungsstellen</b> und klicke „Importieren...“",
                 "STEP_5": "Wähle die zuvor gespeicherte Zertifikatsdatei aus",
                 "STEP_6": "Wähle im folgenden Dialog: „Dieser CA vertrauen, um Websites zu identifizieren“",
                 "TITLE": "HTTPS-Zertifikat in Firefox hinterlegen"
@@ -879,10 +879,10 @@
             },
             "NO_WIZARD": {
                 "TITLE": "Bitte installiere das eBlocker-Zertifikat manuell",
-                "TEXT_1": "Um das eBlocker-Zertifikat in deinem Betriebssystem zu installieren, nutze bitte den Download-Knopf auf dieser Seite oder lade das Zertifikat in den eBlocker-Einstellungen (HTTPS -> Zertifikat) herunter und installiere es manuell."
+                "TEXT_1": "Um das eBlocker-Zertifikat in deinem Betriebssystem zu installieren, nutze bitte den Download-Knopf auf dieser Seite oder lade das Zertifikat in den eBlocker Einstellungen (HTTPS -> Zertifikat) herunter und installiere es manuell."
             },
             "INTRO": {
-                "EXPLAIN": "<p>Dieser Assistent unterstützt dich beim Hinterlegen des eBlocker HTTPS-Zertifikats auf dem Gerät, welches du aktuell verwendest. </p><p>Führe ihn mit dem Browser deines Betriebssystems (Edge, Internet Explorer, bzw. Safari) UND, falls in Verwendung, mit Firefox aus.</p><p>Wiederhole diesen Assistenten auf allen Standard-Computern (Laptops, Desktop-PCs, Tablets und Smartphones), mit denen du Funktionen verwenden willst, für die HTTPS notwendig ist (Pattern Werbe Blocker, Pattern Tracker Blocker, Gerätetarnung, Do-Not-Track-Header, etc.). </p>",
+                "EXPLAIN": "<p>Dieser Assistent unterstützt dich beim Hinterlegen des eBlocker HTTPS-Zertifikats auf dem Gerät, welches du aktuell verwendest. </p><p>Führe ihn mit dem Browser deines Betriebssystems (Edge, Internet Explorer, bzw. Safari) UND, falls in Verwendung, mit Firefox aus.</p><p>Wiederhole diesen Assistenten auf allen Standard-Computern (Laptops, Desktop-PCs, Tablets und Smartphones), mit denen du Funktionen verwenden willst, für die HTTPS notwendig ist (Pattern Werbe-Blocker, Pattern Tracker-Blocker, Gerätetarnung, Do-Not-Track-Header, etc.). </p>",
                 "EXPLAIN_IOS": "Um das Zertifikat in iOS zu hinterlegen, musst du den Safari Browser verwenden. Bitte öffne Safari und führe den HTTPS-Assistenten erneut aus."
             },
             "IOS_ADD_CERT": {
@@ -912,14 +912,14 @@
                 "STEP_3": "Klicke links auf den Schlüsselbund „System“ und die Kategorie „Zertifikate“",
                 "STEP_4": "Wähle im Menü „Ablage / Objekte importieren...“ aus",
                 "STEP_5": "Wähle das heruntergeladene eBlocker-Zertifikat aus deinem Downloads-Ordner und klicke auf „Öffnen“",
-                "STEP_6": "Eventuell wirst du nach deinem Administrator-Passwort gefragt",
+                "STEP_6": "Eventuell wirst du nach deinem Administratorpasswort gefragt",
                 "TITLE": "HTTPS-Zertifikat hinterlegen (macOS)"
             },
             "MAC_TEST_CERT": {
                 "NOTE": "Das eBlocker-Zertifikat ist nun in macOS hinterlegt. Die meisten Browser und Programme können jetzt auf das eBlocker-Zertifikat zugreifen.",
                 "STEP_7": "Doppelklicke auf das importierte eBlocker-Zertifikat",
                 "STEP_8": "Gehe auf „Vertrauen“ und wähle „Immer vertrauen“ in der Auswahlbox „Secure Sockets Layer (SSL)“ aus.",
-                "STEP_9": "Schließe das Fenster. Gib das Administrator-Passwort ein.",
+                "STEP_9": "Schließe das Fenster. Gib das Administratorpasswort ein.",
                 "STEP_10": "Führe unseren Test aus",
                 "TITLE": "HTTPS-Zertifikat hinterlegen (macOS)"
             },
@@ -996,15 +996,15 @@
                 "CANCEL": "Nein",
                 "CONFIRM": "Ja, beenden",
                 "TEXT": "Bist du sicher, dass du den Assistenten beenden möchtest?",
-                "TITLE": "Möchtest du den Assistenten wirklich beenden?"
+                "TITLE": "Assistent beenden"
             },
             "DOWNLOAD_CONFIG_ANDROID": {
                 "ACTION_DOWNLOAD": "Herunterladen",
                 "CONFIRM_DOWNLOAD": "Bitte bestätige, dass du die Konfigurationsdatei installiert hast",
                 "STEP_1": "Lade die OpenVPN-Konfigurationsdatei für dieses Gerät.",
                 "STEP_2": "Bestätige „In OpenVPN öffnen“ am unteren Bildschirmrand",
-                "STEP_3": "Es öffnet sich automatisch die OpenVPN App",
-                "STEP_4": "Bestätige den Import der Datei mit „OK“",
+                "STEP_3": "Es öffnet sich automatisch die OpenVPN-App",
+                "STEP_4": "Bestätige den Import der Datei durch Antippen des grünen „+“.",
                 "TITLE": "Konfiguration (Android)"
             },
             "DOWNLOAD_CONFIG_IOS": {
@@ -1012,7 +1012,7 @@
                 "CONFIRM_DOWNLOAD": "Bitte bestätige, dass du die Konfigurationsdatei installiert hast",
                 "STEP_1": "Lade die OpenVPN-Konfigurationsdatei für dieses Gerät.",
                 "STEP_2": "Bestätige „DATEI ÖFFNEN“ am unteren Bildschirmrand",
-                "STEP_3": "Es öffnet sich automatisch die OpenVPN App",
+                "STEP_3": "Es öffnet sich automatisch die OpenVPN-App",
                 "STEP_4": "Bestätige den Import der Datei mit „OK“",
                 "TITLE": "Konfiguration (iOS)"
             },
@@ -1023,7 +1023,7 @@
                 "TITLE": "Konfiguration"
             },
             "FINISH": {
-                "TEXT_1": "Du kannst die VPN-Verbindung jederzeit in der OpenVPN App beenden.",
+                "TEXT_1": "Du kannst die VPN-Verbindung jederzeit in der OpenVPN-App beenden.",
                 "TEXT_2": "Zum Testen verlasse jetzt dein Heimnetzwerk und verbinde dich mit einem externen Netzwerk, wie zum Beispiel mit deinem mobilen Netz. Öffne dann das Dashboard, indem du auf {{'WIZARD.MOBILE.ACTION.DONE' | translate }} klickst.",
                 "TITLE": "Test"
             },

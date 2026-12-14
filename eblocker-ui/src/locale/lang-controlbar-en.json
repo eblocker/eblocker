@@ -3,13 +3,13 @@
         "DIALOGS" : {
             "CLOAKING" : {
                 "CUSTOM" : {
-                    "BODY" : "To avoid, for example, dynamic price discrimination in shops based on the device identification, you can adjust the device identification here. This information (the so-called User-Agent) is sent to the web server while you are surfing the web.",
+                    "BODY" : "To avoid, for example, dynamic price discrimination in shops based on the device identification, you can adjust the device identification here. The device identification (the so-called User-Agent) is sent to the web server while you browse the web.",
                     "BUTTON" : {
                         "CANCEL" : "Cancel",
                         "OK" : "Set User Agent"
                     },
                     "ERROR" : {
-                        "REQUIRED" : "Please enter a user agent string"
+                        "REQUIRED" : "Please enter a user agent string."
                     },
                     "INPUT" : "User-Agent String",
                     "TITLE" : "Custom device identification"
@@ -28,14 +28,14 @@
             },
             "PAUSE" : {
                 "CONFIRMATION" : {
-                    "BODY_PART_1" : "This will pause the eBlocker for this device and close the ControlBar. The eBlocker dashboard will be opened in another tab.",
+                    "BODY_PART_1" : "This will pause the eBlocker for this device and close the ControlBar. The eBlocker dashboard will be opened in a separate browser tab.",
                     "BODY_PART_2" : "From the dashboard, you can extend or end the pause at any time, as well as control other eBlocker functions.",
                     "BUTTON" : {
                         "CANCEL" : "Cancel",
                         "OK" : "Activate pause"
                     },
                     "DO_NOT_SHOW_AGAIN" : "Do not show again",
-                    "TITLE" : "Activate pause for this device"
+                    "TITLE" : "Pause function for this device"
                 }
             },
             "PIN" : {
@@ -65,7 +65,7 @@
                 },
                 "PIN_LOCK" : {
                     "BODY" : "Do you really want to lock Internet access for this device?",
-                    "HEADER" : "Lock internet access"
+                    "HEADER" : "Lock Internet access"
                 },
                 "PIN_SELECT_USER" : {
                     "BODY_LOCK" : "Alternatively, you can lock Internet access for this device.",
@@ -88,7 +88,7 @@
                     },
                     "SUCCESS" : "Connection successfully established.",
                     "SUCCESS_TEXT" : "If you stay on the current website, an existing session may reveal your new IP address.",
-                    "TITLE" : "Establishing connection with VPN: {{name}}"
+                    "TITLE" : "Establishing connection to VPN {{name}}"
                 }
             }
         },
@@ -103,9 +103,9 @@
         },
         "MENU" : {
             "ACTIVATION" : {
-                "LABEL_REGISTER" : "Register",
+                "LABEL_REGISTER" : "Activation",
                 "LABEL_RENEW" : "Renew License",
-                "TOOLTIP_REGISTER" : "Register your eBlocker to unlock all features",
+                "TOOLTIP_REGISTER" : "Activate your eBlocker to unlock all features.",
                 "TOOLTIP_RENEW" : "Renew your license, so that you can continue to use all features."
             },
             "ADS" : {
@@ -190,7 +190,7 @@
                     "REMAINING_TIME" : {
                         "INFIX" : " {hours, select, 1{one} other{{hours}}} {hours, select, 1{hour} other{hours}} and ",
                         "POSTFIX" : " {min, select, 1{one} other{{min}}} {min, select, 1{minute} other{minutes}}",
-                        "PREFIX" : ""
+                        "PREFIX" : "Still "
                     },
                     "TOOLTIP" : {
                         "USAGE_START" : "Start Internet usage",
@@ -232,7 +232,7 @@
                 "LABEL_SYSTEM" : "Locked",
                 "MENU" : {
                     "LABEL_ASSIGNED_USER" : "This device belongs to:",
-                    "LABEL_OPERATING_USER" : "Device currently used by:"
+                    "LABEL_OPERATING_USER" : "Device used by:"
                 },
                 "TOOLTIP" : "This device is currently used by {param}."
             }
@@ -259,7 +259,7 @@
             "BUTTON" : {
                 "RESUME" : "Continue"
             },
-            "TEXT" : "Your session expired.",
+            "TEXT" : "Your session has expired.",
             "TITLE" : "Session expired"
         }
     },

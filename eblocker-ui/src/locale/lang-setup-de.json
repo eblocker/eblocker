@@ -40,7 +40,7 @@
             "ACTIVATE" : "Lizenz aktivieren"
         },
         "FORMAT_DATE" : "D. MMM YYYY",
-        "REGISTERED" : "eBlocker Lizenz:",
+        "REGISTERED" : "eBlocker-Lizenz:",
         "VALID_TILL" : "gültig bis"
     },
     "NETWORK_STATUS" : {

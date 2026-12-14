@@ -43,7 +43,7 @@
                 "ACTION": {
                     "TEST_CONNECTION": "Dieser Link öffnet eine Seite, auf der du deine Einstellungen zur Privatsphäre, wie z.B. Tor, überprüfen kannst."
                 },
-                "SELECT_DISABLED": "Trenne die Verbindung zu '{{name | translate }}' bevor du dich erneut verbindest."
+                "SELECT_DISABLED": "Trenne die Verbindung zu '{{name | translate }}', bevor du dich erneut verbindest."
             }
         },
         "DIALOG": {
@@ -153,17 +153,17 @@
             "MESSAGE_APP_MODULE_REMOVAL_URL": "https://eBlocker.org/appremoval_de",
             "MESSAGE_CERTIFICATE_EXPIRATION_CONTENT": "Das Zertifikat des eBlockers läuft demnächst ab. Bitte installiere das neue Zertifikat in deinem Betriebssystem oder deinen Browser.",
             "MESSAGE_CERTIFICATE_EXPIRATION_LABEL": "Neues Zertifikat installieren",
-            "MESSAGE_CERTIFICATE_EXPIRATION_TITLE": "Erneuerung des eBlocker Zertifikats",
+            "MESSAGE_CERTIFICATE_EXPIRATION_TITLE": "Erneuerung des eBlocker-Zertifikats",
             "MESSAGE_CERTIFICATE_EXPIRATION_URL": "/api/ssl/renewalCertificate.crt",
             "MESSAGE_CERTIFICATE_UNTRUSTED_CONTENT": "Das Zertifikat des eBlockers wurde noch nicht installiert. Bitte installiere das Zertifikat in deinem Betriebssystem oder deinen Browser.",
             "MESSAGE_CERTIFICATE_UNTRUSTED_LABEL": "Zertifikat installieren",
-            "MESSAGE_CERTIFICATE_UNTRUSTED_TITLE": "eBlocker Zertifikat noch nicht installiert",
+            "MESSAGE_CERTIFICATE_UNTRUSTED_TITLE": "eBlocker-Zertifikat noch nicht installiert",
             "MESSAGE_CERTIFICATE_UNTRUSTED_URL": "/api/ssl/caCertificate.crt",
-            "MESSAGE_DNS_LOCAL_DNS_IS_NOT_GATEWAY_CONTENT": "Ein weiterer DNS Server wurde in deinem lokalen Netzwerk gefunden, der nicht dein Router ist. Dieses beeinträchtigt möglicherweise den eBlocker, DNS-Anfragen zu beantworten und dich zu schützen. Bitte schalte diesen Server ab oder entferne ihn aus der DHCP-Konfiguration.",
+            "MESSAGE_DNS_LOCAL_DNS_IS_NOT_GATEWAY_CONTENT": "In deinem lokalen Netzwerk wurde ein weiterer DNS-Server gefunden, der nicht dein Router ist. Dies kann den eBlocker daran hindern, DNS-Anfragen zu beantworten und dich zu schützen. Bitte schalte diesen Server ab.",
             "MESSAGE_DNS_LOCAL_DNS_IS_NOT_GATEWAY_LABEL": "DNS-Konfiguration",
-            "MESSAGE_DNS_LOCAL_DNS_IS_NOT_GATEWAY_TITLE": "weiterer DNS Server im lokalen Netzwerk gefunden",
+            "MESSAGE_DNS_LOCAL_DNS_IS_NOT_GATEWAY_TITLE": "Weiterer DNS-Server im lokalen Netzwerk gefunden",
             "MESSAGE_DNS_LOCAL_DNS_IS_NOT_GATEWAY_URL": "/settings/#!/dns",
-            "MESSAGE_DNS_UNRELIABLE_NAME_SERVERS_CONTENT": "Der/die folgende/n Server antworten langsam oder unzuverlässig: {{nameServers}}. Das kann den Internet-Zugriff stören.",
+            "MESSAGE_DNS_UNRELIABLE_NAME_SERVERS_CONTENT": "Der/die folgende/n Server antworten langsam oder unzuverlässig: {{nameServers}}. Das kann deinen Internet-Zugriff stören.",
             "MESSAGE_DNS_UNRELIABLE_NAME_SERVERS_LABEL": "DNS-Konfiguration",
             "MESSAGE_DNS_UNRELIABLE_NAME_SERVERS_TITLE": "Unzuverlässige DNS-Server",
             "MESSAGE_DNS_UNRELIABLE_NAME_SERVERS_URL": "/settings/#!/dns",
@@ -175,13 +175,13 @@
             "MESSAGE_LICENSE_EXPIRED_LABEL": "Für eine neue Lizenz spenden",
             "MESSAGE_LICENSE_EXPIRED_TITLE": "Lizenz abgelaufen",
             "MESSAGE_LICENSE_EXPIRED_URL": "https://eBlocker.org/ebl/de/shop",
-            "MESSAGE_LICENSE_EXPIRING_DAY_CONTENT": "Die Lizenz deines eBlockers läuft am {{licenseNotValidAfter| date}} ab.\n\nBitte verlängere deine Lizenz, um dauerhaft geschützt zu sein. Du erhältst dann automatisch tägliche Schutz-Updates.\n\nBitte beachte, dass die verbleibende Laufzeit der bisherigen Update-Lizenz nicht verloren geht, sondern zur neuen Lizenzdauer hinzugefügt wird.",
+            "MESSAGE_LICENSE_EXPIRING_DAY_CONTENT": "Die Lizenz deines eBlockers läuft am {{licenseNotValidAfter| date}} ab.\n\nBitte verlängere deine Lizenz, um dauerhaft geschützt zu sein. Du erhältst dann automatisch wieder tägliche Schutz-Updates.\n\nBitte beachte, dass die verbleibende Laufzeit der bisherigen Update-Lizenz nicht verloren geht, sondern zur neuen Lizenzdauer hinzugefügt wird.",
             "MESSAGE_LICENSE_EXPIRING_LABEL": "Für eine neue Lizenz spenden",
             "MESSAGE_LICENSE_EXPIRING_MONTH_CONTENT": "Die Lizenz deines eBlockers läuft am {{licenseNotValidAfter| date}} ab.\n\nBitte verlängere deine Lizenz, um dauerhaft geschützt zu sein. Du erhältst dann automatisch wieder tägliche Schutz-Updates.\n\nBitte beachte, dass die verbleibende Laufzeit der bisherigen Update-Lizenz nicht verloren geht, sondern zur neuen Lizenzdauer hinzugefügt wird.",
             "MESSAGE_LICENSE_EXPIRING_TITLE": "Lizenz läuft bald ab",
             "MESSAGE_LICENSE_EXPIRING_URL": "https://eBlocker.org/ebl/de/shop",
             "MESSAGE_LICENSE_EXPIRING_WEEK_CONTENT": "Die Lizenz deines eBlockers läuft am {{licenseNotValidAfter| date}} ab.\n\nBitte verlängere deine Lizenz, um dauerhaft geschützt zu sein. Du erhältst dann automatisch wieder tägliche Schutz-Updates.\n\nBitte beachte, dass die verbleibende Laufzeit der bisherigen Update-Lizenz nicht verloren geht, sondern zur neuen Lizenzdauer hinzugefügt wird.",
-            "MESSAGE_PATCH_RELEASE_NOTES_CONTENT": "Wichtige Fehlerbehebung.",
+            "MESSAGE_PATCH_RELEASE_NOTES_CONTENT": "Wichtige Fehlerbehebungen.",
             "MESSAGE_PATCH_RELEASE_NOTES_LABEL": "Mehr...",
             "MESSAGE_PATCH_RELEASE_NOTES_TITLE": "Neues Update installiert: eBlockerOS v{{version}}",
             "MESSAGE_PATCH_RELEASE_NOTES_URL": "https://eblocker.org/docs/release-notes-4-1/",

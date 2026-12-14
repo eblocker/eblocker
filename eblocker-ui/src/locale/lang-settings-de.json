@@ -16,7 +16,7 @@
             "ACTION": {
                 "BACK": "Zurück",
                 "CANCEL": "Abbrechen",
-                "CHECK": "Lizenz Prüfen",
+                "CHECK": "Lizenz prüfen",
                 "CLOSE": "Schließen",
                 "CONTINUE": "Weiter",
                 "OPEN_IN_NEW_WINDOW": "In neuem Fenster öffnen"
@@ -74,7 +74,7 @@
                     "LABEL": "Zeitzone"
                 },
                 "TOS": {
-                    "AGREE_TEXT": "Ich habe die Lizenzbestimmungen (EULA) gelesen und stimme diesen zu.",
+                    "AGREE_TEXT": "Ich habe die Lizenzbestimmungen (EULA) gelesen und stimme ihnen zu.",
                     "AGREE_NO_REGISTRATION": "Ohne Aktivierung fortfahren.",
                     "DATE_FORMAT": "D. MMM YYYY",
                     "ERROR_LOADING_TOS": "Lizenzbestimmungen konnten nicht geladen werden. Es wird eine Internet-Verbindung benötigt.",
@@ -110,7 +110,7 @@
                 "TITLE": "Setup fertigstellen"
             },
             "CHECK_UPDATES": {
-                "LABEL": "Prüfe auf Aktualisierungen. Bitte warten."
+                "LABEL": "Es wird nach Aktualisierungen gesucht. Bitte warten."
             },
             "DONE": {
                 "HEADER": "Dein eBlocker ist auf dem neuesten Stand!",
@@ -143,8 +143,8 @@
             "LABEL_PASSWORD_ENABLED": "Administratorpasswort ist aktiviert",
             "NOTIFICATION": {
                 "INFO_PASSWORD_CHANGED": "Passwort erfolgreich geändert.",
-                "INFO_PASSWORD_DISABLED": "Passwort erfolgreich entfernt.",
-                "INFO_PASSWORD_ENABLED": "Passwort erfolgreich eingerichtet."
+                "INFO_PASSWORD_DISABLED": "Passwort erfolgreich deaktiviert.",
+                "INFO_PASSWORD_ENABLED": "Passwort erfolgreich aktiviert."
             },
             "NO_PASSWORD_TEXT": "Jeder mit Zugang zu deinem lokalen Netzwerk kann die eBlocker Einstellungen einsehen und ändern."
         },
@@ -158,8 +158,8 @@
             "LABEL": "Erweiterte Einstellungen",
             "SETTING": {
                 "CAPTIVE_PORTAL": {
-                    "DISABLED": "Verbindungsaufbau zu Captive Portal Check URLs zulassen",
-                    "ENABLED": "Verbindungsaufbau zu Captive Portal Check URLs blockieren und Anfragen durch den eBlocker beantworten lassen",
+                    "DISABLED": "Anfragen an Captive Portal Check URLs zulassen",
+                    "ENABLED": "Anfragen an Captive Portal Check URLs blockieren und durch den eBlocker beantworten lassen",
                     "LABEL": "Captive Portal Check",
                     "TOOLTIP_FILTER": "Captive Portal Check URLs werden blockiert und Anfragen durch den eBlocker beantwortet",
                     "TOOLTIP_NO_FILTER": "Captive Portal Check URLs werden zugelassen"
@@ -168,18 +168,18 @@
                     "DISABLED": "Der eBlocker verändert den Do-Not-Track-Header in ausgehenden Anfragen nicht.",
                     "ENABLED": "Der eBlocker fügt allen ausgehenden Anfragen einen Do-Not-Track-Header hinzu.",
                     "LABEL": "Do-Not-Track",
-                    "TOOLTIP_NO_SSL_FILTER": "Diese Einstellung ist nur für HTTP Verbindungen aktiv",
+                    "TOOLTIP_NO_SSL_FILTER": "Diese Einstellung ist nur für HTTP-Verbindungen aktiv.",
                     "TOOLTIP_NO_SSL_NO_FILTER": "Diese Einstellung ist nicht aktiv.",
-                    "TOOLTIP_SSL_FILTER": "Diese Einstellung ist sowohl für HTTP als auch für HTTPS Verbindungen aktiv",
+                    "TOOLTIP_SSL_FILTER": "Diese Einstellung ist für HTTP- und HTTPS-Verbindungen aktiv.",
                     "TOOLTIP_SSL_NO_FILTER": "Diese Einstellung ist nicht aktiv."
                 },
                 "REFERRER": {
-                    "DISABLED": "HTTP-Referrer Header nicht verändern",
-                    "ENABLED": "HTTP-Referrer Header entfernen",
-                    "LABEL": "HTTP Referrer Header",
-                    "TOOLTIP_NO_SSL_FILTER": "Diese Einstellung ist nur für HTTP Verbindungen aktiv",
+                    "DISABLED": "HTTP-Referrer-Header nicht verändern",
+                    "ENABLED": "HTTP-Referrer-Header entfernen",
+                    "LABEL": "HTTP-Referrer-Header",
+                    "TOOLTIP_NO_SSL_FILTER": "Diese Einstellung ist nur für HTTP-Verbindungen aktiv.",
                     "TOOLTIP_NO_SSL_NO_FILTER": "Diese Einstellung ist nicht aktiv.",
-                    "TOOLTIP_SSL_FILTER": "Diese Einstellung ist sowohl für HTTP als auch für HTTPS Verbindungen aktiv",
+                    "TOOLTIP_SSL_FILTER": "Diese Einstellung ist für HTTP- und HTTPS-Verbindungen aktiv.",
                     "TOOLTIP_SSL_NO_FILTER": "Diese Einstellung ist nicht aktiv."
                 },
                 "WEB_COMPRESSION": {
@@ -189,18 +189,18 @@
                         "OFF": "Nie",
                         "VPN_CLIENTS_ONLY": "Nur für Geräte mit eBlocker Mobile, wenn diese nicht im lokalen Netzwerk sind (empfohlen)"
                     },
-                    "TOOLTIP_NO_SSL_FILTER": "Diese Einstellung ist nur für HTTP Verbindungen aktiv",
+                    "TOOLTIP_NO_SSL_FILTER": "Diese Einstellung ist nur für HTTP-Verbindungen aktiv.",
                     "TOOLTIP_NO_SSL_NO_FILTER": "Diese Einstellung ist nicht aktiv.",
-                    "TOOLTIP_SSL_FILTER": "Diese Einstellung ist sowohl für HTTP als auch für HTTPS Verbindungen aktiv",
+                    "TOOLTIP_SSL_FILTER": "Diese Einstellung ist für HTTP- und HTTPS-Verbindungen aktiv.",
                     "TOOLTIP_SSL_NO_FILTER": "Diese Einstellung ist nicht aktiv."
                 },
                 "WEB_RTC": {
                     "DISABLED": "WebRTC-Verbindungen zulassen",
                     "ENABLED": "WebRTC-Verbindungen blockieren",
                     "LABEL": "WebRTC",
-                    "TOOLTIP_NO_SSL_FILTER": "Diese Einstellung ist nur für HTTP Verbindungen aktiv",
+                    "TOOLTIP_NO_SSL_FILTER": "Diese Einstellung ist nur für HTTP-Verbindungen aktiv.",
                     "TOOLTIP_NO_SSL_NO_FILTER": "Diese Einstellung ist nicht aktiv.",
-                    "TOOLTIP_SSL_FILTER": "Diese Einstellung ist sowohl für HTTP als auch für HTTPS Verbindungen aktiv",
+                    "TOOLTIP_SSL_FILTER": "Diese Einstellung ist für HTTP- und HTTPS-Verbindungen aktiv.",
                     "TOOLTIP_SSL_NO_FILTER": "Diese Einstellung ist nicht aktiv."
                 }
             },
@@ -230,14 +230,14 @@
                 },
                 "ERROR": {
                     "DESCRIPTION_TOO_LONG": "Die Beschreibung ist zu lang.",
-                    "DOMAINS_INVALID": "Ungültige Domainnamen",
+                    "DOMAINS_INVALID": "Ungültige Domainnamen.",
                     "DOMAINS_REQUIRED": "Keinen Domainnamen eingegeben.",
                     "DOMAINS_TOO_LONG": "Zu viele Domainnamen.",
                     "NAME_NOT_UNIQUE": "Der Name ist nicht eindeutig.",
                     "NAME_REQUIRED": "Der Name ist erforderlich.",
                     "NAME_TOO_LONG": "Der Name ist zu lang."
                 },
-                "HEADING": "Details für Verbotene Website",
+                "HEADING": "Details für verbotene Website",
                 "LABEL_DESCRIPTION": "Beschreibung",
                 "LABEL_DOMAINS": "Domains",
                 "LABEL_URL": "URL",
@@ -280,7 +280,7 @@
                     "WITHOUT_WARNINGS_1": "eBlocker erfolgreich gestartet:",
                     "WITHOUT_WARNINGS_2": "Seite wird neu geladen...",
                     "WITH_WARNINGS_1": "eBlocker mit Fehlern gestartet:",
-                    "WITH_WARNINGS_2": "Einige Funktionen stehen u.U. nicht zur Verfügung."
+                    "WITH_WARNINGS_2": "Einige Funktionen stehen unter Umständen nicht zur Verfügung."
                 },
                 "SYSTEM_STATUS_NO_VERSION": "eBlocker startet",
                 "SYSTEM_STATUS_VERSION": "eBlocker startet ({{version}})",
@@ -305,86 +305,86 @@
                 "SUB_SYSTEM_STATUS_HTTPS_SERVER_OFF": "HTTPS-Server nicht gestartet, da HTTPS-Unterstützung nicht aktiviert ist.",
                 "SUB_SYSTEM_STATUS_HTTPS_SERVER_OK": "HTTPS-Server gestartet auf Port {{httpsPort}}.",
                 "SUB_SYSTEM_STATUS_HTTPS_SERVER_STARTING": "Starte HTTPS-Server.",
-                "SUB_SYSTEM_STATUS_HTTP_SERVER_OK": "eBlocker Hauptprozess gestartet auf Port {{httpPort}}.",
-                "SUB_SYSTEM_STATUS_HTTP_SERVER_STARTING": "Starte eBlocker Hauptprozess.",
+                "SUB_SYSTEM_STATUS_HTTP_SERVER_OK": "eBlocker-Hauptprozess gestartet auf Port {{httpPort}}.",
+                "SUB_SYSTEM_STATUS_HTTP_SERVER_STARTING": "Starte eBlocker-Hauptprozess.",
                 "SUB_SYSTEM_STATUS_ICAP_SERVER_ERROR": "Web-Überwachung und -Blockierung angehalten: {{error}}",
                 "SUB_SYSTEM_STATUS_ICAP_SERVER_OK": "Web-Überwachung und -Blockierung gestartet.",
                 "SUB_SYSTEM_STATUS_ICAP_SERVER_STARTING": "Starte Web-Überwachung und -Blockierung.",
                 "SUB_SYSTEM_STATUS_NETWORK_STATE_MACHINE_ERROR": "Netzwerkverwaltung angehalten: {{error}}",
                 "SUB_SYSTEM_STATUS_NETWORK_STATE_MACHINE_OK": "Netzwerkverwaltung gestartet.",
                 "SUB_SYSTEM_STATUS_NETWORK_STATE_MACHINE_STARTING": "Starte Netzwerkverwaltung.",
-                "SUB_SYSTEM_STATUS_REST_SERVER_ERROR": "eBlocker Administrationsdienste angehalten: {{error}}.",
-                "SUB_SYSTEM_STATUS_REST_SERVER_OK": "eBlocker Administrationsdienste gestartet.",
-                "SUB_SYSTEM_STATUS_REST_SERVER_STARTING": "Starte eBlocker Administrationsdienste.",
+                "SUB_SYSTEM_STATUS_REST_SERVER_ERROR": "eBlocker-Administrationsdienste angehalten: {{error}}",
+                "SUB_SYSTEM_STATUS_REST_SERVER_OK": "eBlocker-Administrationsdienste gestartet.",
+                "SUB_SYSTEM_STATUS_REST_SERVER_STARTING": "Starte eBlocker-Administrationsdienste.",
                 "SUB_SYSTEM_STATUS_SERVICES_ERROR": "Interne Dienste angehalten: {{error}}",
                 "SUB_SYSTEM_STATUS_SERVICES_OK": "Interne Dienste gestartet.",
                 "SUB_SYSTEM_STATUS_SERVICES_STARTING": "Starte interne Dienste.",
-                "SUB_SYSTEM_STATUS_SYSTEM_CHECK_ERROR" : "Systemprüfung fehlgeschlagen: {{error}}",
-                "SUB_SYSTEM_STATUS_SYSTEM_CHECK_OK" : "Systemprüfung abgeschlossen.",
-                "SUB_SYSTEM_STATUS_SYSTEM_CHECK_STARTING" : "Starte Systemprüfung.",
-                "SUB_SYSTEM_STATUS_RESTORE_FROM_BACKUP_ERROR" : "Wiederherstellung von Einstellungen angehalten: {{error}}",
-                "SUB_SYSTEM_STATUS_RESTORE_FROM_BACKUP_OFF" : "Wiederherstellung von Einstellungen nicht gestartet.",
-                "SUB_SYSTEM_STATUS_RESTORE_FROM_BACKUP_OK" : "Wiederherstellung von Einstellungen gestartet.",
-                "SUB_SYSTEM_STATUS_RESTORE_FROM_BACKUP_STARTING" : "Starte Wiederherstellung von Einstellungen."
+                "SUB_SYSTEM_STATUS_SYSTEM_CHECK_ERROR": "Systemprüfung fehlgeschlagen: {{error}}",
+                "SUB_SYSTEM_STATUS_SYSTEM_CHECK_OK": "Systemprüfung abgeschlossen.",
+                "SUB_SYSTEM_STATUS_SYSTEM_CHECK_STARTING": "Starte Systemprüfung.",
+                "SUB_SYSTEM_STATUS_RESTORE_FROM_BACKUP_ERROR": "Wiederherstellungsdienst angehalten: {{error}}",
+                "SUB_SYSTEM_STATUS_RESTORE_FROM_BACKUP_OFF": "Wiederherstellungsdienst nicht gestartet.",
+                "SUB_SYSTEM_STATUS_RESTORE_FROM_BACKUP_OK": "Wiederherstellungsdienst gestartet.",
+                "SUB_SYSTEM_STATUS_RESTORE_FROM_BACKUP_STARTING": "Starte Wiederherstellungsdienst."
             },
             "TOOLBAR": {
-                "TITLE": "eBlocker Booting"
+                "TITLE": "eBlocker Bootvorgang"
             }
         },
         "CONFIG_BACKUP": {
             "ACTION": {
-                "CREATE_BACKUP" : "Sicherungsdatei erstellen",
-                "SAVE_BACKUP" : "Sicherungsdatei speichern",
-                "SELECT" : "Datei auswählen",
-                "VERIFY" : "Prüfen",
-                "IMPORT" : "Importieren",
-                "SAVE_SETTINGS" : "Einstellungen sichern...",
-                "RESTORE_SETTINGS" : "Einstellungen wiederherstellen...",
-                "REBOOT" : "Neustart",
-                "SAVE_TO_DRIVE" : "Einstellungen auf USB-Stick sichern..."
+                "CREATE_BACKUP": "Sicherungsdatei erstellen",
+                "SAVE_BACKUP": "Sicherungsdatei speichern",
+                "SELECT": "Datei auswählen",
+                "VERIFY": "Prüfen",
+                "IMPORT": "Importieren",
+                "SAVE_SETTINGS": "Einstellungen sichern...",
+                "RESTORE_SETTINGS": "Einstellungen wiederherstellen...",
+                "REBOOT": "Neustart",
+                "SAVE_TO_DRIVE": "Einstellungen auf USB-Stick sichern..."
             },
             "ERROR": {
-                "CORRUPTED": "Die Sicherungsdatei ist beschädigt und konnte nicht importiert werden",
-                "DOWNLOAD_FAILURE": "Die Sicherungsdatei konnte nicht heruntergeladen werden",
-                "EXPORT_FAILURE": "Die Sicherungsdatei konnte nicht erstellt werden",
-                "IMPORT_FAILURE": "Die Sicherungsdatei konnte nicht wiederhergestellt werden",
-                "INVALID_FILE": "Bitte wähle eine eBlocker-Sicherungsdatei mit der Endung .eblcfg aus",
-                "UNSUPPORTED_VERSION": "Die Version der Sicherungsdatei wird nicht mehr unterstützt",
-                "UPLOAD_FAILURE": "Die Sicherungsdatei konnte nicht hochgeladen werden",
-                "UPLOAD_TOO_LARGE": "Die Sicherungsdatei ist zu groß",
+                "CORRUPTED": "Die Sicherungsdatei ist beschädigt und konnte nicht importiert werden.",
+                "DOWNLOAD_FAILURE": "Die Sicherungsdatei konnte nicht heruntergeladen werden.",
+                "EXPORT_FAILURE": "Die Sicherungsdatei konnte nicht erstellt werden.",
+                "IMPORT_FAILURE": "Die Einstellungen konnten aus der Sicherungsdatei nicht wiederhergestellt werden.",
+                "INVALID_FILE": "Bitte wähle eine eBlocker-Sicherungsdatei mit der Endung .eblcfg aus.",
+                "UNSUPPORTED_VERSION": "Die Version der Sicherungsdatei wird nicht mehr unterstützt.",
+                "UPLOAD_FAILURE": "Die Sicherungsdatei konnte nicht hochgeladen werden.",
+                "UPLOAD_TOO_LARGE": "Die Sicherungsdatei ist zu groß.",
                 "VERIFICATION_FAILURE": "Die Prüfung der Sicherungsdatei ist fehlgeschlagen.",
                 "DISK_ERROR": "Beim Suchen nach einem USB-Stick ist ein Fehler aufgetreten.",
                 "TIMEOUT": "Zeitüberschreitung. Bitte versuche es noch einmal."
             },
             "EXPLAIN": {
-                "TRANSFERRING_FILE" : "Übertrage Sicherungsdatei...",
-                "SELECT_FILE" : "Bitte wähle eine eBlocker-Sicherungsdatei mit der Endung .eblcfg aus, um die Einstellungen wiederherzustellen.",
-                "SAVE_BACKUP" : "Sichere die Datei unten.",
-                "FILENAME" : "Dateiname:",
-                "BACKUP_SAVED" : "Die Sicherungsdatei wurde in deinem Download-Verzeichnis gespeichert.",
+                "TRANSFERRING_FILE": "Übertrage Sicherungsdatei...",
+                "SELECT_FILE": "Bitte wähle eine eBlocker-Sicherungsdatei mit der Endung .eblcfg aus, um die Einstellungen wiederherzustellen.",
+                "SAVE_BACKUP": "Sichere die Datei unten.",
+                "FILENAME": "Dateiname:",
+                "BACKUP_SAVED": "Die Sicherungsdatei wurde in deinem Download-Verzeichnis gespeichert.",
                 "EXPORT": "Ein neues Passwort wird benötigt, um die HTTPS- und OpenVPN-Schlüssel in der Sicherungsdatei zu schützen.",
                 "IMPORTED": "Die Einstellungen wurden wiederhergestellt.",
                 "REBOOT": "Um die Einstellungen anzuwenden, muss der eBlocker neu gestartet werden.",
-                "WARNINGS" : "Es sind Warnungen aufgetreten:",
+                "WARNINGS": "Es sind Warnungen aufgetreten:",
                 "VERIFIED": "Die Einstellungen aus der Sicherungsdatei wurden überprüft und können nun wiederhergestellt werden.",
-                "SAVE_TO_DRIVE" : "Mit dieser Funktion kannst du alle Einstellungen auf einem USB-Stick sichern und auf ein neues eBlockerOS-Image übertragen.",
-                "REMOVE_DRIVE": "Bitte entferne erst den USB-Stick:"
+                "SAVE_TO_DRIVE": "Mit dieser Funktion kannst du alle Einstellungen auf einem USB-Stick sichern und auf ein frisch installiertes eBlockerOS übertragen.",
+                "REMOVE_DRIVE": "Bitte entferne zuerst den USB-Stick:"
             },
             "FILE_LABEL": "Ausgewählte Datei",
             "INCLUDE_KEYS": {
-                "IMPORT": "Schlüssel für HTTPS, OpenVPN und Lizenz wiederherstellen"
+                "IMPORT": "Schlüssel für HTTPS, OpenVPN und eBlocker-Lizenz wiederherstellen"
             },
             "LABEL": {
-                "CREATE_BACKUP" : "Sicherungsdatei erstellen",
-                "DOWNLOAD_BACKUP" : "Herunterladen",
-                "SAVE_SETTINGS" : "Einstellungen sichern",
-                "RESTORE_SETTINGS" : "Einstellungen wiederherstellen",
-                "SAVE_TO_DRIVE" : "Einstellungen auf USB-Stick sichern",
-                "WRITE_TO_DRIVE" : "Sicherungsdatei schreiben"
+                "CREATE_BACKUP": "Sicherungsdatei erstellen",
+                "DOWNLOAD_BACKUP": "Herunterladen",
+                "SAVE_SETTINGS": "Einstellungen sichern",
+                "RESTORE_SETTINGS": "Einstellungen wiederherstellen",
+                "SAVE_TO_DRIVE": "Einstellungen auf USB-Stick sichern",
+                "WRITE_TO_DRIVE": "Sicherungsdatei schreiben"
             },
             "PASSWORD": {
                 "ERROR": {
-                    "REQUIRED": "Passwort wird zur Wiederherstellung der Schlüssel benötigt",
+                    "REQUIRED": "Das Passwort wird zur Wiederherstellung der Schlüssel benötigt.",
                     "RETRY": "Die Schlüssel konnten mit dem eingegebenen Passwort nicht wiederhergestellt werden. Bitte versuche es erneut."
                 },
                 "LABEL": "Passwort der Sicherungsdatei eingeben",
@@ -395,21 +395,20 @@
                 "ITEM": {
                     "VPN_PROFILE": "Das VPN-Profil"
                 },
-                "LICENSE_CRYPTO_FAILURE": "Die Lizenz-Schlüssel können nicht entschlüsselt werden.",
+                "LICENSE_CRYPTO_FAILURE": "Die eBlocker-Lizenz kann nicht entschlüsselt werden.",
                 "NO_PASSWORD_HTTPS_CA_NOT_IMPORTED": "Die HTTPS-Schlüssel können nicht wiederhergestellt werden.",
                 "NO_PASSWORD_OPENVPN_SERVER_NOT_IMPORTED": "Die OpenVPN-Schlüssel für eBlocker Mobile können nicht wiederhergestellt werden.",
                 "NO_PASSWORD_OPENVPN_CLIENTS_NOT_IMPORTED": "Die OpenVPN-Schlüssel für Anonymisierung können nicht wiederhergestellt werden.",
                 "NO_PASSWORD_REGISTRATION_NOT_IMPORTED": "Die Lizenz-Schlüssel können nicht wiederhergestellt werden.",
-                "NO_PASSWORD_CONSOLE_PASSWORD_NOT_IMPORTED": "Das Administratorpasswort kann nicht wiederhergestellt werden.",
                 "UPNP_PORT_FORWARDING_FAILURE": "Das Einrichten der Port-Weiterleitung für eBlocker Mobile ist fehlgeschlagen.",
                 "ITEM_NOT_EXPORTED": "{{ 'ADMINCONSOLE.CONFIG_BACKUP.WARNING.ITEM.' + itemId | translate }} '{{itemName}}' konnte nicht gesichert werden.",
                 "ITEM_NOT_IMPORTED": "{{ 'ADMINCONSOLE.CONFIG_BACKUP.WARNING.ITEM.' + itemId | translate }} '{{itemName}}' konnte nicht wiederhergestellt werden."
             },
             "INSTRUCT": {
-                "SEARCHING": "Stecke einen USB-Stick an den eBlocker an. Dieser muss mit FAT32 formatiert sein (erfüllen alle handelsüblichen Sticks).",
+                "SEARCHING": "Stecke einen USB-Stick an einen beliebigen USB-Port des eBlockers an. Der USB-Stick muss mit FAT32 formatiert sein (erfüllen alle handelsüblichen Sticks).",
                 "FOUND": "Ein USB-Stick wurde erkannt. Du kannst jetzt die Einstellungen darauf sichern.",
                 "WROTE": "Die Sicherungsdatei wurde auf dem USB-Stick gespeichert. Bitte entferne diesen jetzt.",
-                "REMOVED": "<p>Zum Übertragen der Einstellungen auf ein neues eBlockerOS-Image:<ol><li>Beschreibe eine neue SD-Karte am PC mit dem Raspberry Pi Imager.</li><li>Fahre den eBlocker herunter.</li><li>Stecke die neue SD-Karte und den USB-Stick an den Raspberry Pi.</li><li>Verbinde den Raspberry Pi mit dem Router und der Stromversorgung.</li><li>Öffne die eBlocker-Einstellungen auf eblocker.box und gib das Passwort der Sicherungsdatei ein.</li></ol></p>",
+                "REMOVED": "<p>Zum Übertragen der Einstellungen auf ein frisch installiertes eBlockerOS:<ol><li>Beschreibe eine neue SD-Karte mit eBlockerOS (z. B. am PC mit dem Raspberry Pi Imager).</li><li>Fahre den aktuellen eBlocker herunter.</li><li>Stecke die neu beschriebene SD-Karte und den USB-Stick in den Raspberry Pi.</li><li>Verbinde den Raspberry Pi mit dem Router und der Stromversorgung.</li><li>Öffne die eBlocker Einstellungen auf eblocker.box und gib das Passwort der Sicherungsdatei ein.</li></ol></p>",
                 "FAILED": "Beim Sichern der Einstellungen auf dem USB-Stick ist ein Fehler aufgetreten. Bitte entferne den USB-Stick und versuche es erneut."
             },
             "DRIVE_STATE": {
@@ -420,7 +419,7 @@
             }
         },
         "DETAILS_VIEW": {
-            "NAV_BACK": "Übersicht"
+            "NAV_BACK": "Zurück zur Übersicht"
         },
         "DEVICES": {
             "LABEL": "Geräte"
@@ -480,7 +479,7 @@
                     },
                     "RADIO": {
                         "AUTOMATIC": "Automatisch",
-                        "LABEL": "Tracker- und Werbeblocker",
+                        "LABEL": "Tracker- und Werbe-Blocker",
                         "NONE": "Aus",
                         "PATTERN": "Pattern Blocker (Erkennt Muster)",
                         "PLUG_AND_PLAY": "Domain Blocker (Erkennt Domains)",
@@ -504,7 +503,7 @@
                     "LABEL_STATIC_IPV6": "Statische IPv6",
                     "LABEL_IS_EBLOCKER": "Gerät ist eBlocker",
                     "LABEL_IS_GATEWAY": "Gerät ist Gateway",
-                    "LABEL_MAC": "Hardware Adresse (MAC)",
+                    "LABEL_MAC": "Hardware-Adresse (MAC)",
                     "LABEL_NAME": "Gerätename",
                     "LABEL_NOT_PAUSE_EBLOCKER": "eBlocker pausiert nicht für dieses Gerät",
                     "LABEL_PAUSE_EBLOCKER": "eBlocker pausiert für dieses Gerät",
@@ -528,15 +527,15 @@
                 "ICON": {
                     "LABEL_AUTO_MODE": "Automatische Konfiguration der ControlBar (empfohlen)",
                     "LABEL_BROWSER_ONLY": "Nur in Standard-Browsern",
-                    "LABEL_DISPLAY_ON": "eBlocker Symbol für ControlBar anzeigen",
+                    "LABEL_DISPLAY_ON": "eBlocker-Symbol für ControlBar anzeigen",
                     "LABEL_DURATION": "Nur für 5 Sekunden",
-                    "LABEL_ICON_HEADING": "Position des eBlocker Symbols:",
+                    "LABEL_ICON_HEADING": "Position des eBlocker-Symbols:",
                     "LABEL_ICON_LEFT": "Links",
                     "LABEL_ICON_RIGHT": "Rechts",
                     "LABEL_ICON_WARNING_CACHE": "Sollten die Änderungen nicht sofort sichtbar sein, leere bitte deinen Browser-Cache (umsch. + neu laden).",
-                    "LABEL_NO_GLOBAL_HTTPS_IN_AUTO": "Das eBlocker Symbol und die ControlBar sind deaktiviert, da die HTTPS-Unterstützung deaktiviert ist.",
-                    "LABEL_NO_HTTPS_IN_AUTO": "Das eBlocker Symbol und die ControlBar sind deaktiviert, da die HTTPS-Unterstützung für dieses Gerät deaktiviert ist.",
-                    "LABEL_NO_HTTPS_IN_MANUAL": "Ohne HTTPS-Unterstützung können das eBlocker Symbol und die ControlBar nicht auf HTTPS-Websites angezeigt werden.",
+                    "LABEL_NO_GLOBAL_HTTPS_IN_AUTO": "Das eBlocker-Symbol und die ControlBar sind deaktiviert, da die HTTPS-Unterstützung deaktiviert ist.",
+                    "LABEL_NO_HTTPS_IN_AUTO": "Das eBlocker-Symbol und die ControlBar sind deaktiviert, da die HTTPS-Unterstützung für dieses Gerät deaktiviert ist.",
+                    "LABEL_NO_HTTPS_IN_MANUAL": "Ohne HTTPS-Unterstützung können das eBlocker-Symbol und die ControlBar nicht auf HTTPS-Websites angezeigt werden.",
                     "TAB_LABEL": "ControlBar"
                 },
                 "MESSAGES": {
@@ -560,7 +559,7 @@
                         "REVOKE_CERT": "Konfiguration zurückziehen"
                     },
                     "HINT_LINK": "eBlocker Dashboard",
-                    "HINT_POST": "auf deinem mobilen Gerät, um die Konfiguration direkt in deiner VPN App zu installieren!",
+                    "HINT_POST": "auf deinem mobilen Gerät, um die Konfiguration direkt in deiner VPN-App zu installieren!",
                     "HINT_PRE": "Hinweis: Nutze das",
                     "LABEL_ENABLED": "eBlocker Mobile Remote Zugriff aktiviert",
                     "LABEL_PRIVATE_NETWORK_ACCESS": "Mobiles Gerät darf auf Ressourcen im lokalen Netz zugreifen",
@@ -580,13 +579,6 @@
             "EBLOCKER_DISABLED": "eBlocker deaktiviert",
             "LABEL": "Geräteliste",
             "LABEL_CURRENT_DEVICE": "(Dein aktuelles Gerät)",
-            "SELECT_MULTIPLE": {
-                "LABEL": "Geräte markieren",
-                "OPTION_ALL": "Alle",
-                "OPTION_NONE": "Keine",
-                "OPTION_NO_IP": "Alle Geräte ohne IP-Adresse",
-                "OPTION_OFFLINE": "Alle Offline-Geräte"
-            },
             "TABLE": {
                 "COLUMN": {
                     "IP": "IP-Adresse",
@@ -627,7 +619,7 @@
         },
         "DIALOG": {
             "EDIT_BLOCKER_FORMAT": {
-                "TITLE": "Blocker Format ändern",
+                "TITLE": "Blocker-Format ändern",
                 "ACTION": {
                     "CANCEL": "Abbrechen",
                     "OK": "Speichern"
@@ -663,14 +655,14 @@
                 },
                 "SSL_ERRORS_DIALOG_APP": "App auswählen",
                 "SSL_ERROR_DIALOG_DOMAINSIPS": "Domains/IP-Adressen",
-                "TITLE": "Einer App Domains hinzufügen"
+                "TITLE": "Domains zu einer App hinzufügen"
             },
             "ADD_EDIT_DNS_RECORD": {
                 "ACTION": {
                     "CANCEL": "Abbrechen",
                     "OK": "Speichern"
                 },
-                "ARIA": "DNS Eintrag ändern oder hinzufügen",
+                "ARIA": "DNS-Eintrag ändern oder hinzufügen",
                 "ERROR": {
                     "IP_ADDRESS_INVALID": "IP-Adresse ist ungültig.",
                     "IP_ADDRESS_REQUIRED": "IP-Adresse wird benötigt.",
@@ -681,8 +673,8 @@
                 "IP4_ADDRESS_LABEL": "IPv4-Adresse",
                 "IP6_ADDRESS_LABEL": "IPv6-Adresse",
                 "NAME_LABEL": "Servername",
-                "TITLE_EDIT": "DNS Eintrag bearbeiten: {{name}}",
-                "TITLE_NEW": "Neuer DNS Eintrag"
+                "TITLE_EDIT": "DNS-Eintrag bearbeiten: {{name}}",
+                "TITLE_NEW": "Neuer DNS-Eintrag"
             },
             "ADD_FILTERLIST": {
                 "ACTION": {
@@ -691,7 +683,7 @@
                 },
                 "ERROR": {
                     "DESCRIPTION_TOO_LONG": "Die Beschreibung ist zu lang.",
-                    "DOMAINS_INVALID": "Ungültige Domainnamen",
+                    "DOMAINS_INVALID": "Ungültige Domainnamen.",
                     "DOMAINS_REQUIRED": "Keinen Domainnamen eingegeben.",
                     "DOMAINS_TOO_LONG": "Zu viele Domainnamen.",
                     "NAME_NOT_UNIQUE": "Der Name ist nicht eindeutig.",
@@ -699,10 +691,10 @@
                     "NAME_TOO_LONG": "Der Name ist zu lang.",
                     "URL_REQUIRED": "URL ist erforderlich.",
                     "URL_TOO_LONG": "URL ist zu lang.",
-                    "FORMAT_REQUIRED": "Format ist erforderlich"
+                    "FORMAT_REQUIRED": "Format ist erforderlich."
                 },
                 "LABEL_DESCRIPTION": "Beschreibung",
-                "LABEL_DOMAINS": "Website (www.beispiel.de, eine pro Zeile)",
+                "LABEL_DOMAINS": "Domains (www.beispiel.de, eine pro Zeile)",
                 "LABEL_NAME": "Name",
                 "LABEL_URL": "URL",
                 "LABEL_FORMAT": "Format",
@@ -778,7 +770,7 @@
                     "OK": "Entfernen"
                 },
                 "TEXT": "Bist du sicher, dass du alle markierten Länder entfernen willst?",
-                "TITLE": "Tor Knoten dieser Länder entfernen"
+                "TITLE": "Tor-Knoten dieser Länder entfernen"
             },
             "DELETE_ALL_TRUSTED_APPS_CONFIRM": {
                 "ACTION": {
@@ -831,7 +823,7 @@
                 },
                 "TEXT": "Bist du sicher, dass du alle markierten VPN-Profile entfernen willst?",
                 "TEXT_UNDELETABLE": "{num, select, 1{Du hast ein Profil ausgewählt, das nicht gelöscht werden kann.} other{Du hast {num} Profile ausgewählt, die nicht gelöscht werden können.}}",
-                "TITLE": "VPN Profile entfernen"
+                "TITLE": "VPN-Profile entfernen"
             },
             "DELETE_ALL_WHITELISTS_CONFIRM": {
                 "ACTION": {
@@ -875,7 +867,7 @@
                 },
                 "TEXT": "Bist du sicher, dass du alle markierten DNS Einträge entfernen willst?",
                 "TEXT_UNDELETABLE": "{num, select, 1{Du hast einen Eintrag ausgewählt, der nicht gelöscht werden kann.} other{Du hast {num} Einträge ausgewählt, die nicht gelöscht werden können.}}",
-                "TITLE": "DNS Einträge entfernen"
+                "TITLE": "DNS-Einträge entfernen"
             },
             "DELETE_USER_CONFIRM": {
                 "ACTION": {
@@ -932,7 +924,7 @@
                     "CANCEL": "Auf dieser Seite bleiben",
                     "OK": "Änderungen verwerfen"
                 },
-                "TEXT": "Du hast noch nicht gespeichert. Möchtest du fortfahren und die Änderungen verwerfen?",
+                "TEXT": "Du hast ungespeicherte Änderungen. Möchtest du fortfahren und die Änderungen verwerfen?",
                 "TITLE": "Änderungen verwerfen?"
             },
             "DOMAIN_IP_RANGE": {
@@ -940,7 +932,7 @@
                     "CANCEL": "Abbrechen",
                     "OK": "OK"
                 },
-                "LABEL_DOMAIN": "Auf (Sub-) Domains anwenden",
+                "LABEL_DOMAIN": "Auf (Sub-)Domains anwenden",
                 "LABEL_IP": "Auf IP-Adresse / Netzmaske anwenden",
                 "LABEL_IP_RESULT": "Adressbereich:",
                 "LABEL_NO_DOMAINS": "Keine Domains",
@@ -1046,7 +1038,7 @@
                         "WARN_RESTART_EXTERN": "Bitte starte deine Geräte im Netzwerk neu, nachdem du den externen DHCP-Dienst in Betrieb genommen hast."
                     }
                 },
-                "TITLE": "Netzwerk Einstellungen ändern"
+                "TITLE": "Netzwerkeinstellungen ändern"
             },
             "EDIT_NETWORK_MODE": {
                 "ACTION": {
@@ -1073,7 +1065,7 @@
                 "ACTION": {
                     "APPLY": "Übernehmen",
                     "CANCEL": "Abbrechen",
-                    "DESELECT_ALL": "Standard",
+                    "DESELECT_ALL": "Alle abwählen",
                     "SELECT_ALL": "Alle auswählen"
                 },
                 "EMPTY_LIST": "Es sind keine weiteren Tor Exit-Knoten verfügbar.",
@@ -1164,7 +1156,7 @@
                 },
                 "TAB_1": {
                     "SELECT_SERVICE": "VPN-Anbieter auswählen",
-                    "SELECT_SERVICE_TEXT_1": "Dieser Wizard unterstützt dich bei der Einrichtung einer VPN-Verbindung zu einem OpenVPN Anbieter.",
+                    "SELECT_SERVICE_TEXT_1": "Dieser Assistent unterstützt dich bei der Einrichtung einer VPN-Verbindung zu einem OpenVPN-Anbieter.",
                     "SELECT_SERVICE_TEXT_2": "Du brauchst dazu eine OpenVPN-Konfiguration von einem VPN-Anbieter.",
                     "SELECT_SERVICE_TEXT_3_LABEL": "Liste kompatibler VPN-Anbieter",
                     "SELECT_SERVICE_TEXT_3_POST": "für dich erstellt.",
@@ -1190,11 +1182,11 @@
                         "FILE_STATUS_ERROR": "Die hochgeladene Datei enthält keine geeigneten Informationen für diese Option. Bitte überprüfe, ob die richtige Datei hochgeladen wurde."
                     },
                     "UPLOAD_CONFIG": "Konfiguration hochladen",
-                    "UPLOAD_TEXT_1": "Lade die OpenVPN Konfiguration deines Anbieters hoch. Der Name der Konfigurationsdatei endet in der Regel mit *.ovpn."
+                    "UPLOAD_TEXT_1": "Lade die OpenVPN-Konfiguration deines Anbieters hoch. Der Name der Konfigurationsdatei endet in der Regel mit *.ovpn."
                 },
                 "TAB_3": {
                     "ACTIVE_OPTIONS_HEADER": "Verwendete Einstellungen",
-                    "ACTIVE_OPTIONS_TEXT": "Die folgenden Einstellungen werden verwendet, um sich mit ihrem VPN-Anbieter zu verbinden. Der eBlocker hat aus technischen Gründen ggf. einige Einstellungen ergänzt, modifiziert oder entfernt.",
+                    "ACTIVE_OPTIONS_TEXT": "Die folgenden Einstellungen werden verwendet, um sich mit deinem VPN-Anbieter zu verbinden. Der eBlocker hat aus technischen Gründen ggf. einige Einstellungen ergänzt, modifiziert oder entfernt.",
                     "BLACKLISTED_OPTIONS_HEADER": "Nicht unterstützte Einstellungen",
                     "BLACKLISTED_OPTIONS_TEXT": "Die hochgeladene Konfiguration enthält Einstellungen, die vom eBlocker nicht unterstützt werden. Möglicherweise kann mit dieser Konfiguration keine Verbindung zu deinem VPN-Anbieter aufgebaut werden.",
                     "DETAILS_CONFIG": "Konfigurationsdetails",
@@ -1203,7 +1195,7 @@
                     "IGNORED_OPTIONS_TEXT": "Die hochgeladene Konfiguration enthält Einstellungen, die von eBlocker aus technischen Gründen ignoriert wurden. In der Regel ist dies unbedenklich und führt zu keiner Funktionseinschränkung.",
                     "OPTIONS_DETAILS_HIDE": "Schließen",
                     "OPTIONS_DETAILS_SHOW": "Details",
-                    "OPTION_EBLOCKER": "Standard Option vom eBlocker",
+                    "OPTION_EBLOCKER": "Standard-Option vom eBlocker",
                     "OPTION_OVERRIDDEN": "Der eBlocker hat die folgende Option überschrieben: {{lineNumber}}: {{line}}",
                     "SUPPORT_CAPTION": "Support Forum",
                     "SUPPORT_LINK": "https://eblocker.org/community/"
@@ -1223,8 +1215,8 @@
                     "VPN_NAME_SERVER_DISABLED": "VPN DNS-Server nicht verwenden",
                     "VPN_NAME_SERVER_ENABLED": "VPN DNS-Server verwenden falls verfügbar"
                 },
-                "TITLE_EDIT": "VPN Profil bearbeiten",
-                "TITLE_NEW": "Neues VPN Profil erstellen"
+                "TITLE_EDIT": "VPN-Profil bearbeiten",
+                "TITLE_NEW": "Neues VPN-Profil erstellen"
             },
             "PASSWORD": {
                 "ACTION": {
@@ -1242,7 +1234,7 @@
                 "LABEL_CURRENT_PASSWORD": "Gib das aktuelle Administratorpasswort ein",
                 "LABEL_NEW_PASSWORD": "Neues Passwort eingeben",
                 "LABEL_REPEAT_PASSWORD": "Passwort wiederholen",
-                "STRENGTH": "Passwort Qualität:",
+                "STRENGTH": "Passwort-Qualität:",
                 "TITLE_ARIA": "Einrichten, Ändern oder Entfernen des Administratorpassworts",
                 "TITLE_CHANGE": "Administratorpasswort ändern",
                 "TITLE_REMOVE": "Administratorpasswort entfernen",
@@ -1292,7 +1284,7 @@
             "SETUP_CANCEL_CONFIRM": {
                 "ACTION": {
                     "CANCEL": "Nein, hier bleiben",
-                    "OK": "Ja, Abbrechen"
+                    "OK": "Ja, abbrechen"
                 },
                 "TEXT": "Bist du sicher, dass du den Setup-Assistenten abbrechen willst? Dein eBlocker wird dann nicht funktionieren.",
                 "TITLE": "Setup-Assistenten abbrechen"
@@ -1347,7 +1339,7 @@
                     "CANCEL": "Abbrechen",
                     "OK": "OK"
                 },
-                "TEXT": "Die Geräte {{deviceString}} werden bereits von anderen Benutzer verwendet. Soll das Gerät dem Benutzer {{username}} zugewiesen werden?",
+                "TEXT": "Die Geräte {{deviceString}} werden bereits von anderen Benutzern verwendet. Sollen die Geräte dem Benutzer {{username}} zugewiesen werden?",
                 "TEXT_SINGULAR": "Das Gerät {{deviceString}} wird bereits vom Benutzer {{oldUsername}} verwendet. Soll das Gerät dem Benutzer {{username}} zugewiesen werden?",
                 "TITLE": "Geräte bereits in Verwendung",
                 "TITLE_SINGULAR": "Gerät bereits in Verwendung"
@@ -1357,8 +1349,8 @@
                     "OK": "OK"
                 },
                 "TEXT_CLOAKING_ON": "Die Gerätetarnung wird für dieses Gerät zurückgesetzt und muss neu eingestellt werden, sobald HTTPS-Unterstützung wieder aktiviert wird.",
-                "TEXT_CONTROLBAR_AUTO": "Das eBlocker Symbol und die ControlBar werden für dieses Gerät deaktiviert. Nutze das eBlocker Dashboard, um individuelle Einstellungen vorzunehmen.",
-                "TEXT_CONTROLBAR_ON": "Das eBlocker Symbol und die ControlBar werden auf einigen Websites nicht verfügbar sein. Nutze das eBlocker Dashboard, um individuelle Einstellungen vorzunehmen. Wir empfehlen, die ControlBar-Einstellungen auf automatisch zu stellen.",
+                "TEXT_CONTROLBAR_AUTO": "Das eBlocker-Symbol und die ControlBar werden für dieses Gerät deaktiviert. Nutze das eBlocker Dashboard, um individuelle Einstellungen vorzunehmen.",
+                "TEXT_CONTROLBAR_ON": "Das eBlocker-Symbol und die ControlBar werden auf einigen Websites nicht verfügbar sein. Nutze das eBlocker Dashboard, um individuelle Einstellungen vorzunehmen. Wir empfehlen, die ControlBar-Einstellungen auf automatisch zu stellen.",
                 "TEXT_IS_AUTO": "Die Blocker-Einstellungen werden für optimalen Schutz angepasst.",
                 "TEXT_IS_PATTERN": "Pattern Blocker sind ohne HTTPS-Unterstützung nicht zu 100 % wirksam. Wir empfehlen die Blocker-Einstellung auf automatisch zu stellen.",
                 "TITLE": "Bitte beachte"
@@ -1367,9 +1359,9 @@
                 "ACTION": {
                     "OK": "OK"
                 },
-                "TEXT_BOTH": "Das eBlocker Symbol und die Pattern Blocker sind jeweils für mindestens ein Gerät aktiv. Ohne HTTPS-Unterstützung kann weder das eBlocker Symbol auf HTTPS Websites eingeblendet werden, noch sind die Pattern Blocker zu 100 % wirksam. Daher empfehlen wir, für jedes Gerät die eBlocker-Symbol-Einstellung und die Blocker-Einstellung auf automatisch zu stellen.",
+                "TEXT_BOTH": "Das eBlocker-Symbol und die Pattern Blocker sind jeweils für mindestens ein Gerät aktiv. Ohne HTTPS-Unterstützung kann weder das eBlocker-Symbol auf HTTPS-Websites eingeblendet werden, noch sind die Pattern Blocker zu 100 % wirksam. Daher empfehlen wir, für jedes Gerät die eBlocker-Symbol-Einstellung und die Blocker-Einstellung auf automatisch zu stellen.",
                 "TEXT_CLOAKING_ON": "Die Gerätetarnungen werden für alle Geräte zurückgesetzt und müssen neu eingestellt werden, sobald HTTPS-Unterstützung wieder aktiviert wird.",
-                "TEXT_HAS_ICON": "Das eBlocker Symbol ist für mindestens ein Gerät aktiv. Ohne HTTPS-Unterstützung kann das eBlocker Symbol nicht auf HTTPS Websites eingeblendet werden. Daher empfehlen wir, für jedes Gerät die eBlocker-Symbol-Einstellung auf automatisch zu stellen.",
+                "TEXT_HAS_ICON": "Das eBlocker-Symbol ist für mindestens ein Gerät aktiv. Ohne HTTPS-Unterstützung kann das eBlocker-Symbol nicht auf HTTPS-Websites eingeblendet werden. Daher empfehlen wir, für jedes Gerät die eBlocker-Symbol-Einstellung auf automatisch zu stellen.",
                 "TEXT_IS_PATTERN": "Pattern Blocker werden von mindestens einem Gerät genutzt. Pattern Blocker sind ohne HTTPS-Unterstützung nicht zu 100 % wirksam. Daher empfehlen wir, für jedes Gerät die Blocker-Einstellung auf automatisch zu stellen.",
                 "TITLE": "Bitte beachte"
             },
@@ -1385,14 +1377,14 @@
                 "ARIA": "HTTPS-Unterstützung",
                 "DATE_TIME_FORMAT": "D. MMM YYYY HH:mm",
                 "TAB_1": {
-                    "INTRO_1": "Damit der eBlocker verschlüsselte HTTPS Verbindungen entschlüsseln kann, wird die HTTPS Verschlüsselung des Servers bei Aktivierung dieser Funktion vom eBlocker terminiert und zum Netzwerkgerät erneut verschlüsselt.",
-                    "INTRO_2": "Bitte beachte, dass du das individuelle eBlocker Zertifikat in jeden verwendeten Browser installieren musst.",
+                    "INTRO_1": "Damit der eBlocker verschlüsselte HTTPS-Verbindungen entschlüsseln kann, wird die HTTPS-Verschlüsselung des Servers bei Aktivierung dieser Funktion vom eBlocker terminiert und zum Netzwerkgerät erneut verschlüsselt.",
+                    "INTRO_2": "Bitte beachte, dass du das individuelle eBlocker-Zertifikat in jeden verwendeten Browser installieren musst.",
                     "INTRO_3": "Wenn du Apps wie beispielsweise Facebook, Twitter oder Online-Spiele benutzt, aktiviere für diese Apps bitte im Tab VERTRAUENSWÜRDIGE APPS die entsprechende Ausnahmeliste.",
                     "LABEL": "Hinweis",
                     "LABEL_SSL_CERTIFICATE_NOT_AFTER": "Gültig bis",
                     "LABEL_SSL_COMMON_NAME": "Name",
-                    "RENEW_TEXT1": "Möchtest du das folgende eBlocker Zertifikat erneuern?",
-                    "RENEW_TEXT2": "Es ist dann notwendig, das neue eBlocker Zertifikat wieder in sämtlichen Geräten aufzunehmen!",
+                    "RENEW_TEXT1": "Möchtest du das folgende eBlocker-Zertifikat erneuern?",
+                    "RENEW_TEXT2": "Es ist dann notwendig, das neue eBlocker-Zertifikat wieder in sämtlichen Geräten aufzunehmen!",
                     "RENEW_TEXT2_HIGHLIGHTED": "Achtung:"
                 },
                 "TAB_2": {
@@ -1403,7 +1395,7 @@
                     "LABEL": "Einstellungen",
                     "LABEL_SSL_COMMON_NAME": "Name",
                     "MONTHS_VALID": "Monate gültig",
-                    "OPTIONS_TEXT": "Dein eBlocker Zertifikat wird mit folgenden Parametern erstellt.",
+                    "OPTIONS_TEXT": "Dein eBlocker-Zertifikat wird mit folgenden Parametern erstellt.",
                     "PLEASE_BE_PATIENT": "Dies kann mehrere Minuten dauern. Bitte warte, bis \"Zertifikat installieren\" erscheint."
                 },
                 "TAB_3": {
@@ -1412,7 +1404,7 @@
                     "LABEL_SSL_COMMON_NAME": "Name",
                     "NOT_AFTER": "Gültig bis",
                     "NOT_BEFORE": "Gültig von",
-                    "TEXT": "Dein eBlocker Zertifikat wurde erstellt. Du kannst es jetzt deinem Browser hinzufügen."
+                    "TEXT": "Dein eBlocker-Zertifikat wurde erstellt. Du kannst es jetzt deinem Browser hinzufügen."
                 },
                 "TITLE": "HTTPS-Unterstützung für deinen eBlocker"
             },
@@ -1434,8 +1426,8 @@
                 "LABEL_DESCRIPTION": "Beschreibung eingeben (optional)",
                 "LABEL_DOMAINSIPS": "eBlocker deaktivieren bei HTTPS-Verbindungen zu folgenden Domains/IP-Adressen (je Zeile nur eine)",
                 "LABEL_NAME": "App-Name eingeben",
-                "TITLE_EDIT": "App Definition Bearbeiten",
-                "TITLE_NEW": "Neue App Definition"
+                "TITLE_EDIT": "Vertrauenswürdige App-Definition bearbeiten",
+                "TITLE_NEW": "Neue vertrauenswürdige App-Definition"
             },
             "TRUSTED_DOMAIN": {
                 "ACTION": {
@@ -1494,8 +1486,8 @@
                         "CONFIRM": "Bist du sicher, dass du diese Lizenz aktivieren möchtest?",
                         "DEFAULT_MSG": "Dein eBlocker bietet dir unter Umständen nicht mehr den vollen Funktionsumfang.",
                         "DOWNGRADED_FEATURE": {
-                            "FAM": "Alle Funktionen, die nur für eBlocker Family zur Verfügung stehen, sind nach dem Update nicht mehr verfügbar. Entsprechende Konfigurationseinstellungen gehen u.U. verloren.",
-                            "PRO": "Alle Funktionen, die nur für eBlocker Pro zur Verfügung stehen, sind nach dem Update nicht mehr verfügbar. Entsprechende Konfigurationseinstellungen gehen u.U. verloren."
+                            "FAM": "Alle Funktionen, die nur für eBlocker Family zur Verfügung stehen, sind nach dem Update nicht mehr verfügbar. Entsprechende Konfigurationseinstellungen gehen unter Umständen verloren.",
+                            "PRO": "Alle Funktionen, die nur für eBlocker Pro zur Verfügung stehen, sind nach dem Update nicht mehr verfügbar. Entsprechende Konfigurationseinstellungen gehen unter Umständen verloren."
                         },
                         "LABEL": "Bestätigen",
                         "SUSPENDED_FEATURE": {
@@ -1504,7 +1496,7 @@
                         "TEXT2": "Die Aktivierung der neuen Lizenz hat folgende Auswirkungen:"
                     },
                     "TOS": {
-                        "AGREE_TEXT": "Ich habe die Lizenzbestimmungen (EULA) gelesen und stimme diesen zu.",
+                        "AGREE_TEXT": "Ich habe die Lizenzbestimmungen (EULA) gelesen und stimme ihnen zu.",
                         "DATE_FORMAT": "D. MMM YYYY",
                         "HEADING": "eBlocker Lizenzbestimmungen (EULA)",
                         "LABEL": "Lizenzbestimmungen",
@@ -1567,13 +1559,13 @@
         "DNS_LOCAL": {
             "ACTION": {
                 "ADD": "Hinzufügen",
-                "REMOVE": "{num, select, 0{Eintrag Löschen} 1{{num} Eintrag löschen} other{{num} Einträge löschen}}"
+                "REMOVE": "{num, select, 0{Eintrag löschen} 1{{num} Eintrag löschen} other{{num} Einträge löschen}}"
             },
             "LABEL": "Lokale Gerätenamen",
             "TABLE": {
                 "COLUMN": {
-                    "IP4": "IPv4 Adresse",
-                    "IP6": "IPv6 Adresse",
+                    "IP4": "IPv4-Adresse",
+                    "IP6": "IPv6-Adresse",
                     "NAME": "Name"
                 }
             },
@@ -1581,13 +1573,13 @@
                 "EDIT": "Diesen Eintrag bearbeiten",
                 "LOCAL_BUILTIN": "Dieser Eintrag wurde automatisch erstellt und kann nicht gelöscht werden.",
                 "LOCAL_CUSTOM": "Benutzerdefinierter Eintrag",
-                "REMOVE_BUTTON": "Du kannst nur benutzerdefinierte DNS Einträge löschen."
+                "REMOVE_BUTTON": "Du kannst nur benutzerdefinierte DNS-Einträge löschen."
             }
         },
         "DNS_SERVER": {
             "ACTION": {
                 "ADD": "Hinzufügen",
-                "REMOVE": "{num, select, 0{Eintrag Löschen} 1{{num} Eintrag löschen} other{{num} Einträge löschen}}"
+                "REMOVE": "{num, select, 0{Eintrag löschen} 1{{num} Eintrag löschen} other{{num} Einträge löschen}}"
             },
             "EDIT_DNS_MODE": {
                 "LABEL": "Externe DNS-Server verwenden",
@@ -1597,7 +1589,7 @@
             },
             "LABEL": "Externe DNS-Server",
             "LABEL_IPS_DISPLAYED_TOR": "Tor DNS-Server",
-            "LABEL_NO_EDIT": "DNS-Server Liste",
+            "LABEL_NO_EDIT": "DNS-Server-Liste",
             "NOTIFICATION": {
                 "INFO_SAVED_DNS_CONFIGURATION": "Konfiguration gespeichert"
             },
@@ -1653,11 +1645,11 @@
                 "MODE_CUSTOM_LIST": "Externe DNS-Server",
                 "MODE_STANDARD": "Internet Provider",
                 "MODE_STANDARD_DISCLAIMER": "Hiervon sind Geräte ausgenommen, die Tor oder VPN nutzen, es sei denn, DNS ist im VPN-Profil deaktiviert worden.",
-                "MODE_STANDARD_FORWARD": "Alle DNS Anfragen werden weitergeleitet an {{name}}",
+                "MODE_STANDARD_FORWARD": "Alle DNS-Anfragen werden an {{name}} weitergeleitet",
                 "MODE_STANDARD_LIST": "Standardliste externer DNS-Server (empfohlen)",
-                "MODE_STANDARD_NOT_AVAILABLE": "Die DNS Einstellung „{{ 'ADMINCONSOLE.DNS_STATUS.EDIT_DNS_MODE.MODE_STANDARD' | translate }}“ ist nur bei entsprechender Netzwerk Einstellung möglich. Bei individuellen Netzwerkeinstellungen oder im Expertenmodus müssen DNS Server manuell eingegeben werden. Für die DNS Einstellung „{{ 'ADMINCONSOLE.DNS_STATUS.EDIT_DNS_MODE.MODE_STANDARD' | translate }}“ aktiviere bitte, wenn möglich, die automatischen Netzwerkeinstellungen.",
+                "MODE_STANDARD_NOT_AVAILABLE": "Die DNS-Einstellung „{{ 'ADMINCONSOLE.DNS_STATUS.EDIT_DNS_MODE.MODE_STANDARD' | translate }}“ ist nur bei entsprechender Netzwerkeinstellung möglich. Bei individuellen Netzwerkeinstellungen oder im Expertenmodus müssen DNS-Server manuell eingegeben werden. Für die DNS-Einstellung „{{ 'ADMINCONSOLE.DNS_STATUS.EDIT_DNS_MODE.MODE_STANDARD' | translate }}“ aktiviere bitte, wenn möglich, die automatischen Netzwerkeinstellungen.",
                 "MODE_STANDARD_NO_GATEWAY": "Der Domain Name Service (DNS) deines Providers löst aufgerufene Domains in IP-Adressen auf. Alle Domains werden protokolliert. Derzeit stehen keine Informationen zum Standard-DNS-Server zur Verfügung.",
-                "MODE_TOR": "Tor-Netzwerk. DNS Auflösung erfolgt anonym.",
+                "MODE_TOR": "Tor-Netzwerk. DNS-Auflösung erfolgt anonym.",
                 "MODE_TOR_DISCLAIMER": "Dies gilt auch für Geräte, die sonst nicht Tor nutzen.",
                 "MODE_TOR_FORWARD": "Zur Auflösung von Domainnamen wird die Anfrage anonym über das Tor-Netzwerk geleitet. Niemand kann so protokollieren, welche Domains du aufrufst. Diese Funktion kann den Internetzugriff leicht verlangsamen.",
                 "TITLE": "Domainnamen auflösen über:"
@@ -1732,8 +1724,8 @@
                         "EBLOCKER_IP6_DISABLED": "Dein Netzwerk ist nicht über IPv6 mit dem Internet verbunden.",
                         "EBLOCKER_IP6_PING_BROKEN": "Der eBlocker selbst kann das IPv6-Internet mittels ICMPv6/ping nicht erreichen.",
                         "EBLOCKER_IP6_PING_WORKING": "Der eBlocker selbst kann das IPv6-Internet mittels ICMPv6/ping erreichen.",
-                        "ALL_DEVICES_USE_AUTO_BLOCK_MODE": "Auf allen Geräten ist der automatische Modus für Tracker- und Werbeblocker aktiv.",
-                        "DEVICES_WITHOUT_AUTO_BLOCK_MODE": "Auf folgenden Geräten ist der automatische Modus für Tracker- und Werbeblocker nicht aktiv:",
+                        "ALL_DEVICES_USE_AUTO_BLOCK_MODE": "Auf allen Geräten ist der automatische Modus für Tracker- und Werbe-Blocker aktiv.",
+                        "DEVICES_WITHOUT_AUTO_BLOCK_MODE": "Auf folgenden Geräten ist der automatische Modus für Tracker- und Werbe-Blocker nicht aktiv:",
                         "ALL_DEVICES_USE_MALWARE_FILTER": "Auf allen Geräten ist der Malware & Phishing Blocker aktiv.",
                         "DEVICES_MALWARE_FILTER_DISABLED": "Auf folgenden Geräten ist der Malware & Phishing Blocker nicht aktiv:",
                         "ALL_DEVICES_USE_AUTO_CONTROLBAR": "Auf allen Geräten ist die automatische Konfiguration der ControlBar aktiv.",
@@ -1763,14 +1755,14 @@
                 "ADMIN_PASSWORD_REMOVED_BY_USER": "Administratorpasswort entfernt von Gerät {{ deviceName }} (IP {{ ipAddress }}), benutzt von {{ userName }}",
                 "ADMIN_PASSWORD_RESET": "Administratorpasswort zurückgesetzt von Gerät {{ deviceName }} (IP {{ ipAddress }})",
                 "ADMIN_PASSWORD_RESET_BY_USER": "Administratorpasswort zurückgesetzt von Gerät {{ deviceName }} (IP {{ ipAddress }}), benutzt von {{ userName }}",
-                "ICAP_SERVER_STARTED": "Der eBlocker Hauptprozess wurde gestartet.",
-                "ICAP_SERVER_STARTED_WITH_WARNINGS": "Fehler beim Start des eBlocker Hauptprozesses.",
-                "LICENSE_EXPIRED": "Die eBlocker Lizenz ist abgelaufen.",
-                "LICENSE_EXPIRES_DAY": "Die eBlocker Lizenz läuft in einem Tag (oder früher) ab.",
-                "LICENSE_EXPIRES_MONTH": "Die eBlocker Lizenz läuft in 30 Tagen (oder früher) ab.",
-                "LICENSE_EXPIRES_WEEK": "Die eBlocker Lizenz läuft in 7 Tagen (oder früher) ab.",
-                "LICENSE_UPGRADED": "Die eBlocker Lizenz wurde verlängert oder erweitert.",
-                "LICENSE_UPGRADE_FAILED": "Die Verlängerung der eBlocker Lizenz ist fehlgeschlagen.",
+                "ICAP_SERVER_STARTED": "Der eBlocker-Hauptprozess wurde gestartet.",
+                "ICAP_SERVER_STARTED_WITH_WARNINGS": "Fehler beim Start des eBlocker-Hauptprozesses.",
+                "LICENSE_EXPIRED": "Die eBlocker-Lizenz ist abgelaufen.",
+                "LICENSE_EXPIRES_DAY": "Die eBlocker-Lizenz läuft in einem Tag (oder früher) ab.",
+                "LICENSE_EXPIRES_MONTH": "Die eBlocker-Lizenz läuft in 30 Tagen (oder früher) ab.",
+                "LICENSE_EXPIRES_WEEK": "Die eBlocker-Lizenz läuft in 7 Tagen (oder früher) ab.",
+                "LICENSE_UPGRADED": "Die eBlocker-Lizenz wurde verlängert oder erweitert.",
+                "LICENSE_UPGRADE_FAILED": "Die Verlängerung der eBlocker-Lizenz ist fehlgeschlagen.",
                 "NETWORK_INTERFACE_DOWN": "Die LAN-Verbindung zum eBlocker wurde unterbrochen.",
                 "NETWORK_INTERFACE_UP": "Die LAN-Verbindung zum eBlocker wurde wiederhergestellt.",
                 "NETWORK_MODE_EXTERNAL_DHCP": "Der eBlocker läuft nun mit individuellen Netzwerk-Einstellungen und verwendet einen externen DHCP-Server.",
@@ -1781,7 +1773,7 @@
                 "REDIS_BACKUP_FAILED": "Backup der Datenbank fehlgeschlagen.",
                 "REDIS_BACKUP_RESTORED": "Korrupte Datenbank vom Backup wiederhergestellt.",
                 "REDIS_BACKUP_RESTORE_FAILED": "Korrupte Datenbank konnte nicht vom Backup wiederhergestellt werden.",
-                "CONFIGURATION_BACKUP_RESTORED" : "Einstellungen wiederhergestellt ({{ clientFileName }}).",
+                "CONFIGURATION_BACKUP_RESTORED": "Einstellungen wiederhergestellt ({{ clientFileName }}).",
                 "SHUTDOWN_CONSOLE": "Der eBlocker fährt herunter.",
                 "UPDATE_EBLOCKER_OS_INSTALLED": "eBlockerOS wurde aktualisiert.",
                 "UPNP_PORT_FORWARDING_FAILED": "Einrichten der Port-Weiterleitung ist fehlgeschlagen.",
@@ -1879,7 +1871,7 @@
                 "COLUMN": {
                     "DECIDER": "Blocker",
                     "DECISION": "Entscheidung",
-                    "DOMAIN": "Domäne",
+                    "DOMAIN": "Domain",
                     "HEADERS": "Details",
                     "ID": "#",
                     "METHOD": "Methode",
@@ -1908,12 +1900,12 @@
             },
             "FILTER": {
                 "NONE": "Keine Blocker",
-                "PATTERN_ADS": "Pattern Werbe Blocker",
+                "PATTERN_ADS": "Pattern Werbe-Blocker",
                 "PATTERN_CONTENT": "Video Ads & Content Blocker",
-                "PATTERN_TRACKERS": "Pattern Tracker Blocker",
+                "PATTERN_TRACKERS": "Pattern Tracker-Blocker",
                 "PATTERN_MALWARE": "Pattern Malware & Phishing Blocker",
-                "DOMAIN_ADS": "Domain Werbe Blocker",
-                "DOMAIN_TRACKERS": "Domain Tracker Blocker",
+                "DOMAIN_ADS": "Domain Werbe-Blocker",
+                "DOMAIN_TRACKERS": "Domain Tracker-Blocker",
                 "DOMAIN_MALWARE": "Domain Malware & Phishing Blocker"
             },
             "LABEL": "Übersicht",
@@ -1985,7 +1977,7 @@
             "EULA_LABEL": "Lizensiert unter der EUPL",
             "EULA_LINK": "https://joinup.ec.europa.eu/collection/eupl/eupl-text-11-12",
             "LABEL": "Rechtliche Hinweise",
-            "OSS_LABEL": "Verwendete Open-Source Lizenzen",
+            "OSS_LABEL": "Verwendete Open-Source-Lizenzen",
             "TRADEMARK_LABEL": "Markenrechte",
             "TRADEMARK": "Der Markenname „eBlocker“ sowie das eBlocker Icon sind lizenzierte Schutzmarken der eBlocker Open Source GmbH. Dritten ist die Nutzung und Verwendung ohne schriftliche Genehmigung untersagt."
         },
@@ -1999,8 +1991,8 @@
                 "UNREGISTERED": "-"
             },
             "LABEL": "Lizenz",
-            "LABEL_ACTIVATE_LICENSE": "Eine neue eBlocker Lizenz aktivieren",
-            "LABEL_SETUP_WIZARD": "eBlocker Lizenz aktivieren",
+            "LABEL_ACTIVATE_LICENSE": "Eine neue eBlocker-Lizenz aktivieren",
+            "LABEL_SETUP_WIZARD": "eBlocker-Lizenz aktivieren",
             "LICENSE_TYPE": {
                 "LABEL": "Lizenztyp",
                 "PRODUCT_TYPE": {
@@ -2050,9 +2042,9 @@
         },
         "MANUAL_RECORDING": {
             "ACTION": {
-                "CLEAR_TABLE": "Tabelle Löschen",
+                "CLEAR_TABLE": "Tabelle löschen",
                 "REFRESH_TABLE": "Aktualisieren",
-                "REMOVE": "{num, select, 0{Eintrag Löschen} 1{{num} Eintrag löschen} other{{num} Einträge löschen}}",
+                "REMOVE": "{num, select, 0{Eintrag löschen} 1{{num} Eintrag löschen} other{{num} Einträge löschen}}",
                 "SAVE_APP": "Neue erstellen",
                 "SAVE_TO_EXISTING_APP": "Zu App hinzufügen",
                 "START_RECORDING": "Starten",
@@ -2079,7 +2071,7 @@
             "LABEL_TIME": "Max. Zeit wählen",
             "LABEL_TRUSTED_APP_DEFINITION": "Temporäre Regeln als Vertrauenswürdige App speichern:",
             "NOTIFICATION": {
-                "INFO_SAVED_APP": "App Definition '{{name}}' erfolgreich gespeichert"
+                "INFO_SAVED_APP": "App-Definition '{{name}}' erfolgreich gespeichert"
             },
             "SIZE_UNIT_MB": "MB",
             "TABLE": {
@@ -2123,8 +2115,8 @@
                 "EXTERNAL": "extern"
             },
             "ERROR": {
-                "IP_ADDRESS_INVALID": "IP-Adresse ist ungültig",
-                "IP_REQUIRED": "IP-Adresse wird benötigt"
+                "IP_ADDRESS_INVALID": "IP-Adresse ist ungültig.",
+                "IP_REQUIRED": "IP-Adresse wird benötigt."
             },
             "LABEL": "Netzwerk",
             "LABEL_CURRENT_SETTINGS": "Deine aktuellen Netzwerkeinstellungen:",
@@ -2134,9 +2126,9 @@
             "LABEL_EXTERNAL_DHCP_DNS": "DNS:",
             "LABEL_EXTERNAL_DHCP_GATEWAY": "Gateway:",
             "LABEL_FIRST_IP": "Erste IP-Adresse",
-            "LABEL_FIXED_IP": "Neue Geräte erhalten eine feste IP-Adresse",
+            "LABEL_FIXED_IP": "Neue Geräte erhalten dieselbe IP-Adresse",
             "LABEL_FIXED_IP_OFF": "Neue Geräte erhalten eine dynamische IP-Adresse",
-            "LABEL_FIXED_IP_ON": "Neue Geräte erhalten eine feste IP-Adresse",
+            "LABEL_FIXED_IP_ON": "Neue Geräte erhalten dieselbe IP-Adresse",
             "LABEL_GATEWAY": "Gateway/Router",
             "LABEL_IP": "IP-Adresse (eBlocker)",
             "LABEL_LAST_IP": "Letzte IP-Adresse",
@@ -2158,11 +2150,11 @@
                 "ENABLED": "Privacy-Extensions sind aktiv"
             },
             "ROUTER_ADVERTISEMENTS": {
-                "DISABLED": "IPv6 Datenverkehr nicht schützen (nicht empfohlen)",
-                "ENABLED": "IPv6 Datenverkehr zum eBlocker leiten, damit dieser geschützt wird"
+                "DISABLED": "IPv6-Datenverkehr nicht schützen (nicht empfohlen)",
+                "ENABLED": "IPv6-Datenverkehr zum eBlocker leiten, damit dieser geschützt wird"
             },
             "WARNING_IP6_LEAK": "IPv6 ist im Netzwerk aktiv, aber der eBlocker ist nicht für IPv6 aktiviert. Daher kann der eBlocker den IPv6-Verkehr nicht schützen.<br>Wähle eine dieser Möglichkeiten:<ul><li>Aktiviere den obigen Schalter,</li><li>schalte IPv6 auf deinem Router aus</li><li>oder konfiguriere die lokale Adresse (s.u.) des eBlockers als Gateway manuell auf allen deinen Geräten.</li></ul>",
-            "WARNING_NO_GLOBAL_ADDRESS": "eBlocker hat noch keine globale IPv6-Adresse. Erst wenn du IPv6 auf deinem Router einschaltest, kann der eBlocker auch den IPv6 Datenverkehr schützen."
+            "WARNING_NO_GLOBAL_ADDRESS": "eBlocker hat noch keine globale IPv6-Adresse. Erst wenn du IPv6 auf deinem Router einschaltest, kann der eBlocker auch den IPv6-Datenverkehr schützen."
         },
         "NETWORK_WIZARD": {
             "ACTION": {
@@ -2193,19 +2185,19 @@
                         "STEP2_HEADER": "2. {{'ADMINCONSOLE.NETWORK_WIZARD.AUTO.TAB.PROCESS.STEP2' | translate}}",
                         "STEP2_HEADER_DHCP_DONE": "1. {{'ADMINCONSOLE.NETWORK_WIZARD.AUTO.TAB.PROCESS.STEP2' | translate}}",
                         "STEP2_LABEL_EXECUTE_WAIT": "Bitte warten...",
-                        "STEP2_TEXT_EXECUTE": "Wenn du auf '{{'ADMINCONSOLE.NETWORK_WIZARD.ACTION.EXECUTE' | translate}}' klickst, wird die eBlocker Konfiguration geändert."
+                        "STEP2_TEXT_EXECUTE": "Wenn du auf '{{'ADMINCONSOLE.NETWORK_WIZARD.ACTION.EXECUTE' | translate}}' klickst, wird die eBlocker-Konfiguration geändert."
                     },
                     "PREPARE": {
-                        "DHCP_ON": "Lasse den DHCP-Service laufen. Wahrscheinlich musst du daran keine Änderungen vornehmen.",
+                        "DHCP_ON": "Lasse den DHCP-Dienst laufen. Wahrscheinlich musst du daran keine Änderungen vornehmen.",
                         "LABEL": "Vorbereitung",
                         "TEXT1": "Der eBlocker wird in den automatischen Netzwerkmodus versetzt.",
                         "TEXT2_LINK": " Wissensdatenbank.",
-                        "TEXT2_PRE": "Mache dich bereits jetzt damit vertraut, wie du den DHCP-Service deines Internet-Routers/WLAN-Routers aktivierst. Details dazu findest du in der Anleitung deines Routers oder für einzelne Gerätetypen und Hersteller auch in unserer",
+                        "TEXT2_PRE": "Mache dich bereits jetzt damit vertraut, wie du den DHCP-Dienst deines Internet-Routers/WLAN-Routers aktivierst. Details dazu findest du in der Anleitung deines Routers oder für einzelne Gerätetypen und Hersteller auch in unserer",
                         "WARN": "Führe die Aktivierung jetzt noch nicht aus!"
                     },
                     "PROCESS": {
                         "LABEL": "Ablauf",
-                        "STEP1": "Aktivierung des DHCP-Services in deinem Internet-Router/WLAN-Router.",
+                        "STEP1": "Aktivierung des DHCP-Dienstes in deinem Internet-Router/WLAN-Router.",
                         "STEP2": "Konfiguration und Neustart des eBlockers.",
                         "STEP3": "Neustart sämtlicher Netzwerkgeräte.",
                         "TEXT1": "Die Durchführung der Netzwerk-Konfiguration erfolgt in diesen Schritten:"
@@ -2213,7 +2205,7 @@
                 }
             },
             "CARD": {
-                "TITLE": "Netzwerk Assistent"
+                "TITLE": "Netzwerk-Assistent"
             },
             "INDIVIDUAL": {
                 "TAB": {
@@ -2221,7 +2213,7 @@
                         "LABEL": "Durchführung",
                         "STEP1_HEADER": "1. {{'ADMINCONSOLE.NETWORK_WIZARD.INDIVIDUAL.TAB.PROCESS.STEP1' | translate}}",
                         "STEP1_LABEL_EXECUTE_WAIT": "Bitte warten...",
-                        "STEP1_TEXT_EXECUTE": "Wenn du auf '{{'ADMINCONSOLE.NETWORK_WIZARD.ACTION.EXECUTE' | translate}}' klickst, wird die eBlocker Konfiguration geändert.",
+                        "STEP1_TEXT_EXECUTE": "Wenn du auf '{{'ADMINCONSOLE.NETWORK_WIZARD.ACTION.EXECUTE' | translate}}' klickst, wird die eBlocker-Konfiguration geändert.",
                         "STEP1_TEXT_REBOOT": "Wenn du auf '{{'ADMINCONSOLE.NETWORK_WIZARD.ACTION.REBOOT' | translate}}' klickst, wird der eBlocker neu gestartet.",
                         "STEP1_WARN_PRE": "Achtung:",
                         "STEP1_WARN_TEXT": "Bitte beachte, dass du den DHCP-Server in deinem Router wieder aktivieren musst, wenn du den eBlocker aus deinem Netzwerk entfernst.",
@@ -2244,13 +2236,13 @@
                         "LABEL": "Vorbereitung",
                         "TEXT1": "Falls der Plug-and-Play-Modus des eBlockers in deinem Netzwerk nicht zufriedenstellend funktioniert, kannst du den eBlocker als DHCP-Server in deinem Netzwerk verwenden, um alle Probleme zu beheben.",
                         "TEXT2_LINK": " Wissensdatenbank.",
-                        "TEXT2_PRE": "Mache dich bereits jetzt damit vertraut, wie du den DHCP-Service deines Internet-Routers/WLAN-Routers deaktivierst. Details dazu findest du in der Anleitung deines Routers oder für einzelne Gerätetypen und Hersteller auch in unserer",
+                        "TEXT2_PRE": "Mache dich bereits jetzt damit vertraut, wie du den DHCP-Dienst deines Internet-Routers/WLAN-Routers deaktivierst. Details dazu findest du in der Anleitung deines Routers oder für einzelne Gerätetypen und Hersteller auch in unserer",
                         "WARN": "Führe bitte die Deaktivierung jetzt noch nicht aus!"
                     },
                     "PROCESS": {
                         "LABEL": "Ablauf",
                         "STEP1": "Einrichtung des eBlockers als DHCP-Server und Neustart.",
-                        "STEP2": "Deaktivierung des DHCP-Services in deinem Internet-Router/WLAN-Router.",
+                        "STEP2": "Deaktivierung des DHCP-Dienstes in deinem Internet-Router/WLAN-Router.",
                         "STEP3": "Neustart sämtlicher Netzwerkgeräte.",
                         "TEXT1": "Die Durchführung der individuellen Netzwerk-Konfiguration erfolgt in diesen Schritten:"
                     },
@@ -2261,7 +2253,7 @@
                             "COL_KEYS": "Parameter",
                             "COL_OTHER": "Andere Geräte",
                             "FALLBACK_URL_POST": "(Tipp: Für den Notfall notieren!)",
-                            "FALLBACK_URL_PRE": "Direkte URL zur eBlocker Konfiguration:",
+                            "FALLBACK_URL_PRE": "Direkte URL zur eBlocker-Konfiguration:",
                             "GENERATED": "-",
                             "KEY_DNS": "DNS-Server:",
                             "KEY_DNS2": "DNS-Server (alternativ)",
@@ -2272,7 +2264,7 @@
                             "PRINTVIEW_TITLE": "Netzwerk Konfiguration",
                             "PROCESS_STEPS": "Die Durchführung der individuellen  Netzwerk-Konfiguration erfolgt in diesen Schritten:",
                             "PROCESS_STEP_1": "Einrichtung des eBlockers als DHCP-Server und Neustart.",
-                            "PROCESS_STEP_2": "Deaktivierung des DHCP-Services in deinem Internet-Router/WLAN-Router.",
+                            "PROCESS_STEP_2": "Deaktivierung des DHCP-Dienstes in deinem Internet-Router/WLAN-Router.",
                             "PROCESS_STEP_3": "Neustart sämtlicher Netzwerkgeräte."
                         },
                         "TEXT1": "Notiere dir die folgenden Einstellungen oder drucke sie aus:"
@@ -2298,8 +2290,8 @@
             "DEFAULT_PRODUCTNAME": "eBlocker Online Shop",
             "PRIZE_STARTING": "ab {{prize}}",
             "TITLE": "Lizenz erweitern",
-            "UPGRADE_INTRO": "Diese Funktion ist in der aktuellen eBlocker Lizenz nicht enthalten",
-            "UPGRADE_TEXT": "Erweitere deine eBlocker Lizenz, um Zugriff auf zusätzliche eBlocker Funktionen zu erhalten:"
+            "UPGRADE_INTRO": "Diese Funktion ist in der aktuellen eBlocker-Lizenz nicht enthalten",
+            "UPGRADE_TEXT": "Erweitere deine eBlocker-Lizenz, um Zugriff auf zusätzliche eBlocker-Funktionen zu erhalten:"
         },
         "OPEN_SOURCE_LICENSES": {
             "ADDITIONAL_RESOURCES": {
@@ -2347,7 +2339,7 @@
                     "TYPE": "Typ",
                     "VERSION": "Version"
                 },
-                "TITLE": "Javascript Bibliotheken"
+                "TITLE": "JavaScript Bibliotheken"
             },
             "LABEL_BACK": "Zurück",
             "RUBY": {
@@ -2462,8 +2454,8 @@
                     "ERROR_PASSWORD_RESET_NOT_INITIATED": "Das Zurücksetzen des Passworts wurde nicht initiiert.",
                     "ERROR_PASSWORD_RESET_SHUTDOWN_EXPIRED": "Das Gerät wurde nicht rechtzeitig heruntergefahren.",
                     "ERROR_PASSWORD_RESET_TOKEN_EXPIRED": "Das Zurücksetzen des Passworts wurde nicht rechtzeitig abgeschlossen.",
-                    "ERROR_PASSWORD_RESET_UNKNOWN_SERVER_STATE": "eBlocker Neustart wurde nicht erkannt.",
-                    "ERROR_PASSWORD_RESET_UPDATE_RUNNING": "Das System wird gerade aktualisiert. Schalte den eBlocker nicht aus bis der Vorgang abgeschlossen ist!",
+                    "ERROR_PASSWORD_RESET_UNKNOWN_SERVER_STATE": "eBlocker-Neustart wurde nicht erkannt.",
+                    "ERROR_PASSWORD_RESET_UPDATE_RUNNING": "Das System wird gerade aktualisiert. Schalte den eBlocker nicht aus, bis der Vorgang abgeschlossen ist!",
                     "UNEXPECTED": "Ein unerwarteter Fehler ist aufgetreten: "
                 },
                 "TEXT": "Bitte versuche es erneut.",
@@ -2474,7 +2466,7 @@
                     "CANCEL": "Abbrechen",
                     "INITIATE": "Zurücksetzen starten"
                 },
-                "STEP1": "Rücksetzen Assistent starten",
+                "STEP1": "Assistent starten",
                 "STEP2": "eBlocker herunterfahren und neu starten",
                 "STEP3": "Rücksetzen bestätigen",
                 "TEXT1": "Mit folgenden Schritten setzt du das Administratorpasswort zurück:",
@@ -2487,17 +2479,17 @@
                 "EXPLAIN": "Nachdem die Stromversorgung wieder angeschlossen ist und der eBlocker hochgefahren ist, wird dieser Assistent wieder geöffnet.",
                 "TEXT": "Bitte trenne jetzt die Stromversorgung deines eBlockers! Warte 1 Minute und schließe die Stromversorgung dann erneut an.",
                 "TITLE": "Herunterfahren und neu starten",
-                "WAITING_TITLE": "Warten bis eBlocker ausgeschaltet ist"
+                "WAITING_TITLE": "Warten, bis eBlocker ausgeschaltet ist"
             },
             "TITLE_ARIA": "Administratorpasswort zurücksetzen",
             "TOOLBAR": {
                 "TITLE": "Administratorpasswort zurücksetzen"
             }
         },
-        "RESTORE_FROM_BACKUP" : {
-            "TEXT" : "Auf dem USB-Stick wurde eine Sicherungsdatei gefunden. Gib das Passwort der Sicherungsdatei ein, um die Einstellungen wiederherzustellen.",
-            "TOOLBAR" : {
-                "TITLE" : "Einstellungen wiederherstellen"
+        "RESTORE_FROM_BACKUP": {
+            "TEXT": "Auf dem USB-Stick wurde eine Sicherungsdatei gefunden. Gib das Passwort der Sicherungsdatei ein, um die Einstellungen wiederherzustellen.",
+            "TOOLBAR": {
+                "TITLE": "Einstellungen wiederherstellen"
             }
         },
         "SERVICE": {
@@ -2586,7 +2578,7 @@
                 "TITLE_SHUTDOWN": "Bitte warten..."
             },
             "TOOLBAR": {
-                "TITLE": "eBlocker Neustart"
+                "TITLE": "eBlocker-Neustart"
             }
         },
         "SPLASH_SCREEN": {
@@ -2612,7 +2604,7 @@
                 "LINK_PRE": "Alle technischen Änderungen findest du in den englischen ",
                 "LINK_TEXT": "Release Notes",
                 "LINK_URL": "https://eblocker.org/docs/release-notes-4-1/",
-                "OUTRO": "eBlocker wird ehrenamtlich entwickelt und betrieben. Die Betriebskosten decken wir ausschließlich über Spenden. Als Dank für <a href=\"https://eblocker.org/de/spenden-fuer-updates/\" target=\"_blank\" class=\"orange\">deine Spende</a>, bekommst du einen Lizenzschlüssel für automatische tägliche Updates.",
+                "OUTRO": "eBlocker wird ehrenamtlich entwickelt und betrieben. Die Betriebskosten decken wir ausschließlich über Spenden. Als Dank für <a href=\"https://eblocker.org/de/spenden-fuer-updates/\" target=\"_blank\" class=\"orange\">deine Spende</a> bekommst du einen Lizenzschlüssel für automatische tägliche Updates.",
                 "SIGN": "Dein eBlocker Team",
                 "TITLE": "eBlockerOS Release 4.1"
             },
@@ -2628,7 +2620,7 @@
         "SSL_CERTIFICATE": {
             "ACTION": {
                 "DOWNLOAD_CERT": "Herunterladen",
-                "HTTPS_WIZARD": "HTTPS Assistent",
+                "HTTPS_WIZARD": "HTTPS-Assistent starten",
                 "RENEW_CERTIFICATE": "Jetzt erneuern",
                 "TUTORIALS": "Anleitungen"
             },
@@ -2659,18 +2651,18 @@
                 "MARK_TRUSTED": "App vertrauen",
                 "NEW_APP_DEFINITION": "Neue App anlegen"
             },
-            "RECORDING_DESCRIPTION": "In seltenen Fällen kann es vorkommen, dass manche Apps oder Websites nicht korrekt funktionieren, wenn der eBlocker die verschlüsselte Kommunikation analysiert.<br />Um diese Probleme erkennen und lösen zu können, kann der eBlocker die dazugehörigen HTTPS Verbindungen analysieren.<br />Diese Analysen sind hilfreich, um Ausnahmen für die betroffenen Apps und Websites festzulegen.<br />HTTPS Verbindungsfehler können ein Hinweis darauf sein, dass einzelne Apps oder Websites nicht korrekt funktionieren, solange der eBlocker deren verschlüsselte Kommunikation überwacht.<br />",
-            "RECORDING_RECORDED": "Dein eBlocker hat HTTPS Verbindungsfehler analysiert. Falls du den beteiligten Websites vertraust, kannst du die entsprechenden Apps als vertrauenswürdig markieren oder die Websites einzeln in die Liste der vertrauenswürdigen Websites aufnehmen. Dein eBlocker wird die verschlüsselte Kommunikation mit vertrauenswürdigen Websites nicht überwachen.",
+            "RECORDING_DESCRIPTION": "In seltenen Fällen kann es vorkommen, dass manche Apps oder Websites nicht korrekt funktionieren, wenn der eBlocker die verschlüsselte Kommunikation analysiert.<br />Um diese Probleme erkennen und lösen zu können, kann der eBlocker die dazugehörigen HTTPS-Verbindungen analysieren.<br />Diese Analysen sind hilfreich, um Ausnahmen für die betroffenen Apps und Websites festzulegen.<br />HTTPS-Verbindungsfehler können ein Hinweis darauf sein, dass einzelne Apps oder Websites nicht korrekt funktionieren, solange der eBlocker deren verschlüsselte Kommunikation überwacht.<br />",
+            "RECORDING_RECORDED": "Dein eBlocker hat HTTPS-Verbindungsfehler analysiert. Falls du den beteiligten Websites vertraust, kannst du die entsprechenden Apps als vertrauenswürdig markieren oder die Websites einzeln in die Liste der vertrauenswürdigen Websites aufnehmen. Dein eBlocker wird die verschlüsselte Kommunikation mit vertrauenswürdigen Websites nicht überwachen.",
             "RECORDING_TITLE": "Analyse von Verbindungsfehlern",
             "SWITCH": {
-                "RECORDING_DISABLED": "Analyse von HTTPS Fehlern deaktiviert",
-                "RECORDING_ENABLED": "Analyse von HTTPS Fehlern aktiviert"
+                "RECORDING_DISABLED": "Analyse von HTTPS-Fehlern deaktiviert",
+                "RECORDING_ENABLED": "Analyse von HTTPS-Fehlern aktiviert"
             },
             "DATE_TIME_FORMAT": "D. MMM YYYY HH:mm",
-            "DESCRIPTION_NO_ERRORS": "Bisher keine HTTPS Verbindungsfehler aufgezeichnet.",
-            "DESCRIPTION_RECORDED": "Dein eBlocker hat die folgenden HTTPS Verbindungsfehler aufgezeichnet.",
+            "DESCRIPTION_NO_ERRORS": "Bisher keine HTTPS-Verbindungsfehler aufgezeichnet.",
+            "DESCRIPTION_RECORDED": "Dein eBlocker hat die folgenden HTTPS-Verbindungsfehler aufgezeichnet.",
             "DOMAIN_CHOOSE_ACTION": "Aktion auswählen...",
-            "LABEL": "HTTPS Verbindungsfehler",
+            "LABEL": "HTTPS-Verbindungsfehler",
             "TABLE_APP": {
                 "COLUMN": {
                     "APP": "App",
@@ -2691,7 +2683,7 @@
                 "NO_ACTION": "-",
                 "WHITELIST_ENABLED": "Ausnahme hinzugefügt"
             },
-            "TITLE": "HTTPS Verbindungsfehler",
+            "TITLE": "HTTPS-Verbindungsfehler",
             "TITLE_APP_SUGGESTIONS": "Mögliche vertrauenswürdige Apps",
             "TITLE_DOMAIN_SUGGESTIONS": "Vorgeschlagene Ausnahmen",
             "TOOLTIP": {
@@ -2704,7 +2696,7 @@
         },
         "SSL_STATUS": {
             "ACTION": {
-                "HTTPS_WIZARD": "HTTPS Assistent",
+                "HTTPS_WIZARD": "HTTPS-Assistent starten",
                 "TUTORIALS": "Anleitungen"
             },
             "ATA_TEXT": "<a href=\"#!/https/trustedapps/9997\">Überprüfe die vertrauenswürdigen Domains</a>, die Auto-Trust-App hinzugefügt hat",
@@ -2759,9 +2751,9 @@
                 "REBOOT": "Neustart",
                 "SHUTDOWN": "Ausschalten"
             },
-            "ERROR" : {
-                "REBOOT" : "Der eBlocker kann momentan nicht neu gestartet werden.",
-                "SHUTDOWN" : "Der eBlocker kann momentan nicht ausgeschaltet werden."
+            "ERROR": {
+                "REBOOT": "Der eBlocker kann momentan nicht neu gestartet werden.",
+                "SHUTDOWN": "Der eBlocker kann momentan nicht ausgeschaltet werden."
             },
             "EXPLANATION": "eBlocker ausschalten oder neu starten.",
             "LABEL": "Neustart"
@@ -2916,7 +2908,7 @@
                 "COLUMN": {
                     "NAME": "Land"
                 },
-                "EMPTY": "Alle verfügbaren Tor Knoten können genutzt werden, wenn Tor aktiv ist."
+                "EMPTY": "Alle verfügbaren Tor-Knoten können genutzt werden, wenn Tor aktiv ist."
             }
         },
         "TRUSTED_APPS": {
@@ -2933,7 +2925,7 @@
                 "FEEDBACK": {
                     "BUTTON": "App per E-Mail teilen...",
                     "MISSING_DESCRIPTION": "Bitte füge oben eine kurze Beschreibung der App hinzu.",
-                    "TEXT": "Um eBlocker stetig zu verbessern, benötigen wir Rückmeldungen zu selbst definierten vertrauenswürdigen Apps. Diese werden dann in einer zukünftigen eBlockerOS-Version integriert, damit alle Nutzer davon profitieren. Bitte teile deine App-Ausnahmeliste per E-Mail mit. Sie kann vor dem Versand noch bearbeitet werden.",
+                    "TEXT": "Um eBlocker stetig zu verbessern, benötigen wir Rückmeldungen zu selbst definierten vertrauenswürdigen Apps. Diese werden dann in einer zukünftigen eBlockerOS-Version integriert, damit alle Benutzer davon profitieren. Bitte teile deine App-Ausnahmeliste per E-Mail mit. Sie kann vor dem Versand noch bearbeitet werden.",
                     "TITLE": "Ausnahmeliste mit eBlocker teilen"
                 },
                 "HEADING": "Details zur Ausnahmeliste für die App",
@@ -2943,7 +2935,7 @@
                 "LABEL_EXCEPTION_LIST": "Ausnahmeliste",
                 "LABEL_IPS": "eBlocker deaktivieren bei HTTPS-Verbindungen zu folgenden IP-Adressen",
                 "LABEL_MODULE_DISABLED": "Die Ausnahmeliste für diese App ist nicht aktiviert.",
-                "LABEL_MODULE_EMPTY": "Keine Domänen oder IP-Adressen hinterlegt.",
+                "LABEL_MODULE_EMPTY": "Keine Domains oder IP-Adressen hinterlegt.",
                 "LABEL_MODULE_ENABLED": "Diese App ist vertrauenswürdig, die Ausnahmeliste ist aktiviert.",
                 "LABEL_NAME": "Name",
                 "STATUS": {
@@ -3128,7 +3120,7 @@
                 "CHECK_PC_HINT": "Altersgemäße Empfehlungen aktiviert. Bitte überprüfen!",
                 "STANDARD_USER_EXPLAIN": "Diese Einstellungen gelten für alle Geräte, denen kein anderer Benutzer zugewiesen wurde. Änderungen an diesen Einstellungen wirken sich also auf alle Geräte ohne Benutzer aus.",
                 "NOTIFICATION": {
-                    "ERROR_SAVE_USER": "Benutzer konnte nicht gespeichert werden",
+                    "ERROR_SAVE_USER": "Benutzer konnte nicht gespeichert werden.",
                     "PIN_RESET": "PIN wurde entfernt",
                     "PIN_SET": "PIN wurde gesetzt",
                     "PIN_ERROR": "PIN konnte nicht gesetzt werden"
@@ -3183,7 +3175,7 @@
                     "YES": "Ja",
                     "NO": "Nein",
                     "YEAR_LABEL": " J.",
-                    "NO_BIRTHDAY": "Bitte setze den Geburtstag für diesen Nutzer!"
+                    "NO_BIRTHDAY": "Bitte setze den Geburtstag für diesen Benutzer!"
                 },
                 "COLUMN": {
                     "NAME": "Benutzername",
@@ -3199,11 +3191,11 @@
         },
         "USER_SERVICE": {
             "ERROR": {
-                "DELETE_USER": "Konnte Nutzer nicht löschen.",
-                "GET_ALL": "Konnte Nutzer nicht laden.",
+                "DELETE_USER": "Konnte Benutzer nicht löschen.",
+                "GET_ALL": "Konnte Benutzer nicht laden.",
                 "RESET_PIN": "Fehler beim Entfernen der PIN.",
-                "SAVE_NEW": "Konnte Nutzer nicht speichern.",
-                "SAVE_USER": "Konnte Nutzer nicht speichern.",
+                "SAVE_NEW": "Konnte Benutzer nicht speichern.",
+                "SAVE_USER": "Konnte Benutzer nicht speichern.",
                 "SET_PIN": "Fehler beim Setzen der PIN.",
                 "UNIQUE": "Name ist nicht eindeutig."
             },
@@ -3213,7 +3205,7 @@
         },
         "VPN_CONNECT": {
             "ACTION": {
-                "ADD_BUTTON": "Neuer VPN Anbieter",
+                "ADD_BUTTON": "Neuer VPN-Anbieter",
                 "ADD_BUTTON_XS": "Neu",
                 "REMOVE": "{num, select, 0{Profil löschen} 1{{num} Profil löschen} other{{num} Profile löschen}}"
             },
@@ -3222,11 +3214,11 @@
                     "CONNECTION_TEST": "Verbindung testen",
                     "REOPEN_WIZARD": "Assistent wiederholen"
                 },
-                "HEADING": "Details für VPN Profil",
+                "HEADING": "Details für VPN-Profil",
                 "KEEP_ALIVE": {
                     "HEADING": "Aktive Überwachung der Verbindung",
                     "OPTIONS": {
-                        "CUSTOM": "Regelmäßiger Ping zu anderem Host",
+                        "CUSTOM": "Regelmäßiger Ping zu einem anderen Host",
                         "DISABLED": "Deaktiviert",
                         "EBLOCKER": "Regelmäßiger Ping zu eBlocker",
                         "OPENVPN_REMOTE": "Regelmäßiger Ping zum VPN-Anbieter"
@@ -3236,11 +3228,11 @@
                 "LABEL_CONFIG_VERSION": "Konfigurationsdatei Version",
                 "LABEL_DESCRIPTION": "Beschreibung",
                 "LABEL_ENABLED": "VPN ist im Dashboard und in der ControlBar verfügbar",
-                "LABEL_NAME": "VPN Profil Name",
+                "LABEL_NAME": "VPN-Profil-Name",
                 "LABEL_NAME_SERVER_ENABLED": "VPN DNS-Server verwenden falls verfügbar",
                 "LABEL_PASSWORD": "Passwort",
                 "LABEL_USERNAME": "Benutzername",
-                "TEXT_EXISTING_CONNECTIONS": "Dieses VPN Profil wird derzeit von mindestens einem Gerät genutzt"
+                "TEXT_EXISTING_CONNECTIONS": "Dieses VPN-Profil wird derzeit von mindestens einem Gerät genutzt"
             },
             "LABEL": "VPN-Netzwerk",
             "TABLE": {
@@ -3251,7 +3243,7 @@
                 }
             },
             "TOOLTIP": {
-                "REMOVE_BUTTON": "Lösche markierte VPN Profile.",
+                "REMOVE_BUTTON": "Lösche markierte VPN-Profile.",
                 "VPN_DISABLED": "Nicht aktiviert: Du kannst dieses Profil in den Details aktivieren.",
                 "VPN_ENABLED": "Aktiviert: Du kannst dieses Profil in den Details deaktivieren."
             }
@@ -3262,7 +3254,7 @@
             "NOTIFICATION": {
                 "CERTIFICATE_CREATED": "Zertifikat erzeugt",
                 "CERTIFICATE_REVOKED": "Zertifikat zurückgezogen",
-                "CONFIRMATION_RESET": "Server wurde zurück gesetzt",
+                "CONFIRMATION_RESET": "Server wurde zurückgesetzt",
                 "DEVICE_DISABLED": "Das Gerät wurde deaktiviert.",
                 "DEVICE_ENABLED": "Das Gerät wurde aktiviert.",
                 "HOST_CHANGED": "Der öffentliche eBlocker Hostname wurde geändert. Du musst die Client-Konfiguration erneut herunterladen und auf deinem Gerät importieren, damit die Änderung wirksam wird.",
@@ -3308,7 +3300,7 @@
             "EXTERNAL_TYPES": {
                 "DYN_DNS": "Dynamic DNS Anbieter",
                 "EBLOCKER_DYN_DNS": "eBlocker Dynamic DNS",
-                "FIXED_IP": "Statische IP-Adresse"
+                "FIXED_IP": "Feste IP-Adresse"
             },
             "LABEL": "Status",
             "LABEL_CONNECTION_TEST": "Verbindungstest",
@@ -3341,24 +3333,24 @@
                 "NEXT": "Weiter",
                 "PREV": "Zurück",
                 "SAVE_AND_CONTINUE": "Einstellungen übernehmen",
-                "START_MOBILE": "Server Starten",
+                "START_MOBILE": "Server starten",
                 "TEST_CONNECTION": "Verbindungstest",
                 "TEST_HOSTNAME": "Teste Hostnamen"
             },
             "CARD": {
-                "TITLE": "Setup Assistent"
+                "TITLE": "Setup-Assistent"
             },
             "STEP_ACCESS": {
                 "HEADER": "Zugriff auf deinen eBlocker von außerhalb",
-                "MORE1": "Um eBlocker Mobile schnell und einfach in Betrieb nehmen zu können, stellen wir dir unseren eigenen Dynamic DNS Service zur Verfügung. Bitte beachte, dass wir die Verfügbarkeit dieses Dienstes nicht garantieren und dass dieser Dienst nicht für den Dauerbetrieb gedacht ist!",
-                "MORE2": "Für den Dauerbetrieb empfehlen wir dir, einen Account bei einem Anbieter für dynamische IP-Adressen, auch \"Dynamic DNS\" oder DDNS genannt, anzulegen.",
-                "MORE3": "Wenn du eine statische IP-Adresse besitzt, kannst du sie direkt verwenden.",
+                "MORE1": "Dein eBlocker und dein Heimnetzwerk müssen vom Internet aus erreichbar sein. Dazu benötigst du entweder eine feste IP-Adresse, die Privatnutzern normalerweise nicht zur Verfügung steht, oder einen festgelegten DNS-Namen, der deiner dynamischen IP-Adresse automatisch zugewiesen wird.",
+                "MORE2": "Einen solchen DNS-Namen für dynamische IP-Adressen, auch „Dynamic DNS“ oder DDNS genannt, gibt es bei verschiedenen Anbietern.",
+                "MORE3": "Für die ersten Schritte mit eBlocker Mobile stellen wir dir ebenfalls einen solchen Dienst zur Verfügung. Bitte beachte jedoch, dass die Verfügbarkeit dieses Dienstes nicht garantiert werden kann. Er ist nur für Testzwecke gedacht!",
                 "MORE_LINK_DYN_LABEL": "Liste von Dynamic DNS (DDNS) Anbietern",
                 "MORE_LINK_DYN_URL": "https://eBlocker.org/de/ddns",
                 "OPTION": {
                     "DYN_DNS": "Ich nutze für meine dynamische IP-Adresse bereits einen Dynamic DNS Anbieter.",
                     "EBLOCKER_DYN": "Ich möchte eBlocker Dynamic DNS (Demo-Betrieb) nutzen.",
-                    "FIXED_IP": "Ich verwende eine statische IP-Adresse.",
+                    "FIXED_IP": "Ich verwende eine feste IP-Adresse.",
                     "RECOMMENDED": "(empfohlen)"
                 },
                 "TEXT1": "Wie kann dein eBlocker im Heimnetzwerk von außerhalb erreicht werden?"
@@ -3369,7 +3361,7 @@
                 "MORE2": "Die Verbindung von deinem mobilen Gerät zu deinem eBlocker ist sicher verschlüsselt.",
                 "MORE3": "Kein anderes Gerät, Dienst oder Applikation innerhalb deines lokalen Netzwerks ist über diesen Port erreichbar.",
                 "OPTION": {
-                    "AUTO": "Lass eBlocker versuchen, die Ports auf meinem Router zuzuweisen (nutzt UPnP).",
+                    "AUTO": "Lass eBlocker versuchen, die Ports auf deinem Router zuzuweisen (nutzt UPnP).",
                     "MANUAL": "Ich werde die Ports selbst zuweisen.",
                     "RECOMMENDED": "(empfohlen)"
                 },
@@ -3393,10 +3385,10 @@
             },
             "STEP_DO_PORT_MAPPING": {
                 "AUTO": {
-                    "HEADER": "Automatische Port Zuweisung",
+                    "HEADER": "Automatische Port-Zuweisung",
                     "LABEL_MAPPING_ERROR": "Fehler",
                     "LABEL_MAPPING_SUCCESS": "Erfolg",
-                    "LABEL_WAITING": "Port Zuweisung wird durchgeführt...",
+                    "LABEL_WAITING": "Port-Zuweisung wird durchgeführt...",
                     "MAP_PORT_LABEL": "Diesem externen Port zugewiesen",
                     "MOBILE_PORT": "eBlocker Mobile Port",
                     "TEXT1": "Der eBlocker wird jetzt versuchen, die Ports mit Hilfe von UPnP zuzuweisen.",
@@ -3410,7 +3402,7 @@
                     "PORT_TOO_SMALL": "Der Port ist zu klein"
                 },
                 "MANUAL": {
-                    "HEADER": "Manuelle Port Zuweisung",
+                    "HEADER": "Manuelle Port-Zuweisung",
                     "MAP_PORT_LABEL": "Diesem externen Port zugewiesen",
                     "MOBILE_PORT": "eBlocker Mobile Port",
                     "TEXT1": "Bitte weise jetzt die Ports in deinem Router zu. Wähle dabei das Protokoll UDP aus.",
@@ -3455,7 +3447,7 @@
                     "HOST_REQUIRED": "Hostname wird benötigt."
                 },
                 "FIXED": {
-                    "HEADER": "Statische IP-Adresse",
+                    "HEADER": "Feste IP-Adresse",
                     "HOST_LABEL": "Externe IP-Adresse oder DNS Name"
                 },
                 "NOTIFICATION": {
@@ -3484,14 +3476,14 @@
                 },
                 "ERROR": {
                     "DESCRIPTION_TOO_LONG": "Die Beschreibung ist zu lang.",
-                    "DOMAINS_INVALID": "Ungültige Domainnamen",
-                    "DOMAINS_REQUIRED": "Keinen Domainnamen eingegeben.",
+                    "DOMAINS_INVALID": "Ungültige Domainnamen.",
+                    "DOMAINS_REQUIRED": "Kein Domainname eingegeben.",
                     "DOMAINS_TOO_LONG": "Zu viele Domainnamen.",
                     "NAME_NOT_UNIQUE": "Der Name ist nicht eindeutig.",
                     "NAME_REQUIRED": "Der Name ist erforderlich.",
                     "NAME_TOO_LONG": "Der Name ist zu lang."
                 },
-                "HEADING": "Details für Erlaubte Website",
+                "HEADING": "Details für erlaubte Website",
                 "LABEL_DESCRIPTION": "Beschreibung",
                 "LABEL_DOMAINS": "Domains",
                 "LABEL_FORMAT": "Format",
@@ -3521,7 +3513,7 @@
         "ANON": {
             "TOR": {
                 "ADDITIONAL": {
-                    "P1": "Das Tor-Netzwerk ist ein nicht-kommerzieller, weltweiter Zusammenschluss von Menschen, die kostenlos Netzwerk-Infrastruktur bereitstellen, damit Nutzer ihre IP-Adresse beim Surfen im Internet anonymisieren können. Das Tor-Netzwerk garantiert jedoch keine Verfügbarkeit oder Mindestbandbreite. (Quelle: Wikipedia)",
+                    "P1": "Das Tor-Netzwerk ist ein nicht-kommerzieller, weltweiter Zusammenschluss von Menschen, die kostenlos Netzwerk-Infrastruktur bereitstellen, damit Benutzer ihre IP-Adresse beim Surfen im Internet anonymisieren können. Das Tor-Netzwerk garantiert jedoch keine Verfügbarkeit oder Mindestbandbreite. (Quelle: Wikipedia)",
                     "P2": "https://eblocker.org/docs/the-eblocker-tor-network-feature/",
                     "P3_MIDDLE": " und deren ",
                     "P3_PRE": "Für weitere Informationen lies bitte die ",
@@ -3539,7 +3531,7 @@
                 },
                 "OVERVIEW": {
                     "P1": "Wenn du die IP-Anonymisierung verwendest, erhältst du eine beliebige IP-Adresse aus anderen Ländern. So kannst du Zensur umgehen oder auf Inhalte zugreifen, die nur in bestimmten Regionen der Welt verfügbar sind.",
-                    "P2": "Du kannst die Verwendung des Tor Netzwerkes über die eBlocker Symbolleiste und die entsprechende Karte in der Übersicht / Dashboard ein- und ausschalten.",
+                    "P2": "Du kannst die Verwendung des Tor-Netzwerkes über die eBlocker Symbolleiste und die entsprechende Karte in der Übersicht / Dashboard ein- und ausschalten.",
                     "P3": "Im eBlocker Menü unter IP-Anonymisierung kannst du festlegen, ob das Tor-Netzwerk alle Tor Exit-Knoten verwenden darf oder nur aus den Ländern, die du angegeben hast.",
                     "TITLE": "Tor"
                 }
@@ -3549,7 +3541,7 @@
                     "P1": "Wähle \"{{ 'ADMINCONSOLE.VPN_CONNECT.ACTION.ADD_BUTTON' | translate }}\" und es öffnet sich der Assistent für neue VPN-Verbindungen. Dort musst du die OpenVPN-Konfigurationsdatei(en) deines VPN-Providers hochladen. Der eBlocker prüft alle Einstellungen des Skripts und verwirft gegebenenfalls einige nicht unterstützte Einträge. Nach Eingabe des Namens und des Passworts, die du von deinem VPN-Provider erhalten hast, sowie eines Namens für das eben angelegte Profil kannst du das VPN nutzen, indem du die Symbolleiste verwendest, um das VPN zu aktivieren."
                 },
                 "OVERVIEW": {
-                    "P1": "Du kannst anstelle des Tor-Netzwerks auch andere VPN-Anbieter zur IP-Anonymisierung nutzen, die das OpenVPN Protokoll unterstützen. Bitte beachte, dass dir in der Regel durch alternative VPN-Anbieter zusätzliche Kosten entstehen.",
+                    "P1": "Du kannst anstelle des Tor-Netzwerks auch andere VPN-Anbieter zur IP-Anonymisierung nutzen, die das OpenVPN-Protokoll unterstützen. Bitte beachte, dass dir in der Regel durch alternative VPN-Anbieter zusätzliche Kosten entstehen.",
                     "P2_LIST_TEXT": "für dich zusammengestellt.",
                     "P2_LIST_URL": "https://eBlocker.org/de/vpn_provider",
                     "P2_PRE": "Wir haben bereits einige VPN-Anbieter auf Kompatibilität getestet und",
@@ -3581,11 +3573,11 @@
             },
             "LIST": {
                 "ADDITIONAL": {
-                    "P1": "Du kannst zum Beispiel die HTTPS-Unterstützung, die Funktionsweise der Blockierungen, das Verhalten des eBlocker Icon, die Bereitstellung der Anonymisierung, die Benachrichtigungen über Systemereignisse individuell einstellen."
+                    "P1": "Du kannst zum Beispiel die HTTPS-Unterstützung, die Funktionsweise der Blockierungen, das Verhalten des eBlocker-Symbols, die Bereitstellung der Anonymisierung, die Benachrichtigungen über Systemereignisse individuell einstellen."
                 },
                 "DETAILS": {
                     "P1": "Die Geräte werden zunächst durch ihre IP-Adresse und durch den Hersteller beziehungsweise die MAC-Adresse identifiziert. Am Anfang jeder Zeile befindet sich eine Schaltfläche, mit der der eBlocker für das jeweilige Gerät geschaltet werden kann. Ein Klick auf eine Zeile öffnet die Detail-Ansicht des Gerätes. Du kannst den Geräten in der Detailansicht jeweils einen eigenen Namen zuweisen und den eBlocker individuell abstimmen.",
-                    "P2": "In der Detailansicht kannst du erweiterte Informationen zur Hardware einsehen, z. B. die MAC Adresse. Der eBlocker kann für jedes Standardgerät aktiviert und deaktiviert oder pausiert werden. Befindet sich der eBlocker in den individuellen Netzwerkeinstellungen, so kann dem Gerät immer die gleiche IP-Adresse zugeordnet werden. Nahezu alle Funktionen des eBlocker können für die Standardgeräte an und abgeschaltet werden."
+                    "P2": "In der Detailansicht kannst du erweiterte Informationen zur Hardware einsehen, z. B. die MAC-Adresse. Der eBlocker kann für jedes Standardgerät aktiviert und deaktiviert oder pausiert werden. Befindet sich der eBlocker in den individuellen Netzwerkeinstellungen, so kann dem Gerät immer die gleiche IP-Adresse zugeordnet werden. Nahezu alle Funktionen des eBlocker können für die Standardgeräte an und abgeschaltet werden."
                 },
                 "OVERVIEW": {
                     "P1": "Die Liste aller Geräte, die der eBlocker im lokalen Netzwerk bisher erkannt hat. Am Anfang jeder Tabellenzeile kannst du den eBlocker für das jeweilige Gerät aktivieren beziehungsweise deaktivieren. Du kannst per Klick auf eine Zeile die Details zum jeweiligen Gerät abrufen und die Einstellungen des eBlocker für das Gerät individuell anpassen.",
@@ -3603,22 +3595,22 @@
             },
             "SERVER": {
                 "OVERVIEW": {
-                    "P1": "Hier kannst du eine Liste von DNS Servern externer Anbieter angeben, denen du vertraust. Trage mittels des Buttons „{{'ADMINCONSOLE.DNS_SERVER.ACTION.ADD' | translate }}“ direkt die IP Adresse des jeweiligen gewünschten DNS Servers ein. Zum Entfernen eines Eintrages klicke auf „{{'ADMINCONSOLE.TABLE.ACTION.EDIT' | translate }}“, wähle die Zeile aus und gehe auf „{{'ADMINCONSOLE.DNS_SERVER.ACTION.REMOVE' | translate:{num: 'x'}:'messageformat' }}“. \nBei Verwendung des voreingestellten Modus \"nach Verfügbarkeit\" werden DNS-Anfragen nur an verfügbare DNS-Server gesendet. Im Modus \"Round robin\" wird jeder DNS-Server aus der Liste in der angegebenen Reihenfolge für eine DNS-Anfrage verwendet. Im Modus \"Zufällig\" wird der DNS Server für jede Anfrage nach dem Zufallsprinzip ausgewählt.",
-                    "P2_TEXT": "Information zu externen DNS Servern",
+                    "P1": "Hier kannst du eine Liste von DNS-Servern externer Anbieter angeben, denen du vertraust. Trage mittels des Buttons „{{'ADMINCONSOLE.DNS_SERVER.ACTION.ADD' | translate }}“ direkt die IP Adresse des jeweiligen gewünschten DNS-Servers ein. Zum Entfernen eines Eintrages klicke auf „{{'ADMINCONSOLE.TABLE.ACTION.EDIT' | translate }}“, wähle die Zeile aus und gehe auf „{{'ADMINCONSOLE.DNS_SERVER.ACTION.REMOVE' | translate:{num: 'x'}:'messageformat' }}“. \nBei Verwendung des voreingestellten Modus \"nach Verfügbarkeit\" werden DNS-Anfragen nur an verfügbare DNS-Server gesendet. Im Modus \"Round robin\" wird jeder DNS-Server aus der Liste in der angegebenen Reihenfolge für eine DNS-Anfrage verwendet. Im Modus \"Zufällig\" wird der DNS-Server für jede Anfrage nach dem Zufallsprinzip ausgewählt.",
+                    "P2_TEXT": "Information zu externen DNS-Servern",
                     "P2_URL": "https://eBlocker.org/de/dns-server-liste/",
-                    "TITLE": "DNS Server Liste"
+                    "TITLE": "DNS-Server-Liste"
                 }
             },
             "STATUS": {
                 "OVERVIEW": {
-                    "P1": "Das DNS System übersetzt für Menschen lesbare Servernamen in IP-Adressen. Für diese Umsetzung sind DNS Server zuständig. Diese Informationen können jedoch auch für Angriffe verwendet werden, falls absichtlich falsche DNS Einträge ausgeliefert werden.",
-                    "P2": "Du kannst den DNS Server des eBlocker aktivieren und dann auf weitere Einstellungen zugreifen. Folgende Modi stehen für den eBlocker DNS Service zur Verfügung:",
+                    "P1": "Der DNS-Server übersetzt für Menschen lesbare Servernamen in IP-Adressen. Für diese Umsetzung sind DNS-Server zuständig. Diese Informationen können jedoch auch für Angriffe verwendet werden, falls absichtlich falsche DNS-Einträge ausgeliefert werden.",
+                    "P2": "Du kannst den DNS-Server des eBlocker aktivieren und dann auf weitere Einstellungen zugreifen. Folgende Modi stehen für den eBlocker DNS-Dienst zur Verfügung:",
                     "P3_LABEL": "{{ 'ADMINCONSOLE.DNS_STATUS.EDIT_DNS_MODE.MODE_STANDARD' | translate }}",
-                    "P3_TEXT": "&ndash; Weiterleitung an den Router beziehungsweise den Standard DNS Server des Internet Anbieters.",
+                    "P3_TEXT": "&ndash; Weiterleitung an den Router beziehungsweise den Standard-DNS-Server des Internet Anbieters.",
                     "P4_LABEL": "{{ 'ADMINCONSOLE.DNS_STATUS.EDIT_DNS_MODE.MODE_TOR' | translate }}",
-                    "P4_TEXT": "&ndash; alle Anfragen werden über das Tor Netzwerk geleitet, auch wenn Tor für das Gerät selbst nicht aktiv ist. Die Auflösung von DNS-Anfragen über das Tor-Netzwerk kann langsamer sein. ",
+                    "P4_TEXT": "&ndash; alle Anfragen werden über das Tor-Netzwerk geleitet, auch wenn Tor für das Gerät selbst nicht aktiv ist. Die Auflösung von DNS-Anfragen über das Tor-Netzwerk kann langsamer sein. ",
                     "P5_LABEL": "{{ 'ADMINCONSOLE.DNS_STATUS.EDIT_DNS_MODE.MODE_CUSTOM_LIST' | translate }}",
-                    "P5_TEXT": "&ndash; trage hier DNS Server deiner Wahl ein. Es gibt Anbieter, die die Privatheit deiner DNS Anfragen garantieren.",
+                    "P5_TEXT": "&ndash; trage hier DNS-Server deiner Wahl ein. Es gibt Anbieter, die die Privatheit deiner DNS-Anfragen garantieren.",
                     "P6": "Mithilfe des Buttons „{{ 'ADMINCONSOLE.DNS_STATUS.ACTION.EMPTY_CACHE' | translate }}“ kannst du zwischengespeicherte Einträge löschen, die sonst gegebenenfalls noch länger vorgehalten werden, nachdem du die Einstellungen geändert hast.",
                     "TITLE": "Domain Name Server (DNS)"
                 }
@@ -3627,7 +3619,7 @@
         "FILTER": {
             "ADVANCED": {
                 "OVERVIEW": {
-                    "P1": "Auf dieser Seite konfigurierst du erweiterte Filtermethoden, deren Anwendung mit vertieftem Wissen über die zu Grunde liegenden Funktionen einhergehen sollte.",
+                    "P1": "Auf dieser Seite konfigurierst du erweiterte Filtermethoden, deren Anwendung mit vertieftem Wissen über die zugrunde liegenden Funktionen einhergehen sollte.",
                     "P2": "Eine Beschreibung der einzelnen Einstellungen erhältst du, wenn du auf das ? unmittelbar hinter der Bezeichnung der Option klickst. Umschalten kannst du die Einstellung durch Auswahl der gewünschten Einstellung aus der Drop Down Liste in der Spalte „{{'ADMINCONSOLE.ADVANCED_FILTER_SETTINGS.TABLE.COLUMN.VALUE' | translate }}“.",
                     "TITLE": "Erweiterte Filter"
                 }
@@ -3636,27 +3628,27 @@
                 "OVERVIEW": {
                     "P1": "Captive Portal Check URLs werden von Betriebssystemen und Browsern wie Android, iOS, macOS, Windows, Ubuntu und Firefox genutzt, um zu testen, ob eine Internet-Verbindung besteht. Dabei werden deine IP-Adresse und die Version des Betriebssystems an den Hersteller gesendet.",
                     "P2": "Mit dieser Option blockiert der eBlocker den Verbindungsaufbau zu Captive Portal Check URLs, da ansonsten deine IP-Adresse und weitere Daten vom Hersteller erfasst werden können.",
-                    "P3": "Wenn Android-Geräte häufig von deinem WLAN getrennt werden, solltest du diese Option ausschalten",
+                    "P3": "Wenn Android-Geräte häufig von deinem WLAN getrennt werden, solltest du diese Option ausschalten.",
                     "TITLE": "Captive Portal Check"
                 }
             },
             "COMPRESSION": {
                 "OVERVIEW": {
-                    "P1": "Der eBlocker muss Web-Seiten und JavaScript-Dateien dekomprimieren, um sein Icon einzufügen oder WebRTC zu blockieren. Das Wiederkomprimieren des Inhaltes kann zu einer leichten Verzögerung führen. Da in lokalen Netzwerken kein Geschwindigkeitsvorteil von der Kompression zu erwarten ist, kann dort darauf verzichtet werden. eBlocker Mobile Benutzer profitieren hingegen davon, da die Daten wieder über das Internet gesendet werden.",
+                    "P1": "Der eBlocker muss Web-Seiten und JavaScript-Dateien dekomprimieren, um sein Symbol einzufügen oder WebRTC zu blockieren. Das Wiederkomprimieren des Inhaltes kann zu einer leichten Verzögerung führen. Da in lokalen Netzwerken kein Geschwindigkeitsvorteil von der Kompression zu erwarten ist, kann dort darauf verzichtet werden. eBlocker Mobile Benutzer profitieren hingegen davon, da die Daten wieder über das Internet gesendet werden.",
                     "TITLE": "Kompression"
                 }
             },
             "CONTENT": {
                 "OVERVIEW": {
-                    "P1": "Manche Werbung wird nicht vom Werbeblocker geblockt, kann aber im Browser ausgeblendet werden. Der Schutz deiner Privatsphäre wird dadurch nicht verbessert.",
-                    "P2": "Scriptlets können verhindern, dass im Browser Fingerprinting stattfindet, Werbeblocker erkannt werden und in Videos Werbung gezeigt wird.",
+                    "P1": "Manche Werbung wird nicht vom Werbe-Blocker geblockt, kann aber im Browser ausgeblendet werden. Der Schutz deiner Privatsphäre wird dadurch nicht verbessert.",
+                    "P2": "Scriptlets können verhindern, dass im Browser Fingerprinting stattfindet, Werbe-Blocker erkannt werden und in Videos Werbung gezeigt wird.",
                     "TITLE": "Video Ads & Content Blocker"
                 }
             },
             "DO_NOT_TRACK": {
                 "OVERVIEW": {
                     "P1": "Do-Not-Track (DNT) ist ein HTTP-Header-Feld, das einer Webseite signalisiert, dass der Besucher nicht möchte, dass die Webseite ein Nutzungsprofil erstellt.",
-                    "P2": "Leider ist dieser Wunsch des Nutzers unverbindlich und wird daher von sehr vielen Websites nicht beachtet.",
+                    "P2": "Leider ist dieser Wunsch des Benutzers unverbindlich und wird daher von sehr vielen Websites nicht beachtet.",
                     "P3": "Der eBlocker setzt dieses Feld trotzdem in allen Anfragen, außer du schaltest es hier explizit ab.",
                     "TITLE": "Do-Not-Track"
                 }
@@ -3682,16 +3674,16 @@
             "REFERRER": {
                 "OVERVIEW": {
                     "P1": "Durch die Nutzung des Referrer-Headers können Websites deine Surfgewohnheiten teilweise verfolgen. Einige Websites nutzen den Referrer-Header auch für interne Zwecke. Das Blockieren des Referrer-Headers kann daher dazu führen, dass einige Seiten nicht mehr richtig angezeigt werden.",
-                    "TITLE": "HTTP Referrer Header"
+                    "TITLE": "HTTP-Referrer-Header"
                 }
             },
             "STATUS": {
                 "OVERVIEW": {
-                    "P1": "Diese Seite zeigt die Filter-Gruppen (Werbe, Tracker, Malware) an und für welche Geräte sie aktiv sind. In jeder Gruppe können weitere Blockier-Listen hinzugefügt werden.",
+                    "P1": "Diese Seite zeigt die Filter-Gruppen (Werbe, Tracker, Malware) an und für welche Geräte sie aktiv sind. In jeder Gruppe können weitere Blockierlisten hinzugefügt werden.",
                     "P2": "Die Domain-Werbe- und Tracker-Blocker wirken nur auf Geräten, auf denen die HTTPS-Unterstützung des eBlockers nicht aktiv ist. Sie blockieren stets alle URLs einer geblockten Domain.",
-                    "P3": "Die Pattern-Werbe- und Tracker-Blocker funktionieren nur auf Geräten, auf denen die HTTPS-Unterstützung des eBlockers aktiviert wurde. Sie filtern URL-genau, domainunabhängig und auf Basis von Mustern im Easylist-Format (z.B. */boesertracker.php). Das genaue Muster-Format findet sich <a href=\"https://eBlocker.org/docs/easylist-format\" target=\"_blank\">hier</a>.",
+                    "P3": "Die Pattern-Werbe- und Tracker-Blocker funktionieren nur auf Geräten, auf denen die HTTPS-Unterstützung des eBlockers aktiviert wurde. Sie filtern URL-genau, domainunabhängig und auf Basis von Mustern im Easylist-Format (z. B. */boesertracker.php). Das genaue Muster-Format findet sich <a href=\"https://eBlocker.org/docs/easylist-format\" target=\"_blank\">hier</a>.",
                     "P4": "Blocker, deren Status-Anzeige rot ist, sind auf einem deiner Geräte aktiv. In der Spalte „{{'ADMINCONSOLE.FILTER_OVERVIEW.TABLE.COLUMN.DEVICES' | translate }}“ kannst du mit der Maus über dem ersten angezeigten Gerät verweilen; in einer automatisch geöffneten Infoblase siehst du die Geräte, auf denen der jeweilige Blocker aktiviert ist. Die Spalte „{{'ADMINCONSOLE.FILTER_OVERVIEW.TABLE.COLUMN.NUM_BLOCKED' | translate }}“ gibt Auskunft über die insgesamt geblockten Anzeigen beziehungsweise Tracker.",
-                    "TITLE": "Blocker Übersicht"
+                    "TITLE": "Blocker-Übersicht"
                 }
             },
             "WEB_RTC": {
@@ -3706,7 +3698,7 @@
             "LICENSE": {
                 "DETAILS": {
                     "P1": "Bei erstmaliger Aktivierung des eBlocker findest du den Lizenzschlüssel immer im Karton deines neuen Gerätes auf einer extra beigelegten Karte.",
-                    "P2": "Nach einem Factory-Reset / Zurücksetzen des eBlockers musst du die Lizenz auch auf dem Lizenzserver zunächst vom Gerät lösen. Folge zu diesem Zweck dem Link \"Lizenz übertragen\" und gib auf der sich öffnenden Webseite die bei der erstmaligen Aktivierung verwendete E-Mail Adresse ein.",
+                    "P2": "Nach einem Factory-Reset / Zurücksetzen des eBlockers musst du die Lizenz auch auf dem Lizenzserver zunächst vom Gerät lösen. Folge zu diesem Zweck dem Link \"Lizenz übertragen\" und gib auf der sich öffnenden Webseite die bei der erstmaligen Aktivierung verwendete E-Mail-Adresse ein.",
                     "P3_MAIL": "",
                     "P3_POST": ". Halte deinen Lizenzschlüssel bereit.",
                     "P3_PRE": "Wenn du keinen Zugang mehr zu dieser E-Mail-Adresse hast oder einen gebrauchten eBlocker erworben hast, hinterlasse bitte eine Nachricht im Forum"
@@ -3718,7 +3710,7 @@
             },
             "UPDATE": {
                 "OVERVIEW": {
-                    "P1": "Statusanzeige deiner eBlocker Betriebssystem- und Blockierlisten-Versionen. Die eBlocker Pro und Family erhalten regelmäßig aktualisierte Blockerlisten und alle eBlocker erhalten bei Bedarf Bug Fixes und Systemupdates. Wir empfehlen ein tägliches automatisches Update. Dieses wird nur mit einer gültigen, aktiven Lizenz ausgeführt. Du kannst für den Update-Vorgang eine gewünschte Anfangszeit für den Update Zeitraum festlegen.",
+                    "P1": "Statusanzeige deiner eBlocker Betriebssystem- und Blockierlisten-Versionen. Die eBlocker Pro und Family erhalten regelmäßig aktualisierte Blockierlisten und alle eBlocker erhalten bei Bedarf Bug Fixes und Systemupdates. Wir empfehlen ein tägliches automatisches Update. Dieses wird nur mit einer gültigen, aktiven Lizenz ausgeführt. Du kannst für den Update-Vorgang eine gewünschte Anfangszeit für den Update Zeitraum festlegen.",
                     "TITLE": "Aktualisierungen"
                 }
             }
@@ -3726,31 +3718,31 @@
         "HTTPS": {
             "CERTIFICATE": {
                 "OVERVIEW": {
-                    "P1": "Prüfe hier die wichtigsten Daten deines persönlichen eBlocker-Zertifikates. Du kannst das Zertifikat manuell oder mit Hilfe unseres Assistenten hinterlegen und sofern notwendig erneuern. Nach der Erneuerung des Zertifikates muss dieses wieder auf allen Geräten hinterlegt werden, um die HTTPS Unterstützung nutzen zu können.",
+                    "P1": "Prüfe hier die wichtigsten Daten deines persönlichen eBlocker-Zertifikats. Du kannst das Zertifikat manuell oder mit Hilfe unseres Assistenten hinterlegen und sofern notwendig erneuern. Nach der Erneuerung des Zertifikates muss dieses wieder auf allen Geräten hinterlegt werden, um die HTTPS-Unterstützung nutzen zu können.",
                     "P2": "Mit dem Button „{{ 'ADMINCONSOLE.SSL_CERTIFICATE.ACTION.HTTPS_WIZARD' | translate}}“ kannst du das aktuelle oder erneuerte Zertifikat mit Unterstützung des Assistenten hinterlegen. Folge einfach den Beschreibungen, die der Assistent dir anbietet.",
-                    "TITLE": "HTTPS Zertifikat"
+                    "TITLE": "HTTPS-Zertifikat"
                 }
             },
             "FAILS": {
                 "OVERVIEW": {
                     "P1": "Hier kannst du mit einem einfachen Werkzeug den Datenstrom einzelner Anwendungen untersuchen und gegebenenfalls Ausnahmen erstellen, falls eine App bzw. eine Webseite bei aktivierter HTTPS-Unterstützung nicht korrekt funktioniert. Die aufgezeichneten HTTPS-Verbindungsfehler helfen dir dabei festzustellen, welche Apps betroffen sind und welche Domains-/IP-Adressen als Ausnahmen für die jeweilige App definiert werden sollten.",
-                    "TITLE": "HTTPS Verbindungsfehler"
+                    "TITLE": "HTTPS-Verbindungsfehler"
                 }
             },
             "RECORD": {
                 "OVERVIEW": {
                     "P1": "Mit der manuellen HTTPS-Diagnose ist es möglich noch weitere - zusätzlich zu den unter \"HTTPS-Verbindungsfehler\" gefundenen Fehlern - aufzuzeichnen und in die Liste der vertrauenswürdigen Apps aufzunehmen.",
                     "P2": "Wähle über die Listenschaltflächen das Gerät aus deinem Netzwerk, bei dem die Fehler auftreten, die maximale Zeitdauer der Aufzeichnung und die maximale Größe des Protokolls. Standardmäßig sind es 5 Minuten und 100 MB.",
-                    "P3": "Verwende dann auf dem ausgewählten Gerät die App, bei deren Nutzung Fehler auftreten. Nach automatischem oder manuellem Stop der Aufzeichnung erstellt der eBlocker für dich eine Liste der aufgerufenen Domainnamen und der verbundenen IP Adressen, des verwendeten Protokolls und der eBlocker Regeln. In der letzten Spalte kannst du der vom eBlocker ausgegebenen empfohlenen Regel zustimmen oder widersprechen.",
+                    "P3": "Verwende dann auf dem ausgewählten Gerät die App, bei deren Nutzung Fehler auftreten. Nach automatischem oder manuellem Stop der Aufzeichnung erstellt der eBlocker für dich eine Liste der aufgerufenen Domainnamen und der verbundenen IP-Adressen, des verwendeten Protokolls und der eBlocker-Regeln. In der letzten Spalte kannst du der vom eBlocker ausgegebenen empfohlenen Regel zustimmen oder widersprechen.",
                     "P4": "Die Tabellenzeilen der analysierten Verbindungen können durch Anklicken für jede aufgerufene Domain einzeln angepasst werden.",
                     "P5": "Die aufgezeichneten Apps kannst du testen und einer neuen App Definition für die Liste der vertrauenswürdigen Apps hinzufügen.",
-                    "TITLE": "Aufnahme Werkzeug"
+                    "TITLE": "Aufnahme-Werkzeug"
                 }
             },
             "STATUS": {
                 "OVERVIEW": {
                     "P1": "Aktivierung der HTTPS-Unterstützung:",
-                    "P2": "Ist die Schaltfläche grün und der Text lautet „{{'ADMINCONSOLE.SSL_STATUS.SWITCH.SSL_ON' | translate}}“, so hast du diese Option eingeschaltet. Der eBlocker nimmt nun verschlüsselte Kommunikation entgegen, entschlüsselt und prüft sie auf Tracker und trackende Werbung. Anschließend wird der Datenstrom mit dem eBlocker Zertifikat erneut verschlüsselt. Mit dieser Technologie können trackende Werbung und Tracker noch effizienter blockiert werden.",
+                    "P2": "Ist die Schaltfläche grün und der Text lautet „{{'ADMINCONSOLE.SSL_STATUS.SWITCH.SSL_ON' | translate}}“, so hast du diese Option eingeschaltet. Der eBlocker nimmt nun verschlüsselte Kommunikation entgegen, entschlüsselt und prüft sie auf Tracker und trackende Werbung. Anschließend wird der Datenstrom mit dem eBlocker-Zertifikat erneut verschlüsselt. Mit dieser Technologie können trackende Werbung und Tracker noch effizienter blockiert werden.",
                     "P3": "Hinterlegen des dafür benötigten Zertifikates:",
                     "P4": "Bei aktivierter HTTPS-Unterstützung kannst du mittels des Buttons „{{ 'ADMINCONSOLE.SSL_STATUS.ACTION.HTTPS_WIZARD' | translate}}“ das aktuelle Zertifikat mit Unterstützung eines Assistenten hinterlegen. Bitte achte dabei auf die Texte, die der Assistent dir anbietet.",
                     "P5": "Wenn du im Umgang mit Zertifikaten vertraut bist, kannst du auf dem Tab „Zertifikat“ dieses auch manuell herunterladen und im Zertifikatsspeicher für vertrauenswürdige Zertifizierungsstellen ablegen. Beide Verfahren sind unter dem Link „{{'ADMINCONSOLE.SSL_STATUS.ACTION.TUTORIALS' | translate}}“ für die gängigsten Systeme beschrieben.",
@@ -3760,7 +3752,7 @@
             "TRUSTED_APPS": {
                 "OVERVIEW": {
                     "P1": "Falls einzelne Apps mit dem eBlocker nicht kompatibel sind, kannst du diese Apps vom Schutz durch den eBlocker ausnehmen.",
-                    "P2": "Das eBlocker Team hat bereits einige Apps als Ausnahmen aktiviert, um dein Nutzererleben nicht zu beeinträchtigen. Du kannst diese Ausnahmen jederzeit widerrufen.",
+                    "P2": "Das eBlocker Team hat bereits einige Apps als Ausnahmen aktiviert, um dein Benutzererlebnis nicht zu beeinträchtigen. Du kannst diese Ausnahmen jederzeit widerrufen.",
                     "P3": "Bitte beachte, dass aktivierte Ausnahmelisten bedeuten, dass die entsprechenden Apps und Websites nicht durch den eBlocker geschützt werden.",
                     "TITLE": "Vertrauenswürdige Apps"
                 }
@@ -3780,11 +3772,11 @@
                 "P1": "Starte den Assistenten für die Einrichtung von eBlocker Mobile mittels der Schaltfläche „Einstellungen ändern“ unter Konfiguration im unteren Teil der Seite.",
                 "P2": "Mit dem Assistenten für die Einrichtung von eBlocker Mobile sollen folgende Voraussetzungen geschaffen werden, um die Funktion nutzen zu können: Der <b>Zugriff auf deinen eBlocker von außerhalb</b> wird hergestellt. Wenn dein Router vom Internet aus mit einer statischen IP-Adresse erreichbar ist, gib diese an. Wenn du vom Internet aus nur über eine wechselnde IP-Adresse erreichbar bist, benötigst du einen Dynamic DNS Dienst, um einen festen Zugang zu deinem Heimnetz herzustellen. Für einen ersten Test stellt eBlocker Open Source dir einen solchen Dienst zur Verfügung.",
                 "P3": "Ist ein fester Zugangspunkt vom Internet aus hergestellt, so muss dein Router unter <b>Externer Zugriff auf deinen eBlocker</b> noch einen Informationskanal / „Port“ für den eBlocker bestimmen, der für die Kommunikation verwendet werden kann. Du kannst dies selbst vornehmen oder den Assistenten für die Einrichtung verwenden, sofern du auf dem Router die Funktion „Universal Plug and Play“ aktiviert hast. In dem Router, der dein lokales Netzwerk mit dem Internet verbindet, muss eine Portweiterleitung eingerichtet werden: Port 1194 (Protokoll UDP) muss auf die IP-Adresse deines eBlockers mit derselben Portnummer 1194 weitergeleitet werden. Wir empfehlen dazu, dem eBlocker in den Netzwerkeinstellungen eine feste IP-Adresse zuzuweisen.",
-                "P4": "Der letzte Schritt <b>Verbindungstest</b> des Assistenten ermöglicht das testen der soeben angelegten Verbindung.",
-                "P5_LINK_TEXT": "Weitergehende Informationen zu den OpenVPN Apps",
+                "P4": "Der letzte Schritt <b>Verbindungstest</b> des Assistenten ermöglicht das Testen der soeben angelegten Verbindung.",
+                "P5_LINK_TEXT": "Weitergehende Informationen zu den OpenVPN-Apps",
                 "P5_LINK_URL": "https://eblocker.org/docs/where-can-i-download-a-compatible-openvpn-app/",
                 "P5_POST": "",
-                "P5_PRE": "Auf deinem Mobiltelefon benötigst du eine App zum Zugriff auf dein Heimnetzwerk mittels OpenVPN. Der eBlocker stellt für die OpenVPN Verbindung von deinem Mobilgerät aus eine eigene OpenVPN Konfigurationsdatei bereit, die du herunterladen und zur Kontaktaufnahme mit dem eBlocker verwenden kannst."
+                "P5_PRE": "Auf deinem Mobiltelefon benötigst du eine App zum Zugriff auf dein Heimnetzwerk mittels OpenVPN. Der eBlocker stellt für die OpenVPN-Verbindung von deinem Mobilgerät aus eine eigene OpenVPN-Konfigurationsdatei bereit, die du herunterladen und zur Kontaktaufnahme mit dem eBlocker verwenden kannst."
             },
             "OVERVIEW": {
                 "P1": "Mit der eBlocker Mobile Funktion schützt du deine mobilen Geräte, wie Handys, Tablets und Notebooks, auch von unterwegs mit deinem eigenen eBlocker. Um dies zu ermöglichen, musst du den eBlocker mit wenigen Einstellungen am Router und dem jeweiligen Mobilgerät erreichbar machen.",
@@ -3815,16 +3807,16 @@
         },
         "NETWORK_IPV6": {
             "DETAILS": {
-                "P1": "In IPv6 Netzwerken werden alle Datenpakete zu dem Router geschickt, der die höchste Priorität hat.",
-                "P2": "Sobald die IPv6 Unterstützung aktiviert wurde, meldet sich der eBlocker als Router mit Priorität \"hoch\".",
-                "P3": "Dadurch werden alle IPv6 Datenpakete zum eBlocker umgeleitet, der diese dann analysieren und schützen kann.",
-                "P4": "Ist die IPv6 Unterstützung im eBlocker deaktiviert, kann der eBlocker nur IPv4 Datenpakete schützen.",
-                "P5": "Alle Datenpakete, die auf IPv6 basieren werden dann ignoriert und nicht geschützt.",
-                "P6": "Wir empfehlen die IPv6 Datenumleitung stets zu aktivieren, damit du vollständig geschützt bist."
+                "P1": "In IPv6-Netzwerken werden alle Datenpakete zu dem Router geschickt, der die höchste Priorität hat.",
+                "P2": "Sobald die IPv6-Unterstützung aktiviert wurde, meldet sich der eBlocker als Router mit Priorität \"hoch\".",
+                "P3": "Dadurch werden alle IPv6-Datenpakete zum eBlocker umgeleitet, der diese dann analysieren und schützen kann.",
+                "P4": "Ist die IPv6-Unterstützung im eBlocker deaktiviert, kann der eBlocker nur IPv4-Datenpakete schützen.",
+                "P5": "Alle Datenpakete, die auf IPv6 basieren, werden dann ignoriert und nicht geschützt.",
+                "P6": "Wir empfehlen die IPv6-Datenumleitung stets zu aktivieren, damit du vollständig geschützt bist."
             },
             "OVERVIEW": {
                 "P1": "Das neue Internetprotokoll IPv6 wird auch vom eBlocker unterstützt.",
-                "P2": "Um IPv6 Datenverkehr zu schützen muss der Datenverkehr zum eBlocker umgeleitet werden.",
+                "P2": "Um IPv6-Datenverkehr zu schützen muss der Datenverkehr zum eBlocker umgeleitet werden.",
                 "TITLE": "IPv6"
             }
         },
@@ -3862,7 +3854,7 @@
                 },
                 "MANUAL": {
                     "LINK_URL": "https://eBlocker.org/port_forwarding_manual_de",
-                    "P1": "Um die Port-Weiterleitung auf dem Router manuell einzurichten, öffne die Einstellungen deines Routers. Du findest die Port-Weiterleitungen z.B. unter \"Internet / Freigaben / Portfreigaben\" oder \"Internet / Portfreischaltung\".",
+                    "P1": "Um die Port-Weiterleitung auf dem Router manuell einzurichten, öffne die Einstellungen deines Routers. Du findest die Port-Weiterleitungen z. B. unter \"Internet / Freigaben / Portfreigaben\" oder \"Internet / Portfreischaltung\".",
                     "P2": "Wähle das eBlocker-Gerät aus und füge eine Weiterleitung bzw. Freigabe hinzu. Das Protokoll muss UDP sein. Der interne Port am eBlocker ist fest auf 1194 eingestellt. Den externen Port kannst du ändern, falls der Port 1194 schon von einem anderen Gerät belegt sein sollte.",
                     "TITLE": "Port-Weiterleitung manuell einrichten"
                 }

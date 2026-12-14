@@ -96,7 +96,7 @@
                 "LINKTEXT" : "load dashboard via HTTP"
             },
             "PLACEHOLDER" : {
-                "LABEL" : "No check executed yet."
+                "LABEL" : "No test run yet."
             },
             "RESULT" : {
                 "ADSDOMAINBLOCKERTEST" : {
@@ -185,7 +185,7 @@
                 "ENABLED" : "Recording (last 24h)"
             },
             "TITLE" : "Personal Device Firewall",
-            "TOOLTIP" : "To monitor, block or allow domains this device requests"
+            "TOOLTIP" : "Check, block or allow domains requested by this device"
         }
     },
     "DEVICE_STATUS" : {
@@ -223,7 +223,7 @@
             "INPUT" : "PIN entry",
             "PIN_CHANGE" : {
                 "ERROR" : {
-                    "INVALID" : "Invalid PIN",
+                    "INVALID" : "Invalid PIN.",
                     "MISMATCH" : "PINs do not match.",
                     "REQUIRED" : "Please enter a PIN.",
                     "TOO_LONG" : "PIN is too long.",
@@ -239,7 +239,7 @@
             },
             "PIN_LOCK" : {
                 "BODY" : "Do you really want to lock Internet access for this device?",
-                "HEADER" : "Lock internet access"
+                "HEADER" : "Lock Internet access"
             },
             "PIN_SELECT_USER" : {
                 "LABEL": "Select user",
@@ -274,7 +274,7 @@
             "PAR_1" : "The eBlocker Dashboard gives you a quick overview of how the eBlocker is protecting you while you use this device.",
             "PAR_2" : "You can also use the dashboard to adapt the protection settings to your needs.",
             "PRESS" : "Press: ",
-            "TITLE" : "Welcome to the eBlocker dashboard",
+            "TITLE" : "Welcome to the eBlocker Dashboard",
             "TITLE_XS" : "Bookmark the Dashboard",
             "WIN" : "CTRL + D"
         }
@@ -363,15 +363,15 @@
                 },
                 "SERIES" : {
                     "ADS" : "Ads",
-                    "CUSTOM" : "Custom blacklist",
+                    "CUSTOM" : "Custom blocker list",
                     "NOT_BLOCKED" : "Allowed",
                     "PARENTAL_CONTROL" : "Parental controls",
                     "TRACKERS" : "Trackers",
                     "UNKNOWN" : "Unknown/deleted list"
                 }
             },
-            "TITLE" : "Blocker Statistics",
-            "TOOLTIP" : "Overview over DNS or Pattern blocking"
+            "TITLE" : "Blocker Statistics (device)",
+            "TOOLTIP" : "Statistics on blocked requests"
         }
     },
     "BLOCKER_STATISTICS_TOTAL" : {
@@ -393,7 +393,7 @@
                 "TOTAL_REQUESTS" : "Total requests"
             },
             "TITLE" : "Blocker Statistics (total)",
-            "TOOLTIP" : "Statistics for blocked domains across all devices"
+            "TOOLTIP" : "Statistics on blocked requests for all devices"
         }
     },
     "ICON" : {
@@ -446,10 +446,10 @@
                 "CANCEL_REVOKE" : "Cancel",
                 "CONFIRM_REVOKE" : "Yes, revoke",
                 "DOWNLOAD" : "Download",
-                "HOW_TO_START" : "How to start the VPN connection",
+                "HOW_TO_START" : "Help getting started",
                 "RECOMMENDED_APPS" : "Recommended Apps",
                 "REVOKE" : "Revoke",
-                "START_WIZARD" : "Start Setup Wizard"
+                "START_WIZARD" : "Start Setup Assistant"
             },
             "LABEL_STEP_1" : "Step 1: Install VPN App",
             "LABEL_STEP_2" : "Step 2: Install eBlocker Mobile configuration",
@@ -463,7 +463,7 @@
                 "CERTIFICATE_REVOKED" : "Certificate revoked",
                 "CONFIRMATION_RESET" : "Server has been reset",
                 "HOST_CHANGED" : "Public eBlocker hostname has been changed. You have to download the client configuration and import it to your device in order to apply the new settings.",
-                "HOST_MISSING" : "Please enter the public hostname or IP address of your router. The eBlocker must be accessible from the Internet.",
+                "HOST_MISSING" : "Please enter a hostname or IP address under which your router is reachable from the Internet.",
                 "INIT_FAILED" : "Could not initialize the OpenVPN server. Please remember to save the network settings, in case you modified the network configuration."
             },
             "REVOKE_CONFIRM_DIALOG" : {
@@ -471,7 +471,7 @@
                 "TITLE" : "Revoke configuration"
             },
             "TITLE" : "eBlocker Mobile",
-            "TOOLTIP" : "Here you can download the eBlocker Mobile configuration for this device."
+            "TOOLTIP" : "Here you can download or renew the eBlocker Mobile configuration for this device."
         }
     },
     "ONLINE_TIME" : {
@@ -497,7 +497,7 @@
             "TOOLTIP" : "Overview of the current internet usage"
         }
     },
-    "PARENTAL_CONTROL_FRAG_FINN_PROFILE_NAME" : "fragFINN protection profile (GERMAN SITES ONLY)",
+    "PARENTAL_CONTROL_FRAG_FINN_PROFILE_NAME" : "fragFINN protection profile",
     "PARENTAL_CONTROL_USER_NAME" : "{{ name }}",
     "PARENTAL_CONTROL": {
         "CARD" : {
@@ -556,7 +556,7 @@
     "FRAG_FINN" : {
         "CARD" : {
             "TITLE" : "Search with FragFINN",
-            "TOOLTIP" : "Safely search the web with FragFINN (German sites only)",
+            "TOOLTIP" : "Safely search the web with FragFINN",
             "OFFLINE_TEXT": "You are currently offline."
         }
     },
@@ -569,7 +569,7 @@
                 "CONTINUE_XS" : "Continue anyway"
             },
             "TEXT_1" : "eBlocker has detected a tracking link that is trying to track your page view.",
-            "TEXT_2A" : "This link leads to the known data collector ",
+            "TEXT_2A" : "This link leads to ",
             "TEXT_2B" : ".",
             "TEXT_3" : "Unfortunately, eBlocker could not determine the target website of the link.",
             "TITLE" : "Tracking Link Detected"
@@ -581,7 +581,7 @@
             },
             "REMEMBER_LABEL" : "Remember my decision for similar tracking links.",
             "TEXT_1" : "eBlocker has detected a tracking link that is trying to track your page view.",
-            "TEXT_2A" : "This link leads to the known data collector ",
+            "TEXT_2A" : "This link leads to ",
             "TEXT_2B" : ",",
             "TEXT_3A" : "but your actual destination is probably ",
             "TEXT_3B" : ".",
@@ -629,7 +629,7 @@
             "BLOCKED_TRACKERS_MESSAGE" : "If you need to access this page, you can pause the eBlocker for 5 minutes and then continue. Please note that the pause may not take effect immediately. This depends on the cache in your browser/operating system.",
             "BLOCKED_TRACKERS_TARGET" : "The eBlocker has blocked access to the following URL:",
             "BLOCKED_TRACKERS_TITLE" : "Tracker detected!",
-            "BLOCKED_CUSTOM_MESSAGE" : "If you need to access it, you can remove the domain from the blacklist. Depending on your browser/operating system, this may not take effect immediately.",
+            "BLOCKED_CUSTOM_MESSAGE" : "If you need to access it, you can remove the domain from the blocker list. Depending on your browser/operating system, this may not take effect immediately.",
             "BLOCKED_CUSTOM_TARGET" : "Your list of blocked domains has blocked access to the following URL:",
             "BLOCKED_CUSTOM_TITLE" : "Blocked domain!",
             "ERROR_DEVICE_PAUSE_CANNOT_EXECUTE" : "Unable to pause the eBlocker for this device.",
@@ -674,12 +674,12 @@
                 "ERR_GATEWAY_FAILURE" : "Gateway proxy error",
                 "ERR_INVALID_REQ" : "Invalid request",
                 "ERR_INVALID_RESP" : "Invalid response",
-                "ERR_INVALID_URL" : "Invalid URL.",
+                "ERR_INVALID_URL" : "Invalid URL",
                 "ERR_LIFETIME_EXP" : "Connection lifetime limit reached",
                 "ERR_PRECONDITION_FAILED" : "Precondition failed.",
                 "ERR_PROTOCOL_UNKNOWN" : "Unsupported protocol",
                 "ERR_READ_ERROR" : "Read error",
-                "ERR_READ_TIMEOUT" : "Read timeout",
+                "ERR_READ_TIMEOUT" : "Read timeout.",
                 "ERR_SOCKET_FAILURE" : "Socket failure",
                 "ERR_UNSUP_HTTPVERSION" : "Unsupported HTTP version",
                 "ERR_UNSUP_REQ" : "Request method and protocol not supported",
@@ -729,13 +729,13 @@
     "SSL" : {
         "CARD" : {
             "ACTION" : {
-                "START_WIZARD" : "Start HTTPS Wizard"
+                "START_WIZARD" : "Start HTTPS Assistant"
             },
             "CERTIFICATE" : {
                 "ADD" : {
                     "BUTTON_LABEL" : "Add Certificate"
                 },
-                "LABEL" : "eBlocker certificate:",
+                "LABEL" : "Certificate available:",
                 "LABEL_EXPIRATION" : "(expires in {days} {days, select, 1{day} other{days}})",
                 "TOOLTIP" : "{{name}}, valid until {{day}}.{{month}}.{{year}}",
                 "TOOLTIP_ADD" : "Add certificate to your browser/OS. {{name}} valid until {{day}}.{{month}}.{{year}}",
@@ -793,7 +793,7 @@
             "ACTION" : {
                 "ADD_DOMAIN" : "Add"
             },
-            "SEARCH_LABEL" : "Enter domain...",
+            "SEARCH_LABEL" : "Enter website...",
             "TABLE" : {
                 "COLUMN" : {
                     "AD" : "Ads",
@@ -806,7 +806,7 @@
                 "MARK_DELETE" : "eBlocker is no longer deactivated for this website. This entry will be removed from this list when reloading the dashboard."
             },
             "TITLE" : "Trackers and Ads",
-            "TOOLTIP" : "Review or delete whitelisted websites for this device."
+            "TOOLTIP" : "Websites on which tracker/ad blockers are disabled."
         }
     },
     "WIZARD" : {
@@ -825,7 +825,7 @@
             },
             "ALREADY_INSTALLED" : {
                 "TEXT_1" : "The HTTPS certificate is already installed on your operating system. Most browsers can access this certificate now.",
-                "TEXT_2" : "If you are using Firefox, Cliqz or Seamonkey, run this HTTPS wizard there as well. These do not access certificates stored in the operating system. ",
+                "TEXT_2" : "If you are using Firefox, Cliqz or Seamonkey, run this HTTPS assistant there as well. These do not access certificates stored in the operating system. ",
                 "TEXT_1_FIREFOX" : "The HTTPS certificate is already installed on Firefox.",
                 "TEXT_2_FIREFOX" : "To establish a secure connection to your eBlocker from <b>other browsers</b> the HTTPS certificate has to be ",
                 "TEXT_2_FIREFOX_LINK" : "installed <b>once</b> within your operating system.",
@@ -835,7 +835,7 @@
                 "STEP_1" : "Open the download folder and tap on the downloaded certificate",
                 "STEP_2" : "Enter your PIN if necessary",
                 "STEP_3" : "Name the certificate (e.g. My eBlocker)",
-                "STEP_4" : "Under \"Credential use\" Select \"VPN and apps\"",
+                "STEP_4" : "Under \"Credential use\" select \"VPN and apps\"",
                 "STEP_5" : "Confirm with OK",
                 "TITLE" : "Install HTTPS certificate (Android)"
             },
@@ -844,12 +844,12 @@
                 "STEP_6" : "Download the certificate a second time or open the previously downloaded file again",
                 "STEP_7" : "Enter your PIN if necessary",
                 "STEP_8" : "Name the certificate (e.g. My eBlocker)",
-                "STEP_9" : "Under \"Credential use\" Select \"Wi-Fi\"",
+                "STEP_9" : "Under \"Credential use\" select \"Wi-Fi\"",
                 "STEP_10" : "Confirm with OK",
-                "TITLE" : "HTTPS-Zertifikat hinterlegen (Android)"
+                "TITLE" : "Install HTTPS certificate (Android)"
             },
             "CERT_TEST_FAIL" : {
-                "TEXT_FAIL" : "You may have to restart your browser. You can check the status of the eBlocker certificate on the dashboard and run the HTTPS guide again.",
+                "TEXT_FAIL" : "You may have to restart your browser. You can check the status of the eBlocker certificate on the dashboard and run the HTTPS assistant again.",
                 "TEXT_FAIL_SUPPORT_MAIL" : "https://eBlocker.org/community/",
                 "TEXT_FAIL_SUPPORT_POST" : "",
                 "TEXT_FAIL_SUPPORT_PRE" : "In case of problems with the HTTPS support please post a message ",
@@ -860,7 +860,7 @@
                 "STEP_1" : "Click on {{'WIZARD.HTTPS.ACTION.DOWNLOAD_CERT' | translate}} to download the eBlocker certificate for Firefox",
                 "STEP_2" : "Save the file to disk",
                 "STEP_3" : "Open the Certificate Manager at Firefox > „Options“ > „Privacy & Security“ > „Certificates“ > „View Certificates...“",
-                "STEP_4" : "Select the tab <b>Authorities</b> und klick  „Import...“",
+                "STEP_4" : "Select the tab <b>Authorities</b> and click „Import...“",
                 "STEP_5" : "Select the previously saved certificate file",
                 "STEP_6" : "In the following dialog select „Trust this CA to identify websites“",
                 "TITLE" : "Install HTTPS certificate in Firefox"
@@ -873,8 +873,8 @@
                 "TITLE" : "Install HTTPS certificate in the operating system"
             },
             "FINISH" : {
-                "TEXT_1" : "We recommend to import the eBlocker certificate on all devices and all browsers. Please run the HTTPS Wizard on other devices/browsers as well.",
-                "TEXT_2" : "You can start the wizard at eblocker.box/https",
+                "TEXT_1" : "We recommend importing the eBlocker certificate on all devices and in all browsers. Please run the HTTPS Assistant on other devices/browsers as well.",
+                "TEXT_2" : "You can start the assistant at eblocker.box/https",
                 "TITLE" : "Finished"
             },
             "NO_WIZARD": {
@@ -882,8 +882,8 @@
                 "TEXT_1" : "To install the eBlocker certificate in your operating system, please use the download button below or download the eBlocker certificate from the eBlocker settings (HTTPS -> Certificate) and install it manually."
             },
             "INTRO" : {
-                "EXPLAIN" : "<p>This wizard helps you to store the eBlocker HTTPS certificate on the device you are currently using. </p><p>Run it with the browser of your operating system (Edge, Internet Explorer, or Safari) AND, if in use, with Firefox.</p><p>Repeat this wizard on all standard computers (laptops, desktops, tablets and smartphones) with which you want to use functions that require HTTPS (Pattern Ad Blocker, Pattern Tracker Blocker, Device Cloaking, Do-Not-Track header, etc.). </p>",
-                "EXPLAIN_IOS" : "To install the certificate in iOS you need to use Safari. Please open the HTTPS wizard again in Safari."
+                "EXPLAIN" : "<p>This assistant helps you to store the eBlocker HTTPS certificate on the device you are currently using. </p><p>Run it with the browser of your operating system (Edge, Internet Explorer, or Safari) AND, if in use, with Firefox.</p><p>Repeat this assistant on all standard computers (laptops, desktops, tablets and smartphones) with which you want to use functions that require HTTPS (Pattern Ad Blocker, Pattern Tracker Blocker, Device Cloaking, Do-Not-Track header, etc.). </p>",
+                "EXPLAIN_IOS" : "To install the certificate in iOS you need to use Safari. Please open the HTTPS assistant again in Safari."
             },
             "IOS_ADD_CERT" : {
                 "STEP_2" : "Tap „Allow“ in the alert box to allow the download of the configuration profile",
@@ -900,7 +900,7 @@
                 "STEP_2" : "Move the switch next to the certificate „eBlocker...“ to the right",
                 "TITLE" : "Activate HTTPS certificate (iOS)"
             },
-            "LABEL_CERT_FAIL" : "Certificate may not have been installed",
+            "LABEL_CERT_FAIL" : "Certificate could not be verified successfully",
             "LABEL_CERT_SUCCESS" : "Certificate successfully installed",
             "MAC_ADD_CERT" : {
                 "CONFIRM_DOWNLOAD" : "I have downloaded the eBlocker certificate",
@@ -908,7 +908,7 @@
                 "IMAGE_1": "en/macOS_04_Import_items.png",
                 "IMAGE_2": "en/macOS_03_Mac_Select_store.png",
                 "STEP_1": "Download the eBlocker certificate",
-                "STEP_2" : "Open the application \"Keychain Access\" in  the folder \"Applications/Utilities\"",
+                "STEP_2" : "Open the application \"Keychain Access\" in the folder \"Applications/Utilities\"",
                 "STEP_3" : "On the left click on the keychain \"System\" and category \"Certificates\"",
                 "STEP_4" : "From the menu select \"File / Import Items...\"",
                 "STEP_5" : "Select the downloaded eBlocker certificate from your download folder and click on \"Open\"",
@@ -927,7 +927,7 @@
                 "NOTIFY_NO_CERT" : "Unable to test certificate. Certificate not found.",
                 "NOTIFY_NO_DEVICE" : "Unable to test certificate. Device not found."
             },
-            "TITLE" : "eBlocker HTTPS Wizard",
+            "TITLE" : "eBlocker HTTPS Assistant",
             "WIN_ADD_CERT" : {
                 "CONFIRM_SELECT" : "Yes, \"Trusted Root Certification Authorities\" has been selected",
                 "IMAGE_1": "en/Win_05_Browse_cert_store.png",
@@ -973,7 +973,7 @@
             },
             "CONNECT_ANDROID" : {
                 "STEP_1" : "Move the switch to the right to start the connection.",
-                "STEP_2" : "After a successful connection the VPN icon will appear in the upper par of your screen and a counter will appear within the app.",
+                "STEP_2" : "After a successful connection the VPN icon will appear in the upper part of your screen and a counter will appear within the app.",
                 "TITLE" : "Connect your device with your eBlocker"
             },
             "CONNECT_IOS" : {
@@ -995,8 +995,8 @@
             "DIALOG" : {
                 "CANCEL" : "No",
                 "CONFIRM" : "Yes, close",
-                "TEXT" : "Are you sure that you want to close the wizard?",
-                "TITLE" : "Close Wizard"
+                "TEXT" : "Are you sure that you want to close the assistant?",
+                "TITLE" : "Close Assistant"
             },
             "DOWNLOAD_CONFIG_ANDROID" : {
                 "ACTION_DOWNLOAD" : "Download",
@@ -1035,7 +1035,7 @@
             },
             "INSTALL_CONFIG_WIN" : {
                 "CONFIRM_COPY" : "Please confirm that you have copied the configuration",
-                "TEXT" : "Copy the OpenVPN file into the folder for configuration files. This usually is C:\\Programm Files\\OpenVPN\\config\\",
+                "TEXT" : "Copy the OpenVPN file into the folder for configuration files. This usually is C:\\Program Files\\OpenVPN\\config\\",
                 "TEXT_COPY" : "Please copy the file \"{{name}}\".",
                 "TITLE" : "Configuration (Windows)"
             },
@@ -1059,7 +1059,7 @@
                 "EXPLAIN_STEP_1" : "Installation of the OpenVPN app",
                 "EXPLAIN_STEP_2" : "Download and installation of the configuration to your OpenVPN app"
             },
-            "TITLE" : "eBlocker Mobile Wizard"
+            "TITLE" : "eBlocker Mobile Assistant"
         }
     }
 }

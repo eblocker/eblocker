@@ -3,7 +3,7 @@
         "DIALOGS": {
             "CLOAKING": {
                 "CUSTOM": {
-                    "BODY": "Um beispielsweise dynamische Preisdiskriminierung auf Basis der Geräteidentifikation in Shops zu vermeiden, kannst du die Geräteidentifikation anpassen. Die Geräteidentifikation (der sog. User-Agent) wird während des Surfens an den Web-Server gesendet.",
+                    "BODY": "Um beispielsweise dynamische Preisdiskriminierung auf Basis der Geräteidentifikation in Shops zu vermeiden, kannst du die Geräteidentifikation anpassen. Die Geräteidentifikation (der sogenannte User-Agent) wird beim Surfen an den Webserver gesendet.",
                     "BUTTON": {
                         "CANCEL": "Abbrechen",
                         "OK": "User-Agent einstellen"
@@ -88,7 +88,7 @@
                     },
                     "SUCCESS": "Verbindung erfolgreich hergestellt.",
                     "SUCCESS_TEXT": "Bleibst du auf der aktuellen Website, kann eine bestehende Sitzung deine neue IP-Adresse offenbaren.",
-                    "TITLE": "Verbindung herstellen mit VPN: {{name}}"
+                    "TITLE": "Verbindung zu VPN {{name}} herstellen"
                 }
             }
         },
@@ -105,7 +105,7 @@
             "ACTIVATION": {
                 "LABEL_REGISTER": "Aktivierung",
                 "LABEL_RENEW": "Lizenz erneuern",
-                "TOOLTIP_REGISTER": "Registriere deinen eBlocker, um alle Features freizuschalten",
+                "TOOLTIP_REGISTER": "Aktiviere deinen eBlocker, um alle Features freizuschalten.",
                 "TOOLTIP_RENEW": "Erneuere deine Lizenz, um alle Features weiterhin nutzen zu können."
             },
             "ADS": {
@@ -117,7 +117,7 @@
                 },
                 "TOOLTIP_ALLOW_GLOBAL": "Werbung ist global erlaubt",
                 "TOOLTIP_ALLOW_LOCAL": "Werbung ist auf dieser Seite erlaubt",
-                "TOOLTIP_BLOCK": "{param, select, 0{Keine Werbung gefunden} 1{Es wird Werbung blockiert} other{Es werden {param} Werbeanzeigen blockiert}}",
+                "TOOLTIP_BLOCK": "{param, select, 0{Keine Werbung auf dieser Seite gefunden} 1{Es wird eine Werbeanzeige blockiert} other{Es werden {param} Werbeanzeigen blockiert}}",
                 "TOOLTIP_BLOCK_DNS": "Der Domain-Blocker ist aktiv",
                 "TOOLTIP_NO_FILTER": "Blocker sind nicht aktiv. Aktiviere die Blocker, um dieses Gerät zu schützen."
             },
@@ -216,7 +216,7 @@
                 },
                 "TOOLTIP_ALLOW_GLOBAL": "Tracker sind global erlaubt",
                 "TOOLTIP_ALLOW_LOCAL": "Tracker sind auf dieser Seite erlaubt",
-                "TOOLTIP_BLOCK": "{param, select, 0{Keine Tracker gefunden} 1{Es wird ein Tracker blockiert} other{Es werden {param} Tracker blockiert}}",
+                "TOOLTIP_BLOCK": "{param, select, 0{Keine Tracker auf dieser Seite gefunden} 1{Es wird ein Tracker blockiert} other{Es werden {param} Tracker blockiert}}",
                 "TOOLTIP_BLOCK_DNS": "Der Domain-Blocker ist aktiv",
                 "TOOLTIP_NO_FILTER": "Blocker sind nicht aktiv. Aktiviere die Blocker, um dieses Gerät zu schützen."
             },

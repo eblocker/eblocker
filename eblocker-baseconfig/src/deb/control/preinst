@@ -30,3 +30,7 @@ if [ "$1" = "upgrade" ] ; then
     dpkg-divert --remove --package eblocker-baseconfig --rename --divert $SQUID.distrib $SQUID
 fi
 
+# Set default swappiness, overriding the setting in /etc/sysctl.conf
+SWAPPINESS="vm.swappiness=60"
+sysctl -w "$SWAPPINESS"
+echo "$SWAPPINESS" > /etc/sysctl.d/99-z-eblocker-swappiness.conf

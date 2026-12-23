@@ -80,7 +80,7 @@ public class UpstreamTlsForwarderProcessor implements TransactionProcessor {
     private static final String DEFAULT_FORWARDER_URL = "http://127.0.0.1:3129/";
     private static final int DEFAULT_MAX_BODY_BYTES = 16 * 1024 * 1024;
     private static final Duration CONNECT_TIMEOUT = Duration.ofSeconds(3);
-    private static final Duration REQUEST_TIMEOUT = Duration.ofSeconds(25);
+    private static final Duration REQUEST_TIMEOUT = Duration.ofSeconds(12);
 
     private static final Set<String> RESTRICTED_OR_HOP_REQ_HEADERS = Set.of(
             "connection",
@@ -212,13 +212,13 @@ public class UpstreamTlsForwarderProcessor implements TransactionProcessor {
             log.debug("Interrupted waiting on eblocker-tls-forwarder for {}", url);
             return true;
         } catch (IOException e) {
-            log.debug("eblocker-tls-forwarder unavailable for {}, falling back to Squid direct: {}", url, e.toString());
+            log.warn("eblocker-tls-forwarder unavailable for {}, falling back to Squid direct: {}", url, e.toString());
             return true;
         }
 
         try (InputStream bodyStream = upstreamResp.body()) {
             if (upstreamResp.headers().firstValue(PROXY_ERROR_HEADER).isPresent()) {
-                log.debug("eblocker-tls-forwarder reported upstream error for {}, falling back to Squid", url);
+                log.warn("eblocker-tls-forwarder reported upstream error for {}, falling back to Squid", url);
                 return true;
             }
 
@@ -255,7 +255,7 @@ public class UpstreamTlsForwarderProcessor implements TransactionProcessor {
             }
             return false;
         } catch (IOException e) {
-            log.debug("Failed reading response from eblocker-tls-forwarder for {}, falling back to Squid: {}", url, e.toString());
+            log.warn("Failed reading response from eblocker-tls-forwarder for {}, falling back to Squid: {}", url, e.toString());
             return true;
         }
     }

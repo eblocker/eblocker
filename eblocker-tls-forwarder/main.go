@@ -104,10 +104,10 @@ func NewFingerprintTransport(cfg Config) (*FingerprintTransport, error) {
 		return nil, err
 	}
 	if cfg.DialTimeout <= 0 {
-		cfg.DialTimeout = 10 * time.Second
+		cfg.DialTimeout = 5 * time.Second
 	}
 	if cfg.HeaderTimeout <= 0 {
-		cfg.HeaderTimeout = 30 * time.Second
+		cfg.HeaderTimeout = 12 * time.Second
 	}
 	if cfg.IdleTimeout <= 0 {
 		cfg.IdleTimeout = 90 * time.Second
@@ -126,8 +126,8 @@ func NewFingerprintTransport(cfg Config) (*FingerprintTransport, error) {
 		DisableCompression: true,
 		AllowHTTP:          false,
 		MaxHeaderListSize:  262144,
-		ReadIdleTimeout:    30 * time.Second,
-		PingTimeout:        10 * time.Second,
+		ReadIdleTimeout:    10 * time.Second,
+		PingTimeout:        3 * time.Second,
 	}
 
 	ft.h1Trans = &http.Transport{
@@ -401,9 +401,7 @@ func (h *ForwarderHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 
 	resp, err := h.transport.RoundTrip(outReq)
 	if err != nil {
-		if h.verbose {
-			log.Printf("upstream error %s %s: %v", outReq.Method, outReq.URL.String(), err)
-		}
+		log.Printf("upstream error %s %s: %v", outReq.Method, outReq.URL.String(), err)
 		w.Header().Set("X-eBlocker-Proxy-Error", "1")
 		http.Error(w, "Bad Gateway: "+err.Error(), http.StatusBadGateway)
 		return
@@ -487,8 +485,8 @@ func cleanHeaders(hdr http.Header, drop map[string]bool) {
 func main() {
 	listenAddr := flag.String("listen", "127.0.0.1:3129", "listen address for Squid cache_peer HTTP proxy")
 	fingerprint := flag.String("fingerprint", "chrome", "uTLS ClientHello profile (chrome, firefox, safari, ios, random)")
-	dialTimeout := flag.Duration("dial-timeout", 10*time.Second, "upstream TCP+TLS handshake timeout")
-	headerTimeout := flag.Duration("header-timeout", 30*time.Second, "upstream response header timeout")
+	dialTimeout := flag.Duration("dial-timeout", 5*time.Second, "upstream TCP+TLS handshake timeout")
+	headerTimeout := flag.Duration("header-timeout", 12*time.Second, "upstream response header timeout")
 	idleTimeout := flag.Duration("idle-timeout", 90*time.Second, "idle connection timeout")
 	verbose := flag.Bool("verbose", false, "log each forwarded request")
 	flag.Parse()

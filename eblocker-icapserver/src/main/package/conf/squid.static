@@ -136,7 +136,7 @@ icap_preview_size 0
 icap_send_client_ip on
 
 icap_connect_timeout 3 seconds
-icap_io_timeout 5 seconds
+icap_io_timeout 15 seconds
 icap_service_revival_delay 30 # earlier reconnect after icap connection broken temporarily
 icap_service_failure_limit -1
 

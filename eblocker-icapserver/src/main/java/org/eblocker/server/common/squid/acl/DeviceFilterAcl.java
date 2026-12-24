@@ -44,6 +44,18 @@ abstract class DeviceFilterAcl extends SquidAcl {
     protected abstract boolean filter(Device device);
 
     protected Stream<String> ipAddresses(Device device) {
-        return device.getIpAddresses().stream().map(IpAddress::toString);
+        return device.getIpAddresses().stream()
+                .filter(ip -> !isIpv6LinkLocal(ip))
+                .map(IpAddress::toString);
+    }
+
+    static boolean isIpv6LinkLocal(IpAddress ip) {
+        if (ip == null || !ip.isIpv6()) {
+            return false;
+        }
+        byte[] bytes = ip.getAddress();
+        return bytes != null && bytes.length == 16
+                && (bytes[0] & 0xff) == 0xfe
+                && (bytes[1] & 0xc0) == 0x80;
     }
 }

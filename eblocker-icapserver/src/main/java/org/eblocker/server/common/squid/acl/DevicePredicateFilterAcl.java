@@ -45,6 +45,9 @@ class DevicePredicateFilterAcl extends DeviceFilterAcl {
 
     @Override
     protected Stream<String> ipAddresses(Device device) {
-        return device.getIpAddresses().stream().filter(ipAddressPredicate).map(IpAddress::toString);
+        return device.getIpAddresses().stream()
+                .filter(ip -> !isIpv6LinkLocal(ip))
+                .filter(ipAddressPredicate)
+                .map(IpAddress::toString);
     }
 }

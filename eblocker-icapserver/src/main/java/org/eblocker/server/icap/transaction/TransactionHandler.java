@@ -63,6 +63,11 @@ public class TransactionHandler extends ChannelInboundHandlerAdapter {
             log.debug("Handling REQMOD Transaction for {}", transaction.getUrl());
             outbound = true;
             processRequest(transaction);
+            if (transaction.isResponse() && !transaction.isComplete()) {
+                log.debug("Running RESPMOD pipeline for upstream-forwarded response {}", transaction.getUrl());
+                outbound = false;
+                processResponse(transaction);
+            }
         } else {//isResponse
             log.debug("Handling RESPMOD Transaction for {}, ContentType={}{}", transaction.getUrl(), transaction.getContentType(), (transaction.isPreview() ? " [PREVIEW]" : ""));
             outbound = false;
